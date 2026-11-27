@@ -31,6 +31,10 @@ class Artifacts extends BaseController
     private const TAX_NONE            = 'X';
     private const TAXES               = ['I', 'E', self::TAX_NONE];
 
+    /** moderation_status: Otternova blocked it (it stays off sale until unblocked) or removed it (it cannot be changed) */
+    private const MODERATION_BLOCKED = 'B';
+    private const MODERATION_REMOVED = 'R';
+
     /** artifact_category.category_status of an inactive category */
     private const CATEGORY_INACTIVE = 'I';
 
@@ -110,6 +114,7 @@ class Artifacts extends BaseController
                 'artifact_type'   => (string) ($artifact['artifact_type'] ?? ''),
                 'artifact_status' => (string) ($artifact['artifact_status'] ?? ''),
                 'artifact_label'  => (string) ($artifact['artifact_label'] ?? ''),
+                'moderation'      => $this->moderationBadge((string) ($artifact['review_status'] ?? ''), (string) ($artifact['moderation_status'] ?? '')),
                 'category'        => (string) ($categories[(string) ($artifact['category_public_id'] ?? '')] ?? ''),
                 'price'           => esc(formatMoney($artifact['price_active_lowest'] ?? null, $currency))
                     . (null === $compare ? '' : ' <del class="text-muted small">' . esc(formatMoney($compare, $currency)) . '</del>'),
@@ -171,6 +176,18 @@ class Artifacts extends BaseController
         }
         $type       = (string) ($values['artifact_type'] ?? '');
         $locale     = $this->request->getLocale();
+        // Otternova's review and moderation: a banner of what it asked, a blocked one cannot be made active, and a
+        // removed one is only shown
+        $moderation = (string) ($values['moderation_status'] ?? '');
+        $removed    = self::MODERATION_REMOVED === $moderation;
+        $notice     = null === $detail ? '' : view('partials/moderation_notice', [
+            'subject'          => 'artifact',
+            'reviewStatus'     => (string) ($values['review_status'] ?? ''),
+            'moderationStatus' => $moderation,
+            'notice'           => $values['moderation_notice'] ?? null,
+            'locale'           => $locale,
+        ]);
+        unset($values['review_status'], $values['moderation_status'], $values['moderation_notice']);
         $attributes = $this->loadAttributes($locale);
         $stores     = $this->storeOptions($locale);
         $variants   = (array) ($detail['variants'] ?? []);
@@ -188,6 +205,7 @@ class Artifacts extends BaseController
             'windowRule' => $window,
             'max'        => (int) ($variantCap['max'] ?? 0),
             'planName'   => planName($plan),
+            'removed'    => $removed,
         ];
         $needsForm = null;
         if (null !== $publicId && self::TYPE_SERVICE === $type) {
@@ -204,8 +222,10 @@ class Artifacts extends BaseController
                 base_url('admin/artifacts') => lang('System.page.artifacts'),
             ],
             'user'         => (array) session('user'),
+            'topHtml'      => $notice,
             'formConfig'   => [
                 'form_id'  => self::FORM_ID,
+                'editable' => ! $removed,
                 'title'    => lang(null === $publicId ? 'Artifacts.form.create-title' : 'Artifacts.form.edit-title'),
                 'subtitle' => lang('Artifacts.form.subtitle', [(string) currentBusinessName()]),
                 'mode'     => null === $publicId ? 'create' : 'view',
@@ -219,7 +239,7 @@ class Artifacts extends BaseController
                 ],
                 'messages' => ['saved' => lang(null === $publicId ? 'Artifacts.form.created' : 'Artifacts.form.saved'), 'saveFailed' => lang('Artifacts.form.failed')],
                 'values'   => $values,
-                'fields'   => $this->fields($type, $typeCaps, $plan, (string) ($values['artifact_status'] ?? ''), $editor,
+                'fields'   => $this->fields($type, $typeCaps, $plan, (string) ($values['artifact_status'] ?? ''), $moderation, $editor,
                     array_intersect_key((array) ($detail['artifact'] ?? []), array_flip(['rating_count', 'rating_average', 'rating_breakdown'])),
                     null === $detail ? null : (array) ($detail['caps']['description_refinement'] ?? ['max' => 0, 'count' => 0, 'can_add' => false])),
             ],
@@ -230,6 +250,7 @@ class Artifacts extends BaseController
                 'images'   => (array) ($detail['images'] ?? []),
                 'labels'   => $editor['labels'],
                 'planName' => planName($plan),
+                'removed'  => $removed,
             ]),
             'customScript' => view('scripts/artifact_form', [
                 'formId'        => self::FORM_ID,
@@ -252,6 +273,7 @@ class Artifacts extends BaseController
                     'images'   => (array) ($detail['images'] ?? []),
                     'max'      => (int) ($detail['caps']['images']['max'] ?? 0),
                     'planName' => planName($plan),
+                    'removed'  => $removed,
                     'urls'     => [
                         'upload'  => base_url('admin/artifacts/image-upload'),
                         'delete'  => base_url('admin/artifacts/image-delete'),
@@ -456,6 +478,7 @@ class Artifacts extends BaseController
                     'badges' => $badges('artifact_status', ['A' => 'success', 'I' => 'secondary', 'D' => 'dark'])],
                 ['data' => 'artifact_label', 'title' => lang('Artifacts.list.column.artifact_label'), 'type' => 'badge',
                     'badges' => $badges('artifact_label', ['N' => 'success', 'P' => 'warning', 'R' => 'primary', 'L' => 'danger'])],
+                ['data' => 'moderation', 'title' => lang('Moderation.column'), 'type' => 'html', 'orderable' => false, 'searchable' => false],
                 ['data' => 'category', 'title' => lang('Artifacts.list.column.category')],
                 ['data' => 'price', 'title' => lang('Artifacts.list.column.price'), 'type' => 'html', 'class' => 'text-end text-nowrap', 'searchable' => false],
                 ['data' => 'variant_count', 'title' => lang('Artifacts.list.column.variant_count'), 'type' => 'number', 'decimals' => 0, 'class' => 'text-end', 'searchable' => false],
@@ -507,11 +530,12 @@ class Artifacts extends BaseController
      * @param array  $typeCaps a new one: caps of v1/client/artifacts, by type; a type at its cap cannot be picked
      * @param string $plan     plan_code of the business
      * @param string $status   artifact_status of the artifact being edited
+     * @param string $moderation moderation_status of the artifact being edited: blocked (B), it cannot be made active
      * @param array  $editor   what the variants editor and view are built from
      * @param array  $rating   the artifact's rating_count, rating_average and rating_breakdown, for the view pane
      * @param array|null $refinement a saved one: caps.description_refinement of v1/client/artifact { max, count, can_add }
      */
-    private function fields(string $type, array $typeCaps, string $plan, string $status, array $editor, array $rating = [], ?array $refinement = null): array
+    private function fields(string $type, array $typeCaps, string $plan, string $status, string $moderation, array $editor, array $rating = [], ?array $refinement = null): array
     {
         $enums = lang('Artifacts.enum');
         $label = static fn (string $field) => lang('Artifacts.fields.' . $field);
@@ -530,7 +554,12 @@ class Artifacts extends BaseController
             }
         }
         $statusFixed = self::STATUS_DISCONTINUED === $status;
+        $blocked     = self::MODERATION_BLOCKED === $moderation;
         $categories  = $this->categoryOptions(false);
+        $statuses    = $blocked
+            ? array_map(static fn (string $value, string $name) => ['value' => $value, 'label' => $name, 'disabled' => 'A' === $value],
+                array_keys($enums['artifact_status']), $enums['artifact_status'])
+            : $enums['artifact_status'];
 
         $fields = [
             ['type' => 'heading', 'label' => lang('Artifacts.heading.artifact')],
@@ -542,9 +571,10 @@ class Artifacts extends BaseController
                 'optional' => true, 'rows' => 4],
             ['name' => 'category_public_id', 'type' => 'select', 'label' => $label('category_public_id'), 'options' => $categories,
                 'optional' => true, 'help' => [] === $categories ? lang('Artifacts.help.no-categories') : null],
-            ['name' => 'artifact_status', 'type' => 'select', 'label' => $label('artifact_status'), 'options' => $enums['artifact_status'],
+            ['name' => 'artifact_status', 'type' => 'select', 'label' => $label('artifact_status'), 'options' => $statuses,
                 'default' => self::STATUS_INACTIVE, 'rules' => 'required|in_list[' . implode(',', self::STATUSES) . ']',
-                'disabled_in' => $statusFixed ? ['edit'] : [], 'help' => lang($statusFixed ? 'Artifacts.help.discontinued' : 'Artifacts.help.artifact-status')],
+                'disabled_in' => $statusFixed ? ['edit'] : [],
+                'help' => $statusFixed ? lang('Artifacts.help.discontinued') : ($blocked ? lang('Moderation.status-blocked') : lang('Artifacts.help.artifact-status'))],
             ['name' => 'artifact_label', 'type' => 'select', 'label' => $label('artifact_label'), 'options' => $enums['artifact_label'],
                 'optional' => true, 'rules' => 'in_list[' . implode(',', self::LABELS) . ']'],
             ['type' => 'heading', 'label' => lang('Artifacts.heading.tax')],
@@ -580,6 +610,27 @@ class Artifacts extends BaseController
                 'rules' => 'max_length[10000]', 'optional' => true, 'rows' => 3];
         }
         return $fields;
+    }
+
+    /**
+     * The list's badge of Otternova's review and moderation of a product or service: removed, blocked, flagged or
+     * awaiting re-review; nothing while it is unreviewed or approved
+     * @param string $review     review_status (U, A, F, P)
+     * @param string $moderation moderation_status (N, B, R)
+     */
+    private function moderationBadge(string $review, string $moderation): string
+    {
+        $state = match (true) {
+            self::MODERATION_REMOVED === $moderation => 'R',
+            self::MODERATION_BLOCKED === $moderation => 'B',
+            in_array($review, ['F', 'P'], true)      => $review,
+            default                                  => '',
+        };
+        if ('' === $state) {
+            return '';
+        }
+        $tone = ['R' => 'bg-dark', 'B' => 'bg-danger', 'F' => 'bg-warning text-dark', 'P' => 'bg-info text-dark'][$state];
+        return '<span class="badge ' . $tone . '">' . esc(lang('Moderation.badge.' . $state)) . '</span>';
     }
 
     /**

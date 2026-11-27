@@ -5,6 +5,7 @@
  *
  * @var string|null $publicId artifact_master.public_id; null for a new one
  * @var array       $labels   variant public_id => label, for the "Shown For" dropdown
+ * @var bool        $removed  Otternova removed the artifact: its images are only shown
  */
 ?>
 <div class="card mt-4" id="artifact-images-card">
@@ -18,6 +19,7 @@
         <?php else: ?>
             <div class="row g-3 mb-3" data-images-grid></div>
             <p class="text-muted d-none" data-images-empty><?= esc(lang('Artifacts.images.empty')) ?></p>
+            <?php if (empty($removed)): ?>
             <form class="row g-2 align-items-end" data-images-upload novalidate>
                 <div class="col-md-5">
                     <label class="form-label" for="artifact-image-file"><?= esc(lang('Artifacts.images.image')) ?></label>
@@ -39,6 +41,7 @@
                 </div>
             </form>
             <div class="form-text" data-images-count></div>
+            <?php endif ?>
         <?php endif ?>
     </div>
 </div>

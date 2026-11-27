@@ -82,6 +82,10 @@ $storeNames = array_column($stores, 'name', 'public_id');
                             <?php endif ?>
                             <td>
                                 <span class="badge <?= 'A' === ($variant['variant_status'] ?? '') ? 'bg-success' : 'bg-secondary' ?>"><?= esc($statuses[$variant['variant_status'] ?? ''] ?? '') ?></span>
+                                <?php if (in_array($variant['moderation_status'] ?? 'N', ['B', 'R'], true)): ?>
+                                    <?php $blocked = 'B' === $variant['moderation_status'] ?>
+                                    <span class="badge <?= $blocked ? 'bg-danger' : 'bg-dark' ?>" title="<?= esc(lang($blocked ? 'Moderation.variant-blocked' : 'Moderation.variant-removed'), 'attr') ?>"><?= esc(lang('Moderation.badge.' . $variant['moderation_status'])) ?></span>
+                                <?php endif ?>
                             </td>
                             <?php if ($product): ?><td class="small"><?= esc(implode(', ', $stock)) ?></td><?php endif ?>
                         </tr>

@@ -563,13 +563,26 @@ class Admin extends BaseController
         if (null !== $taxId) {
             $values['tax_id'] = $taxId['tax_id'];
         }
+        // Otternova's review and moderation of it: a banner of what it asked; removed, the business is only shown, and
+        // blocked or removed, its shop cannot be opened (the API refuses both)
+        $moderation = (string) ($values['moderation_status'] ?? '');
+        $notice     = view('partials/moderation_notice', [
+            'subject'          => 'business',
+            'reviewStatus'     => (string) ($values['review_status'] ?? ''),
+            'moderationStatus' => $moderation,
+            'notice'           => $values['moderation_notice'] ?? null,
+            'locale'           => $locale,
+        ]);
+        unset($values['review_status'], $values['moderation_status'], $values['moderation_notice']);
         $formId = 'edit-business-form';
         $data   = [
             'locale'       => $locale,
             'slug'         => 'business',
             'user'         => (array) session('user'),
+            'topHtml'      => $notice,
             'formConfig'   => [
                 'form_id'  => $formId,
+                'editable' => 'R' !== $moderation,
                 'title'    => lang('EditBusiness.form.title'),
                 'subtitle' => lang('EditBusiness.form.subtitle', [(string) ($values['business_name'] ?? '')]),
                 'mode'     => 'view',
@@ -604,6 +617,7 @@ class Admin extends BaseController
                 'paid'    => $this->isPaidPlan(),
                 'shopUrl' => $this->storeBaseUrl() . rawurlencode($slug),
                 'url'     => base_url('admin/business/open'),
+                'locked'  => in_array($moderation, ['B', 'R'], true),
             ]);
         }
         return view('generic_form', $data);

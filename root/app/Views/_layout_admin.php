@@ -407,6 +407,10 @@
                 <?php endif; ?>
             </nav>
         </div>
+        <?php // Otternova's review and moderation of the session business, to its owners and managers (the business page shows it in full) ?>
+        <?php if ('business' !== ($slug ?? '')): ?>
+            <?= view('partials/moderation_strip') ?>
+        <?php endif ?>
         <!-- PAGE CONTENTS GO HERE -->
         <?= $this->renderSection('content') ?>
     </div>

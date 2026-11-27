@@ -8,9 +8,11 @@
  * @var bool   $paid    on a paid plan: closing the shop does not pause the subscription
  * @var string $shopUrl the business's pages on OtterNovaMart
  * @var string $url     admin/business/open
+ * @var bool   $locked  Otternova blocked or removed the business: the shop stays closed, and the switch is off
  */
 $config = [
     'url'      => $url,
+    'locked'   => ! empty($locked),
     'csrf'     => ['header' => csrf_header(), 'hash' => csrf_hash()],
     'messages' => [
         'opened'       => lang('EditBusiness.open.opened'),
@@ -31,10 +33,13 @@ $config = [
     </div>
     <div class="card-body">
         <div class="form-check form-switch fs-5 mb-2">
-            <input class="form-check-input" type="checkbox" role="switch" id="business-open-switch"<?= $open ? ' checked' : '' ?> aria-describedby="business-open-help">
+            <input class="form-check-input" type="checkbox" role="switch" id="business-open-switch"<?= $open ? ' checked' : '' ?><?= empty($locked) ? '' : ' disabled' ?> aria-describedby="business-open-help">
             <label class="form-check-label fw-semibold" for="business-open-switch" id="business-open-state"><?= lang($open ? 'EditBusiness.open.state-open' : 'EditBusiness.open.state-closed') ?></label>
         </div>
         <p class="form-text mb-2" id="business-open-help"><?= lang('EditBusiness.open.help') ?></p>
+        <?php if (! empty($locked)): ?>
+        <div class="alert alert-danger small py-2 mb-2" role="alert" id="business-open-locked"><i class="bi bi-slash-circle"></i> <?= esc(lang('Moderation.open-locked')) ?></div>
+        <?php endif ?>
         <?php if (! empty($paid)): ?>
         <div class="alert alert-warning small py-2 mb-2" role="alert" id="business-open-paid"><i class="bi bi-exclamation-triangle"></i> <?= lang('EditBusiness.open.paid-warning') ?></div>
         <?php endif ?>
@@ -48,6 +53,7 @@ $config = [
   var input = document.getElementById('business-open-switch');
   var state = document.getElementById('business-open-state');
   var csrfHash = cfg.csrf.hash;
+  if (cfg.locked) { return; } // Otternova blocked or removed it: it stays closed
 
   function notify(type, text) { if (window.toastr) { window.toastr[type](text); } else if (type === 'error') { window.alert(text); } }
 

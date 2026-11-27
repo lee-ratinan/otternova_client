@@ -7,9 +7,10 @@
  *   group whose sessions take up to its capacity of customers), the staff it needs and its booking window (the
  *   business's, or one of its own), kept as JSON in the hidden field the form submits. Saved
  *   variants cannot be removed (the API never deletes one; it is taken off sale instead). Add Variant stops at the
- *   plan's cap of variants per artifact.
+ *   plan's cap of variants per artifact. A variant Otternova blocked cannot be put on sale, and one it removed is
+ *   shown read-only and left out of what is sent (the API keeps a variant left out as it is).
  * - the images card (artifacts/images): upload, delete and reorder, each posted at once; Upload stops at the plan's
- *   cap of images per artifact
+ *   cap of images per artifact; only shown for a product or service Otternova removed
  * - the AI refinement of the description (artifacts/description_refinement): the owner picks one of the descriptions
  *   that has text, and the AI's rewrites replace the descriptions in other languages, for review before saving; the
  *   button stays off with no description to start from, and once the refinements of the last 60 days (the API's window) are used up
@@ -18,7 +19,7 @@
  * @var string     $variantsField the hidden field of the variants
  * @var array      $editor        type, variants, attributes, stores, labels, window, windowRule, max, planName (see Artifacts::form())
  * @var string     $taxNone       tax_calculation of no tax
- * @var array|null $images        artifact, images, max, planName, urls; null for a new artifact
+ * @var array|null $images        artifact, images, max, planName, urls, removed; null for a new artifact
  * @var array|null $refinement    artifact, max, count, days, planName, descriptionField, descriptionPrefix, languages, url;
  *                                null for a new artifact
  */
@@ -62,6 +63,10 @@ $config = [
         'windowNotice'  => lang('Artifacts.variants.window-notice'),
         'windowBy'      => lang('Artifacts.variants.window-by'),
         'windowUnits'   => lang('Artifacts.variants.window-units'),
+        // a variant Otternova blocked cannot be put on sale, and one it removed cannot be changed (it is not sent)
+        'moderation'    => lang('Moderation.badge'),
+        'variantBlocked' => lang('Moderation.variant-blocked'),
+        'variantRemoved' => lang('Moderation.variant-removed'),
         'cover'         => lang('Artifacts.images.cover'),
         'moveEarlier'   => lang('Artifacts.images.move-earlier'),
         'moveLater'     => lang('Artifacts.images.move-later'),
@@ -160,6 +165,7 @@ $config = [
           public_id: v.public_id, sku: text(v.sku), barcode: text(v.barcode), price_active: text(v.price_active), price_compare: text(v.price_compare),
           variant_status: v.variant_status || 'A', weight_grams: text(v.weight_grams), duration_minutes: text(v.duration_minutes),
           booking_type: v.booking_type || 'A', staff_required: text(v.staff_required || 1), capacity: text(v.capacity), values: values, stock: stock,
+          moderation: v.moderation_status || 'N',
           // its own booking window, or none (null) for the business's
           own_window: v.booking_horizon_days !== null && v.booking_horizon_days !== undefined, win_horizon: text(v.booking_horizon_days),
           win_unit: v.booking_notice_unit || 'M', win_value: text(v.booking_notice_value), win_time: text(v.booking_notice_time).slice(0, 5)
@@ -198,7 +204,10 @@ $config = [
           + '<th title="' + esc(L.capacityHelp) + '">' + esc(L.column.capacity) + '</th>')
         + '<th>' + esc(L.column.variant_status) + '</th><th></th></tr></thead>';
       var body = rows.map(function (r, i) {
-        var html = '<tr><td class="text-muted text-nowrap">' + (i + 1) + (r.public_id ? '' : ' <span class="badge bg-info">' + esc(L.new) + '</span>') + '</td>';
+        var blocked = r.moderation === 'B';
+        var html = '<tr><td class="text-muted text-nowrap">' + (i + 1) + (r.public_id ? '' : ' <span class="badge bg-info">' + esc(L.new) + '</span>')
+          + (blocked || r.moderation === 'R' ? ' <span class="badge ' + (blocked ? 'bg-danger' : 'bg-dark') + '" title="' + esc(blocked ? L.variantBlocked : L.variantRemoved) + '">'
+            + esc(L.moderation[r.moderation]) + '</span>' : '') + '</td>';
         columns.forEach(function (a) {
           html += '<td><select class="form-select form-select-sm" style="min-width: 7rem;" data-row="' + i + '" data-attr="' + esc(a.public_id) + '" aria-label="' + esc(a.name) + '">'
             + '<option value="">' + esc(L.choose) + '</option>' + a.values.map(function (v) {
@@ -229,8 +238,10 @@ $config = [
             + (group ? ' required' : ' placeholder="1"') + ' title="' + esc(group ? L.capacityHelp : L.peopleHelp) + '"');
         }
         html += '<td><select class="form-select form-select-sm" style="min-width: 6rem;" data-row="' + i + '" data-key="variant_status" aria-label="' + esc(L.column.variant_status) + '">'
-          + ['A', 'I'].map(function (s) { return '<option value="' + s + '"' + (r.variant_status === s ? ' selected' : '') + '>' + esc(L.statuses[s]) + '</option>'; }).join('')
-          + '</select></td>';
+          + ['A', 'I'].map(function (s) {
+            return '<option value="' + s + '"' + (r.variant_status === s ? ' selected' : '') + (blocked && s === 'A' ? ' disabled' : '') + '>' + esc(L.statuses[s]) + '</option>';
+          }).join('')
+          + '</select>' + (blocked ? '<div class="form-text text-danger">' + esc(L.variantBlocked) + '</div>' : '') + '</td>';
         html += '<td class="text-end">' + (r.public_id ? '' : '<button type="button" class="btn btn-sm btn-outline-danger" data-remove="' + i + '" title="' + esc(L.remove) + '" aria-label="' + esc(L.remove) + '"'
           + (rows.length === 1 ? ' disabled' : '') + '><i class="bi bi-x-lg"></i></button>') + '</td></tr>';
         if (!product) { html += windowRow(r, i, width); }
@@ -244,6 +255,11 @@ $config = [
         return html;
       }).join('');
       root.querySelector('[data-variants-table]').innerHTML = head + '<tbody>' + body + '</tbody>';
+      // what Otternova removed is only shown
+      rows.forEach(function (r, i) {
+        if (r.moderation !== 'R') { return; }
+        root.querySelectorAll('[data-row="' + i + '"]').forEach(function (el) { el.disabled = true; el.title = L.variantRemoved; });
+      });
       root.querySelector('[data-variants-help]').textContent = product ? L.help : L.helpService;
       renderCount();
       markDuplicates();
@@ -315,7 +331,7 @@ $config = [
     function write() {
       var product = type() === 'P';
       var columns = usedAttributes();
-      hidden.value = JSON.stringify(rows.map(function (r) {
+      hidden.value = JSON.stringify(rows.filter(function (r) { return r.moderation !== 'R'; }).map(function (r) {
         var v = {
           sku: r.sku, price_active: r.price_active, price_compare: r.price_compare, variant_status: r.variant_status,
           attribute_values: columns.map(function (a) { return r.values[a.public_id] || ''; }).filter(Boolean)
@@ -420,6 +436,14 @@ $config = [
     var busy = false;
 
     function render() {
+      if (im.removed) { // only shown: Otternova removed it
+        grid.innerHTML = images.map(function (img, i) {
+          return '<div class="col-6 col-sm-4 col-md-3"><div class="border rounded-2 p-2 h-100"><div class="ratio ratio-1x1"><img src="' + esc(img.url) + '" alt="" class="rounded-2" style="object-fit: cover;" loading="lazy"></div>'
+            + (i === 0 ? '<span class="badge bg-primary mt-1">' + esc(L.cover) + '</span>' : '') + '</div></div>';
+        }).join('');
+        empty.classList.toggle('d-none', images.length > 0);
+        return;
+      }
       grid.innerHTML = images.map(function (img, i) {
         var variant = img.variant_public_id ? (ed.labels[img.variant_public_id] || '') : '';
         return '<div class="col-6 col-sm-4 col-md-3"><div class="border rounded-2 p-2 h-100 d-flex flex-column">'
@@ -440,6 +464,7 @@ $config = [
       count.classList.toggle('text-warning', full);
     }
     function setBusy(on) { busy = on; render(); }
+    if (im.removed) { render(); return; }
 
     upload.addEventListener('submit', async function (e) {
       e.preventDefault();

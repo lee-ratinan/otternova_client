@@ -9,6 +9,8 @@
  *
  * Optional: $extraForms, more form configs rendered below it, each with its own card and script
  * (e.g. the stand-alone upload forms of 'file' fields).
+ * Optional: $topHtml, markup of the page's own rendered above the form (e.g. a notice about what is shown); output as
+ * given, like $extraHtml.
  * Optional: $extraHtml, markup of the page's own rendered below the forms (e.g. a card the form builder cannot make).
  * It is output as given: render it from a view of its own, so values reach it escaped.
  * Optional: $customScript, the page's own JavaScript (without <script> tags), added after the form builder's
@@ -28,6 +30,8 @@ helper('form'); // loads app/Helpers/form_helper.php (all functions are prefixed
     <section class="section">
         <div class="row g-4">
             <div class="col-12">
+
+                <?= $topHtml ?? '' ?>
 
                 <?php // Whole card: header + create/edit/view fields + buttons, all from the config ?>
                 <?= fb_render($formConfig) ?>
