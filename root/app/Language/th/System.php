@@ -13,6 +13,7 @@ return [
         'sign-out'              => 'ออกจากระบบ',
         'notifications'         => 'การแจ้งเตือน',
         'messages'              => 'ข้อความ',
+        'support'               => 'ช่วยเหลือและสนับสนุน',
         'create-business'       => 'สร้างธุรกิจ',
         'my-businesses'         => 'ธุรกิจของฉัน',
         'search'                => 'ค้นหา',

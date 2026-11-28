@@ -271,6 +271,14 @@ $routes->group('admin', ['filter' => 'auth'], static function($routes) {
     $routes->post('messages/status', 'Messages::status');
     $routes->post('messages/comment/add', 'Messages::addComment');
     $routes->post('messages/comment/delete', 'Messages::deleteComment');
+    // the session business's support tickets to Otternova: anyone working in it; see App\Controllers\Support
+    $routes->get('support', 'Support::index');
+    $routes->post('support/data', 'Support::data');
+    $routes->get('support/create', 'Support::create');
+    $routes->post('support/create', 'Support::store');
+    $routes->get('support/view/(:segment)', 'Support::ticket/$1');
+    $routes->post('support/reply', 'Support::reply');
+    $routes->post('support/resolve', 'Support::resolve');
 
     // JSON lookups for the pages' scripts; see App\Controllers\ApiList
     $routes->post('api/telephone-format-e164', 'ApiList::telephoneFormatE164');

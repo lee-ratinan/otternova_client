@@ -13,6 +13,7 @@ return [
         'sign-out'              => 'サインアウト',
         'notifications'         => '通知',
         'messages'              => 'メッセージ',
+        'support'               => 'ヘルプとサポート',
         'create-business'       => 'ビジネスを作成',
         'my-businesses'         => 'マイビジネス',
         'search'                => '検索',

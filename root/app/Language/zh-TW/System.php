@@ -13,6 +13,7 @@ return [
         'sign-out'              => '登出',
         'notifications'         => '通知',
         'messages'              => '訊息',
+        'support'               => '說明與支援',
         'create-business'       => '建立商家',
         'my-businesses'         => '我的商家',
         'search'                => '搜尋',

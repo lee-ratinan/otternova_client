@@ -361,6 +361,12 @@
                     <span class="nav-text"><?= lang('System.page.reviews') ?></span>
                 </a>
             </li>
+            <li class="nav-item">
+                <a class="nav-link<?= ('support' == $slug ? ' active' : '') ?>" href="<?= base_url('admin/support') ?>">
+                    <span class="nav-icon"><i class="bi bi-life-preserver"></i></span>
+                    <span class="nav-text"><?= lang('System.page.support') ?></span>
+                </a>
+            </li>
         </ul>
     </nav>
     <!-- Sidebar Footer - User Card -->

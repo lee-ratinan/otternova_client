@@ -13,6 +13,7 @@ return [
         'sign-out'              => 'Keluar',
         'notifications'         => 'Notifikasi',
         'messages'              => 'Pesan',
+        'support'               => 'Bantuan & Dukungan',
         'create-business'       => 'Buat Bisnis',
         'my-businesses'         => 'Bisnis Saya',
         'search'                => 'Cari',
