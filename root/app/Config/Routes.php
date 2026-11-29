@@ -254,6 +254,8 @@ $routes->group('admin', ['filter' => 'auth'], static function($routes) {
     $routes->post('reviews/data', 'Reviews::data');
     $routes->post('reviews/approve', 'Reviews::approve');
     $routes->post('reviews/hide', 'Reviews::hide');
+    // Otternova's announcements shown now, for the line at the top of every page; see App\Controllers\Announcements
+    $routes->get('announcements', 'Announcements::live');
     // the signed-in client's notifications, by public_id; see App\Controllers\Notifications
     $routes->get('notifications', 'Notifications::index');
     $routes->post('notifications/latest', 'Notifications::latest');

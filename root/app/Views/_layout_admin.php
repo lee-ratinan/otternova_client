@@ -413,6 +413,8 @@
                 <?php endif; ?>
             </nav>
         </div>
+        <?php // Otternova's announcements to the businesses, filled after the page loads ?>
+        <?= view('partials/announcement_line') ?>
         <?php // Otternova's review and moderation of the session business, to its owners and managers (the business page shows it in full) ?>
         <?php if ('business' !== ($slug ?? '')): ?>
             <?= view('partials/moderation_strip') ?>
@@ -465,5 +467,6 @@
 <?php endif; ?>
 <!-- Session expiry: sign out and go to the login page when the session runs out -->
 <script><?= view('scripts/session_expiry') ?></script>
+<script><?= view('scripts/announcement_line', ['url' => base_url('admin/announcements')]) ?></script>
 </body>
 </html>
