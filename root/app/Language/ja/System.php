@@ -57,6 +57,7 @@ return [
         'tags'                  => 'タグ',
         'website'               => 'ウェブサイト',
         'webpages'              => 'ウェブページ',
+        'announcement'          => 'お知らせ',
         'reviews'               => 'レビュー',
         'public-profiles'       => '公開プロフィール',
         'traffic'               => 'アクセス',

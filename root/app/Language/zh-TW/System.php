@@ -57,6 +57,7 @@ return [
         'tags'                  => '標籤',
         'website'               => '網站',
         'webpages'              => '網頁',
+        'announcement'          => '公告',
         'reviews'               => '評價',
         'public-profiles'       => '公開檔案',
         'traffic'               => '流量',

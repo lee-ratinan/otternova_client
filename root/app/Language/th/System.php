@@ -57,6 +57,7 @@ return [
         'tags'                  => 'แท็ก',
         'website'               => 'เว็บไซต์',
         'webpages'              => 'หน้าเว็บ',
+        'announcement'          => 'ประกาศ',
         'reviews'               => 'รีวิว',
         'public-profiles'       => 'ประวัติสาธารณะ',
         'traffic'               => 'ผู้เข้าชม',

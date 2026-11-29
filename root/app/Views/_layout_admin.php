@@ -311,6 +311,7 @@
                     <ul class="nav-submenu">
                         <li><a class="nav-link<?= ('website' == $slug ? ' active' : '') ?>" href="<?= base_url('admin/business/website') ?>"><?= lang('System.page.website') ?></a></li>
                         <li><a class="nav-link<?= ('webpages' == $slug ? ' active' : '') ?>" href="<?= base_url('admin/business/webpages') ?>"><?= lang('System.page.webpages') ?></a></li>
+                        <li><a class="nav-link<?= ('announcement' == $slug ? ' active' : '') ?>" href="<?= base_url('admin/business/announcement') ?>"><?= lang('System.page.announcement') ?></a></li>
                     </ul>
                 </li>
                 <li class="nav-item has-submenu">

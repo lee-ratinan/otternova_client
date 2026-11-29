@@ -93,6 +93,12 @@ $routes->group('admin', ['filter' => 'auth'], static function($routes) {
         $routes->post('website/save', 'Website::save');
         $routes->post('website/logo-upload', 'Website::logoUpload');
         $routes->post('website/logo-delete', 'Website::logoDelete');
+        // the announcement (a line and/or a popup image) on the business's mart pages; see App\Controllers\Promotion
+        $routes->get('announcement', 'Promotion::index');
+        $routes->post('announcement/save', 'Promotion::save');
+        $routes->post('announcement/image-upload', 'Promotion::imageUpload');
+        $routes->post('announcement/image-delete', 'Promotion::imageDelete');
+        $routes->post('announcement/delete', 'Promotion::delete');
         // the pages the business designs itself, their sections and pictures; see App\Controllers\Webpages
         $routes->get('webpages', 'Webpages::index');
         $routes->get('webpages/edit/(:segment)', 'Webpages::edit/$1');

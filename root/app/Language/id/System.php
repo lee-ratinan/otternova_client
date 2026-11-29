@@ -57,6 +57,7 @@ return [
         'tags'                  => 'Tag',
         'website'               => 'Situs Web',
         'webpages'              => 'Halaman Web',
+        'announcement'          => 'Pengumuman',
         'reviews'               => 'Ulasan',
         'public-profiles'       => 'Profil Publik',
         'traffic'               => 'Lalu Lintas',

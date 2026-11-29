@@ -57,6 +57,7 @@ return [
         'tags'                  => '标签',
         'website'               => '网站',
         'webpages'              => '网页',
+        'announcement'          => '公告',
         'reviews'               => '评价',
         'public-profiles'       => '公开资料',
         'traffic'               => '流量',

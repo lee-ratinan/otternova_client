@@ -57,6 +57,7 @@ return [
         'tags'                  => 'Tags',
         'website'               => 'Website',
         'webpages'              => 'Web Pages',
+        'announcement'          => 'Announcement',
         'reviews'               => 'Reviews',
         'public-profiles'       => 'Public Profiles',
         'traffic'               => 'Traffic',
