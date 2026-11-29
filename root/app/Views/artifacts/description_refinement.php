@@ -19,9 +19,9 @@ $days  = (int) ($cap['window_days'] ?? 60);
                     <label class="form-label small mb-1" for="artifact-refine-source"><?= esc(lang('Artifacts.refinement.source')) ?></label>
                     <select class="form-select form-select-sm" id="artifact-refine-source" data-refine-source></select>
                 </div>
-                <button type="button" class="btn btn-sm btn-outline-primary" data-refine-button disabled>
+                <button type="button" class="btn btn-sm btn-outline-primary btn-ai" data-refine-button disabled>
                     <span class="spinner-border spinner-border-sm me-1 d-none" role="status" aria-hidden="true" data-refine-spinner></span>
-                    <i class="bi bi-stars me-1" data-refine-icon></i><?= esc(lang('Artifacts.refinement.button')) ?>
+                    <i class="bi bi-cpu-fill bi-ai-gradient me-1" data-refine-icon></i><?= esc(lang('Artifacts.refinement.button')) ?>
                 </button>
             </div>
             <div class="form-text" data-refine-help><?= esc(lang('Artifacts.refinement.help')) ?></div>

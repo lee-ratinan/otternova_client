@@ -726,9 +726,9 @@ $config       = [
         shown.map(function (item) { return el('li', { text: item }); })
           .concat(sources.missing.length > shown.length ? [el('li', { text: fill(R.more, [sources.missing.length - shown.length]) })] : [])));
     } else {
-      var button = el('button', { type: 'button', class: 'btn btn-outline-primary w-100', disabled: refining || !left }, refining
+      var button = el('button', { type: 'button', class: 'btn btn-outline-primary btn-ai w-100', disabled: refining || !left }, refining
         ? [el('span', { class: 'spinner-border spinner-border-sm me-1', role: 'status', 'aria-hidden': 'true' }), R.working]
-        : [el('i', { class: 'bi bi-stars' }), ' ' + R.button]);
+        : [el('i', { class: 'bi bi-cpu-fill bi-ai-gradient' }), ' ' + R.button]);
       button.addEventListener('click', function () { refineTexts(sources.sections); });
       body.appendChild(el('div', { class: 'd-grid' }, [button]));
     }
