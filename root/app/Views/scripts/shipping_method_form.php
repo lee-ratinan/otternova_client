@@ -7,12 +7,17 @@
  * The units follow "Fee based on": the business's currency for the order total, grams for the weight; changing it
  * clears the brackets, as they were in the other unit.
  * No brackets at all means free, which suits store pickup.
+ * The delivery area (shipping/areas_editor) shows for home delivery only, its provinces only for "only these
+ * provinces"; the search box hides the provinces that do not match, and the count says how many are ticked.
  *
  * @var string $formId     the shipping method form's DOM id
  * @var string $ratesField the hidden field of the brackets
  * @var array  $rates      the saved brackets, as v1/client/shipping-methods sends them
  * @var string $currency   the business's currency code
  * @var int    $max        the most brackets the API takes
+ * @var string $areaType   the method type that has delivery areas
+ * @var string $areaScope  the delivery area radios' name
+ * @var string $provinces  their value for "only these provinces"
  */
 $config = [
     'formId'     => $formId,
@@ -20,7 +25,11 @@ $config = [
     'rates'      => array_values($rates),
     'currency'   => $currency,
     'max'        => $max,
+    'areaType'   => $areaType,
+    'areaScope'  => $areaScope,
+    'provinces'  => $provinces,
     'labels'     => [
+        'areaCount'  => lang('ShippingMethods.area.count'),
         'columns'    => lang('ShippingMethods.rates.columns'),
         'noLimit'    => lang('ShippingMethods.rates.no-limit'),
         'remove'     => lang('ShippingMethods.rates.remove'),
@@ -150,5 +159,40 @@ $config = [
   form.addEventListener('reset', function () { setTimeout(function () { start(); render(); }, 0); });
 
   start();
+  render();
+})(<?= json_encode($config, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>);
+
+(function (cfg) {
+  'use strict';
+  var form = document.getElementById(cfg.formId);
+  var root = form && form.querySelector('[data-areas-editor]');
+  if (!root) { return; }
+  var type = form.elements.method_type;
+  var list = root.querySelector('[data-areas-list]');
+  var search = root.querySelector('[data-areas-search]');
+  var count = root.querySelector('[data-areas-count]');
+  var items = root.querySelectorAll('[data-area-item]');
+
+  function scope() {
+    var picked = root.querySelector('input[name="' + cfg.areaScope + '"]:checked');
+    return picked ? picked.value : '';
+  }
+  function render() {
+    root.hidden = !type || type.value !== cfg.areaType;
+    list.hidden = scope() !== cfg.provinces;
+    count.textContent = String(cfg.labels.areaCount).replace('{0}', root.querySelectorAll('[data-area-item] input:checked').length);
+  }
+  function filter() {
+    var q = search.value.trim().toLowerCase();
+    items.forEach(function (item) { item.hidden = q !== '' && item.getAttribute('data-search').indexOf(q) === -1; });
+  }
+
+  root.addEventListener('change', render);
+  search.addEventListener('input', filter);
+  // Enter in the search box filters; it does not send the form
+  search.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); } });
+  if (type) { type.addEventListener('change', render); }
+  form.addEventListener('reset', function () { setTimeout(function () { search.value = ''; filter(); render(); }, 0); });
+
   render();
 })(<?= json_encode($config, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>);

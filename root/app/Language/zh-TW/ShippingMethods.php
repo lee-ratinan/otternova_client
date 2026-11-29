@@ -18,11 +18,14 @@ return [
         'saved'         => '配送方式已儲存。',
         'failed'        => '無法儲存配送方式。請再試一次。',
         'invalid-rates' => '無法讀取運費級距。請重新載入頁面後再試一次。',
+        'type-blocked'  => '此類型暫不開放，請選擇其他類型。',
+        'areas-required' => '請至少勾選一個省份，或選擇配送至全國。',
     ],
     'heading'     => [
         'method'      => '配送方式',
         'fee'         => '運費',
         'translation' => '{0}',
+        'area'        => '配送區域',
     ],
     'fields'      => [
         'store'            => '門市',
@@ -35,6 +38,7 @@ return [
         'sort_order'       => '排序',
         'fee_basis'        => '運費依據',
         'free_over_amount' => '滿額免運（{0}）',
+        'delivery_area'    => '配送區域',
     ],
     'translation' => [
         'method_name' => '{0}名稱',
@@ -50,6 +54,13 @@ return [
         'by-subtotal' => '依訂單總額（{0} 個級距）',
         'by-weight'   => '依重量（{0} 個級距）',
         'free-from'   => '滿 {0} 免運',
+    ],
+    'area'        => [
+        'anywhere'   => '{0}全境',
+        'provinces'  => '僅限這些省份',
+        'search'     => '搜尋省份',
+        'only-count' => '僅限 {0} 個省份',
+        'count'      => '已勾選 {0} 個',
     ],
     'rates'       => [
         'add'           => '新增級距',
@@ -82,6 +93,7 @@ return [
         'sort-order'       => '數字越小越前面。',
         'fee-basis'        => '以下級距的計量單位。變更後需重新輸入級距。',
         'free-over-amount' => '達到此總額的訂單一律免運費，不論級距設定。留空表示不提供免運。',
+        'delivery-area'    => '僅限宅配。其他省份的顧客無法選擇此配送方式。',
         'translation-name' => '留空時，此語言將顯示上方的名稱。',
     ],
 ];

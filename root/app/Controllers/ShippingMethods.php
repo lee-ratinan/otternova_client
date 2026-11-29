@@ -16,6 +16,10 @@ use RuntimeException;
  * (fee_basis P, in the business's currency) or its weight (W, in grams), with free shipping from free_over_amount
  * whatever the basis. The brackets are edited in a table of their own (shipping/rates_editor, scripts/shipping_method_form),
  * sent as JSON in RATES_FIELD; no brackets at all means free.
+ *
+ * A home delivery method delivers anywhere in the business's country, or only to the provinces ticked (the API's
+ * business_shipping_area): shipping/areas_editor, sent as AREA_SCOPE_FIELD and AREAS_FIELD[]. Other countries are not
+ * offered yet.
  */
 class ShippingMethods extends BaseController
 {
@@ -25,6 +29,9 @@ class ShippingMethods extends BaseController
     private const BASIS_SUBTOTAL = 'P';
     private const BASIS_WEIGHT   = 'W';
 
+    /** Method types not offered yet: L (locker or pickup point) */
+    private const BLOCKED_TYPES = ['L'];
+
     /** The fields of the form that go to the API as "shipping_method" as they are */
     private const METHOD_FIELDS = ['method_type', 'method_name', 'description', 'fee_basis', 'free_over_amount', 'eta_days_min', 'eta_days_max', 'is_active', 'sort_order'];
 
@@ -33,6 +40,15 @@ class ShippingMethods extends BaseController
 
     /** The hidden field of the brackets editor: the brackets as JSON */
     private const RATES_FIELD = 'rates_json';
+
+    /** The method type that has delivery areas: home delivery */
+    private const AREA_TYPE = 'H';
+
+    /** The delivery area editor's fields: anywhere or only some provinces, and the provinces ticked */
+    private const AREA_SCOPE_FIELD = 'area_scope';
+    private const AREAS_FIELD      = 'area_subdivisions';
+    private const AREA_ANYWHERE    = 'A';
+    private const AREA_PROVINCES   = 'P';
 
     /** Form field names of a method's name and description in a language: translation_name_<language_code> */
     private const NAME_PREFIX        = 'translation_name_';
@@ -85,6 +101,7 @@ class ShippingMethods extends BaseController
                 'method_name' => self::methodName($method, $locale),
                 'store_name'  => '' === $storeId ? lang('ShippingMethods.all-stores') : ($storeNames[$storeId] ?? $storeId),
                 'method_type' => self::label('method_type', (string) ($method['method_type'] ?? '')),
+                'area'        => self::areaSummary((array) $method),
                 'fee'         => self::feeSummary((array) $method, $currency),
                 'is_active'   => (string) ($method['is_active'] ?? ''),
                 'sort_order'  => (int) ($method['sort_order'] ?? 0),
@@ -111,6 +128,8 @@ class ShippingMethods extends BaseController
         $methods = $this->loadMethods();
         $values  = [];
         $rates   = [];
+        $areas   = [];
+        $type    = '';
         if (null !== $publicId) {
             $method = self::find($methods, $publicId);
             if (null === $method) {
@@ -126,6 +145,8 @@ class ShippingMethods extends BaseController
                 $values[self::DESCRIPTION_PREFIX . $language] = (string) (((array) $texts)['description'] ?? '');
             }
             $rates = array_values((array) ($method['rates'] ?? []));
+            $areas = self::subdivisionsOf((array) $method);
+            $type  = (string) ($method['method_type'] ?? '');
         } elseif ('' !== (string) $this->request->getGet('store')) {
             $values['store_public_id'] = (string) $this->request->getGet('store');
         }
@@ -160,7 +181,7 @@ class ShippingMethods extends BaseController
                 'messages' => ['saved' => lang(null === $publicId ? 'ShippingMethods.form.created' : 'ShippingMethods.form.saved'),
                     'saveFailed' => lang('ShippingMethods.form.failed')],
                 'values'   => $values,
-                'fields'   => $this->fields($this->storeNames($locale), $currency, array_map(static fn (array $rate) => self::rateText($rate, $basis, $currency), $rates)),
+                'fields'   => $this->fields($this->storeNames($locale), $currency, array_map(static fn (array $rate) => self::rateText($rate, $basis, $currency), $rates), $areas, $type),
             ],
             'customScript' => view('scripts/shipping_method_form', [
                 'formId'     => $formId,
@@ -168,6 +189,9 @@ class ShippingMethods extends BaseController
                 'rates'      => $rates,
                 'currency'   => $currency,
                 'max'        => self::RATES_MAX,
+                'areaType'   => self::AREA_TYPE,
+                'areaScope'  => self::AREA_SCOPE_FIELD,
+                'provinces'  => self::AREA_PROVINCES,
             ]),
         ]);
     }
@@ -177,7 +201,8 @@ class ShippingMethods extends BaseController
      * shipping_method, rates, translations }, or, with public_id, v1/client/shipping-method/edit { public_id,
      * shipping_method, rates, translations }. store_public_id '' is every store (null), and the empty optional
      * fields (free_over_amount, eta_days_*, description) are null. The brackets are always sent, so a change of
-     * fee_basis carries its new brackets; the API writes nothing when they are the same.
+     * fee_basis carries its new brackets; the API writes nothing when they are the same. The areas are always sent
+     * too: none for anywhere in the business's country (and for any type but home delivery), else the provinces ticked.
      * The form has the texts in the web pages' languages only; on an edit, the other languages' are kept, as the API
      * replaces them all.
      */
@@ -192,6 +217,10 @@ class ShippingMethods extends BaseController
         }
         $store = trim((string) ($post['store_public_id'] ?? ''));
         $method['store_public_id'] = '' === $store ? null : $store;
+
+        if (in_array($method['method_type'], self::BLOCKED_TYPES, true)) {
+            return $this->saveFailed(422, ['errors' => ['method_type' => lang('ShippingMethods.form.type-blocked')]], lang('ShippingMethods.form.failed'));
+        }
 
         $ratesIn = json_decode((string) ($post[self::RATES_FIELD] ?? ''), true);
         if (! is_array($ratesIn) || ! array_is_list($ratesIn)) {
@@ -209,6 +238,17 @@ class ShippingMethods extends BaseController
                 $rate[$field] = '' === $value ? null : $value;
             }
             $rates[] = $rate;
+        }
+
+        $areas = [];
+        if (self::AREA_TYPE === $method['method_type'] && self::AREA_PROVINCES === (string) ($post[self::AREA_SCOPE_FIELD] ?? '')) {
+            $country = self::country();
+            foreach (array_unique(array_filter((array) ($post[self::AREAS_FIELD] ?? []), 'is_string')) as $code) {
+                $areas[] = ['country_code' => $country, 'subdivision_code' => $code];
+            }
+            if ([] === $areas) {
+                return $this->saveFailed(422, ['errors' => ['areas' => lang('ShippingMethods.form.areas-required')]], lang('ShippingMethods.form.failed'));
+            }
         }
 
         $names = [];
@@ -230,7 +270,7 @@ class ShippingMethods extends BaseController
             ];
         }
 
-        $payload = ['shipping_method' => $method, 'rates' => $rates, 'translations' => (object) $names];
+        $payload = ['shipping_method' => $method, 'rates' => $rates, 'areas' => $areas, 'translations' => (object) $names];
         [$code, $body] = '' === $publicId
             ? $this->callApi('v1/client/shipping-method/create', ['business_slug' => (string) currentBusinessSlug()] + $payload)
             : $this->callApi('v1/client/shipping-method/edit', ['public_id' => $publicId] + $payload);
@@ -254,22 +294,30 @@ class ShippingMethods extends BaseController
      * @param array<string, string> $stores    public_id => name
      * @param string                $currency  the business's currency code
      * @param list<string>          $rateTexts the saved brackets as they read, for the view pane
+     * @param list<string>          $areas     the provinces saved, subdivision codes; none = anywhere in the country
+     * @param string                $type      the saved method_type, '' for a new method
      */
-    private function fields(array $stores, string $currency, array $rateTexts): array
+    private function fields(array $stores, string $currency, array $rateTexts, array $areas = [], string $type = ''): array
     {
         $storeOptions = ['' => lang('ShippingMethods.all-stores')] + $stores;
         $types        = (array) lang('ShippingMethods.enum.method_type');
         $bases        = (array) lang('ShippingMethods.enum.fee_basis');
         $statuses     = (array) lang('ShippingMethods.enum.is_active');
+        // a blocked type is shown, but greyed out, and cannot be saved
+        $typeOptions  = [];
+        foreach ($types as $value => $label) {
+            $typeOptions[] = ['value' => $value, 'label' => $label, 'disabled' => in_array($value, self::BLOCKED_TYPES, true)];
+        }
         $days         = static fn ($v) => '' === (string) $v ? '—' : (string) $v;
+        $subdivisions = listSupportedSubdivisions(self::country());
 
         $fields = [
             ['type' => 'heading', 'label' => lang('ShippingMethods.heading.method')],
             ['name' => 'store_public_id', 'type' => 'select', 'label' => lang('ShippingMethods.fields.store'), 'options' => $stores,
                 'placeholder' => lang('ShippingMethods.all-stores'), 'view' => static fn ($v) => $storeOptions[(string) $v] ?? $v,
                 'help' => lang('ShippingMethods.help.store')],
-            ['name' => 'method_type', 'type' => 'select', 'label' => lang('ShippingMethods.fields.method_type'), 'options' => $types,
-                'rules' => 'required|in_list[H,L,S]', 'view' => static fn ($v) => $types[(string) $v] ?? $v, 'help' => lang('ShippingMethods.help.method-type')],
+            ['name' => 'method_type', 'type' => 'select', 'label' => lang('ShippingMethods.fields.method_type'), 'options' => $typeOptions,
+                'rules' => 'required|in_list[' . implode(',', array_diff(array_keys($types), self::BLOCKED_TYPES)) . ']', 'view' => static fn ($v) => $types[(string) $v] ?? $v, 'help' => lang('ShippingMethods.help.method-type')],
             ['name' => 'method_name', 'type' => 'text', 'label' => lang('ShippingMethods.fields.method_name'), 'rules' => 'required|max_length[' . self::NAME_MAX . ']',
                 'help' => lang('ShippingMethods.help.method-name')],
             ['name' => 'description', 'type' => 'textarea', 'label' => lang('ShippingMethods.fields.description'), 'rules' => 'max_length[' . self::DESCRIPTION_MAX . ']',
@@ -284,6 +332,13 @@ class ShippingMethods extends BaseController
             ['name' => 'sort_order', 'type' => 'number', 'label' => lang('ShippingMethods.fields.sort_order'), 'default' => 0,
                 'rules' => 'required|is_natural|less_than_equal_to[255]', 'attrs' => ['min' => 0, 'max' => 255, 'step' => 1],
                 'help' => lang('ShippingMethods.help.sort-order')],
+
+            ['type' => 'html', 'show_in' => ['create', 'edit'], 'html' => view('shipping/areas_editor', [
+                'scopeField' => self::AREA_SCOPE_FIELD, 'field' => self::AREAS_FIELD, 'country' => self::countryName(), 'subdivisions' => $subdivisions,
+                'selected' => $areas, 'anywhere' => self::AREA_ANYWHERE, 'provinces' => self::AREA_PROVINCES])],
+            ['type' => 'html', 'show_in' => ['view'], 'html' => self::AREA_TYPE === $type
+                ? view('shipping/areas_view', ['country' => self::countryName(), 'names' => array_map(static fn ($code) => $subdivisions[$code] ?? $code, $areas)])
+                : ''],
 
             ['type' => 'heading', 'label' => lang('ShippingMethods.heading.fee')],
             ['name' => 'fee_basis', 'type' => 'select', 'label' => lang('ShippingMethods.fields.fee_basis'), 'options' => $bases,
@@ -329,6 +384,7 @@ class ShippingMethods extends BaseController
                 ['data' => 'method_name', 'title' => lang('ShippingMethods.fields.method_name')],
                 ['data' => 'store_name', 'title' => lang('ShippingMethods.fields.store')],
                 ['data' => 'method_type', 'title' => lang('ShippingMethods.fields.method_type')],
+                ['data' => 'area', 'title' => lang('ShippingMethods.fields.delivery_area'), 'orderable' => false],
                 ['data' => 'fee', 'title' => lang('ShippingMethods.list.fee'), 'orderable' => false],
                 ['data' => 'is_active', 'title' => lang('ShippingMethods.fields.is_active'), 'type' => 'badge', 'badges' => [
                     self::ACTIVE   => ['label' => lang('ShippingMethods.enum.is_active')[self::ACTIVE], 'class' => 'bg-success'],
@@ -355,6 +411,43 @@ class ShippingMethods extends BaseController
             $text .= ' · ' . lang('ShippingMethods.summary.free-from', [self::money($method['free_over_amount'], $currency)]);
         }
         return $text;
+    }
+
+    /**
+     * Where a method delivers, in a few words for the list: anywhere in the country, a province or two by name, or how
+     * many; '—' for a method that is not home delivery
+     */
+    private static function areaSummary(array $method): string
+    {
+        if (self::AREA_TYPE !== ($method['method_type'] ?? '')) {
+            return '—';
+        }
+        $codes = self::subdivisionsOf($method);
+        if ([] === $codes) {
+            return lang('ShippingMethods.area.anywhere', [self::countryName()]);
+        }
+        if (count($codes) > 2) {
+            return lang('ShippingMethods.area.only-count', [count($codes)]);
+        }
+        $names = listSupportedSubdivisions(self::country());
+        return implode(', ', array_map(static fn ($code) => $names[$code] ?? $code, $codes));
+    }
+
+    /**
+     * The provinces a method's areas list, subdivision codes; none = anywhere in the country
+     * @param array $method as v1/client/shipping-methods sends it
+     * @return list<string>
+     */
+    private static function subdivisionsOf(array $method): array
+    {
+        $codes = [];
+        foreach ((array) ($method['areas'] ?? []) as $area) {
+            $code = (string) (((array) $area)['subdivision_code'] ?? '');
+            if ('' !== $code) {
+                $codes[] = $code;
+            }
+        }
+        return $codes;
     }
 
     /**
@@ -391,6 +484,24 @@ class ShippingMethods extends BaseController
     {
         $business = session('business');
         return is_array($business) ? (string) ($business['business']['currency_code'] ?? '') : '';
+    }
+
+    /**
+     * The session business's country code, the only one it delivers in for now
+     */
+    private static function country(): string
+    {
+        $business = session('business');
+        return is_array($business) ? (string) ($business['business']['country_code'] ?? '') : '';
+    }
+
+    /**
+     * The session business's country as it reads
+     */
+    private static function countryName(): string
+    {
+        $country = self::country();
+        return listCountries()[$country] ?? $country;
     }
 
     // ---------------------------------------------------------------- loading

@@ -18,11 +18,14 @@ return [
         'saved'         => '配送方式已保存。',
         'failed'        => '无法保存配送方式。请再试一次。',
         'invalid-rates' => '无法读取运费区间。请重新加载页面后再试。',
+        'type-blocked'  => '此类型暂不可用，请选择其他类型。',
+        'areas-required' => '请至少勾选一个省份，或选择配送至全国。',
     ],
     'heading'     => [
         'method'      => '配送方式',
         'fee'         => '运费',
         'translation' => '{0}',
+        'area'        => '配送区域',
     ],
     'fields'      => [
         'store'            => '门店',
@@ -35,6 +38,7 @@ return [
         'sort_order'       => '排序',
         'fee_basis'        => '运费依据',
         'free_over_amount' => '满额免运费（{0}）',
+        'delivery_area'    => '配送区域',
     ],
     'translation' => [
         'method_name' => '{0}名称',
@@ -50,6 +54,13 @@ return [
         'by-subtotal' => '按订单总额（{0} 个区间）',
         'by-weight'   => '按重量（{0} 个区间）',
         'free-from'   => '满 {0} 免运费',
+    ],
+    'area'        => [
+        'anywhere'   => '{0}全境',
+        'provinces'  => '仅限这些省份',
+        'search'     => '搜索省份',
+        'only-count' => '仅限 {0} 个省份',
+        'count'      => '已勾选 {0} 个',
     ],
     'rates'       => [
         'add'           => '添加区间',
@@ -82,6 +93,7 @@ return [
         'sort-order'       => '数字越小越靠前。',
         'fee-basis'        => '以下区间的计量单位。更改后需重新输入区间。',
         'free-over-amount' => '达到此总额的订单一律免运费，不论区间设定。留空表示不提供免运费。',
+        'delivery-area'    => '仅限送货上门。其他省份的顾客无法选择此配送方式。',
         'translation-name' => '留空时，此语言将显示上方的名称。',
     ],
 ];

@@ -18,11 +18,14 @@ return [
         'saved'         => 'Metode pengiriman disimpan.',
         'failed'        => 'Tidak dapat menyimpan metode pengiriman. Silakan coba lagi.',
         'invalid-rates' => 'Rentang biaya tidak dapat dibaca. Silakan muat ulang halaman dan coba lagi.',
+        'type-blocked'  => 'Jenis ini belum tersedia. Silakan pilih yang lain.',
+        'areas-required' => 'Silakan centang minimal satu provinsi, atau pilih kirim ke seluruh negeri.',
     ],
     'heading'     => [
         'method'      => 'Metode Pengiriman',
         'fee'         => 'Biaya Pengiriman',
         'translation' => 'Dalam {0}',
+        'area'        => 'Area Pengiriman',
     ],
     'fields'      => [
         'store'            => 'Toko',
@@ -35,6 +38,7 @@ return [
         'sort_order'       => 'Urutan',
         'fee_basis'        => 'Biaya Berdasarkan',
         'free_over_amount' => 'Gratis Ongkir Mulai ({0})',
+        'delivery_area'    => 'Area Pengiriman',
     ],
     'translation' => [
         'method_name' => 'Nama dalam {0}',
@@ -50,6 +54,13 @@ return [
         'by-subtotal' => 'Berdasarkan total pesanan ({0} rentang)',
         'by-weight'   => 'Berdasarkan berat ({0} rentang)',
         'free-from'   => 'gratis mulai {0}',
+    ],
+    'area'        => [
+        'anywhere'   => 'Di mana saja di {0}',
+        'provinces'  => 'Hanya provinsi ini',
+        'search'     => 'Cari provinsi',
+        'only-count' => 'Hanya {0} provinsi',
+        'count'      => '{0} dicentang',
     ],
     'rates'       => [
         'add'           => 'Tambah Rentang',
@@ -82,6 +93,7 @@ return [
         'sort-order'       => 'Angka yang lebih kecil ditampilkan lebih dulu.',
         'fee-basis'        => 'Satuan pengukuran rentang di bawah. Mengubahnya berarti memasukkan ulang rentang.',
         'free-over-amount' => 'Pesanan dengan total ini atau lebih dikirim gratis, apa pun rentangnya. Kosongkan jika tidak ada gratis ongkir.',
+        'delivery-area'    => 'Hanya untuk pengiriman ke rumah. Pelanggan di provinsi lain tidak dapat memilih metode ini.',
         'translation-name' => 'Jika dikosongkan, nama di atas ditampilkan dalam bahasa ini.',
     ],
 ];

@@ -18,11 +18,14 @@ return [
         'saved'         => 'Kaedah penghantaran disimpan.',
         'failed'        => 'Tidak dapat menyimpan kaedah penghantaran. Sila cuba lagi.',
         'invalid-rates' => 'Julat caj tidak dapat dibaca. Sila muat semula halaman dan cuba lagi.',
+        'type-blocked'  => 'Jenis ini belum tersedia lagi. Sila pilih yang lain.',
+        'areas-required' => 'Sila tandakan sekurang-kurangnya satu negeri, atau pilih hantar ke seluruh negara.',
     ],
     'heading'     => [
         'method'      => 'Kaedah Penghantaran',
         'fee'         => 'Caj Penghantaran',
         'translation' => 'Dalam {0}',
+        'area'        => 'Kawasan Penghantaran',
     ],
     'fields'      => [
         'store'            => 'Kedai',
@@ -35,6 +38,7 @@ return [
         'sort_order'       => 'Susunan',
         'fee_basis'        => 'Caj Berdasarkan',
         'free_over_amount' => 'Penghantaran Percuma Dari ({0})',
+        'delivery_area'    => 'Kawasan Penghantaran',
     ],
     'translation' => [
         'method_name' => 'Nama dalam {0}',
@@ -50,6 +54,13 @@ return [
         'by-subtotal' => 'Mengikut jumlah pesanan ({0} julat)',
         'by-weight'   => 'Mengikut berat ({0} julat)',
         'free-from'   => 'percuma dari {0}',
+    ],
+    'area'        => [
+        'anywhere'   => 'Di mana-mana di {0}',
+        'provinces'  => 'Negeri ini sahaja',
+        'search'     => 'Cari negeri',
+        'only-count' => '{0} negeri sahaja',
+        'count'      => '{0} ditandakan',
     ],
     'rates'       => [
         'add'           => 'Tambah Julat',
@@ -82,6 +93,7 @@ return [
         'sort-order'       => 'Nombor yang lebih kecil dipaparkan dahulu.',
         'fee-basis'        => 'Unit ukuran julat di bawah. Menukarnya bermakna memasukkan julat semula.',
         'free-over-amount' => 'Pesanan dengan jumlah ini atau lebih dihantar percuma, tanpa mengira julat. Biarkan kosong untuk tiada penghantaran percuma.',
+        'delivery-area'    => 'Penghantaran ke rumah sahaja. Pelanggan di negeri lain tidak boleh memilih kaedah ini.',
         'translation-name' => 'Jika dibiarkan kosong, nama di atas dipaparkan dalam bahasa ini.',
     ],
 ];

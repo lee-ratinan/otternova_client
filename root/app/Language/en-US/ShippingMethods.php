@@ -18,11 +18,14 @@ return [
         'saved'         => 'Shipping method saved.',
         'failed'        => 'Could not save the shipping method. Please try again.',
         'invalid-rates' => 'The fee brackets could not be read. Please reload the page and try again.',
+        'type-blocked'  => 'This type is not available yet. Please choose another.',
+        'areas-required' => 'Please tick at least one province, or choose to deliver anywhere in the country.',
     ],
     'heading'     => [
         'method'      => 'Shipping Method',
         'fee'         => 'Shipping Fee',
         'translation' => 'In {0}',
+        'area'        => 'Delivery Area',
     ],
     'fields'      => [
         'store'            => 'Store',
@@ -35,6 +38,7 @@ return [
         'sort_order'       => 'Sort Order',
         'fee_basis'        => 'Fee Based On',
         'free_over_amount' => 'Free Shipping From ({0})',
+        'delivery_area'    => 'Delivery Area',
     ],
     'translation' => [
         'method_name' => 'Name in {0}',
@@ -50,6 +54,13 @@ return [
         'by-subtotal' => 'By order total ({0} brackets)',
         'by-weight'   => 'By weight ({0} brackets)',
         'free-from'   => 'free from {0}',
+    ],
+    'area'        => [
+        'anywhere'   => 'Anywhere in {0}',
+        'provinces'  => 'Only these provinces',
+        'search'     => 'Search provinces',
+        'only-count' => '{0} provinces only',
+        'count'      => '{0} ticked',
     ],
     'rates'       => [
         'add'           => 'Add Bracket',
@@ -82,6 +93,7 @@ return [
         'sort-order'       => 'Lower numbers are shown first.',
         'fee-basis'        => 'What the brackets below are measured in. Changing it means entering the brackets again.',
         'free-over-amount' => 'Orders of this total or more ship free, whatever the brackets say. Leave empty for no free shipping.',
+        'delivery-area'    => 'Home delivery only. Customers in other provinces cannot choose this method.',
         'translation-name' => 'Left empty, the name above is shown in this language.',
     ],
 ];
