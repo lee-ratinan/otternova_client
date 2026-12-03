@@ -81,13 +81,15 @@ class App extends BaseConfig
     | DO NOT CHANGE THIS UNLESS YOU FULLY UNDERSTAND THE REPERCUSSIONS!!
     |
     */
-    public string $permittedURIChars = 'a-z 0-9~%.:_\-'
+    public string $permittedURIChars = 'a-z 0-9~%.:_\-' // the same as otternova_client, so every business_slug is a store address
     . '\x{0E00}-\x{0E7F}'  // Thai
     . '\x{3400}-\x{4DBF}'  // CJK Extension A
     . '\x{4E00}-\x{9FFF}'  // CJK Unified Ideographs
     . '\x{3040}-\x{309F}'  // Hiragana
     . '\x{30A0}-\x{30FF}'  // Katakana
-    . '\x{AC00}-\x{D7AF}'  // Hangul
+    . '\x{AC00}-\x{D7AF}'  // Hangul Syllables
+    . '\x{1100}-\x{11FF}'  // Hangul Jamo
+    . '\x{3130}-\x{318F}'  // Hangul Compatibility Jamo
     . '\x{00C0}-\x{024F}'  // Latin-1 Supplement + Latin Extended-A/B
     . '\x{1E00}-\x{1EFF}'; // Latin Extended Additional (Vietnamese)
 

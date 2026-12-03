@@ -16,6 +16,8 @@
         <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@400..700&family=Prompt:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
     <?php elseif ('ja' == $locale): ?>
         <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700&family=Noto+Serif+JP:wght@400..700&display=swap" rel="stylesheet">
+    <?php elseif ('ko' == $locale): ?>
+        <link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400..700&family=Noto+Serif+KR:wght@400..700&display=swap" rel="stylesheet">
     <?php elseif ('zh-TW' == $locale): ?>
         <link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400..700&family=Noto+Serif+TC:wght@400..700&display=swap" rel="stylesheet">
     <?php elseif ('zh-SG' == $locale): ?>
@@ -27,6 +29,9 @@
     <link href="<?= assets_url('vendor/bootstrap5.3.8/css/bootstrap.min.css') ?>" rel="stylesheet">
     <link href="<?= assets_url('vendor/bootstrap-icons1.13.1/bootstrap-icons.css') ?>" rel="stylesheet">
     <!-- Template Main CSS File -->
+    <style>
+        :root {<?php foreach (listTypefaces($locale) as $key => $values) : ?><?= $key . ': ' . $values ?>;<?php endforeach; ?>}
+    </style>
     <link href="<?= assets_url('themes/client/css/main.css') ?>" rel="stylesheet">
     <!-- =======================================================
       * Template Name: TrendyAdmin - Bootstrap Admin Template
