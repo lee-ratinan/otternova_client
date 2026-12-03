@@ -1923,6 +1923,7 @@ if (! function_exists('fb_script')) {
           var list = r.data.errors ? applyServerErrors(r.data.errors) : [];
           if (!list.length) { list = [r.data.message || (cfg.upload ? cfg.messages.uploadFailed : cfg.messages.saveFailed)]; }
           notify('error', list.map(esc).join('<br>'), r.data.errors ? cfg.messages.fixErrors : '');
+          form.dispatchEvent(new CustomEvent('fb:failed', { bubbles: true, detail: r.data }));
         }
       } catch (err) {
         notify('error', esc(cfg.upload ? cfg.messages.uploadFailed : cfg.messages.saveFailed));

@@ -86,6 +86,8 @@ return [
         'stock'         => '库存',
         'stock-help'    => '每家门店的数量；若门店不供应此规格，请留空。',
         'error'         => '规格 {0}：{1}',
+        'stock-at'      => '{0} 的库存',
+        'stock-now'     => '现为 {0}',
         'hours'         => '小时',
         'minutes-short' => '分钟',
         'duration-invalid' => '请以小时和分钟输入时长：至少 1 分钟。',

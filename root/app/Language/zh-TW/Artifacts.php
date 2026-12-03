@@ -86,6 +86,8 @@ return [
         'stock'         => '庫存',
         'stock-help'    => '每間門市的數量；若門市不供應此規格，請留空。',
         'error'         => '規格 {0}：{1}',
+        'stock-at'      => '{0} 的庫存',
+        'stock-now'     => '現為 {0}',
         'hours'         => '小時',
         'minutes-short' => '分鐘',
         'duration-invalid' => '請以小時和分鐘輸入時長：至少 1 分鐘。',

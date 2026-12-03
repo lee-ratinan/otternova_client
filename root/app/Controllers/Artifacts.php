@@ -8,6 +8,7 @@ use CodeIgniter\HTTP\RedirectResponse;
 use CodeIgniter\HTTP\ResponseInterface;
 use CURLFile;
 use RuntimeException;
+use Throwable;
 
 /**
  * The products (P) and services (S) of the session business, "artifacts" in the API: the list, the form of one with
@@ -328,7 +329,7 @@ class Artifacts extends BaseController
             ? $this->callApi('v1/client/artifact/create', ['business_slug' => (string) currentBusinessSlug()] + $payload)
             : $this->callApi('v1/client/artifact/edit', ['public_id' => $publicId] + $payload);
         if ($code !== 200 || ($body['status'] ?? '') !== 'success') {
-            return $this->artifactFailed($code, $body);
+            return $this->artifactFailed($code, $body, $variants);
         }
         $savedId = (string) ($body['data']['artifact']['public_id'] ?? $publicId);
         return $this->response->setJSON([
@@ -665,15 +666,30 @@ class Artifacts extends BaseController
     /**
      * Form response of a failed create or edit: the API names the errors of the names translations.<language>.<column>
      * and those of a variant variants.<index>.<field>; the first are renamed for the form, the others told by the
-     * variant's number, as the variants editor is not one of the form's fields
+     * variant's number, as the variants editor is not one of the form's fields. A stock count refused because the
+     * stock moved since the form was opened (409, data.stock) names the store, and gives the editor the stock now
+     * @param list<array> $variants as they were sent, to tell which store a variants.<i>.inventory.<j> error is of
      */
-    private function artifactFailed(int $code, array $body): ResponseInterface
+    private function artifactFailed(int $code, array $body, array $variants = []): ResponseInterface
     {
         $columns = lang('Artifacts.variants.column');
-        $errors  = [];
+        $stock   = array_values(array_filter((array) ($body['data']['stock'] ?? []), 'is_array'));
+        $stores  = [];
+        if ([] !== $stock) {
+            try {
+                $stores = array_column($this->storeOptions($this->request->getLocale()), 'name', 'public_id');
+            } catch (Throwable) {
+                $stores = []; // the error is still told, without the store's name
+            }
+        }
+        $errors = [];
         foreach ((array) ($body['errors'] ?? []) as $key => $message) {
             $key = (string) $key;
-            if (preg_match('/^translations\.([^.]+)(?:\.(artifact_name|artifact_description))?$/', $key, $m)) {
+            if (preg_match('/^variants\.(\d+)\.inventory\.(\d+)\./', $key, $m)) {
+                $store        = (string) ($variants[(int) $m[1]]['inventory'][(int) $m[2]]['store_public_id'] ?? '');
+                $field        = isset($stores[$store]) ? lang('Artifacts.variants.stock-at', [$stores[$store]]) : lang('Artifacts.variants.stock');
+                $errors[$key] = lang('Artifacts.variants.error', [(int) $m[1] + 1, $field . ': ' . $message]);
+            } elseif (preg_match('/^translations\.([^.]+)(?:\.(artifact_name|artifact_description))?$/', $key, $m)) {
                 $errors[('artifact_description' === ($m[2] ?? '') ? self::DESCRIPTION_PREFIX : self::NAME_PREFIX) . $m[1]] = $message;
             } elseif (preg_match('/^variants\.(\d+)\.([a-z_]+)/', $key, $m)) {
                 $field        = isset($columns[$m[2]]) ? $columns[$m[2]] . ': ' : '';
@@ -686,6 +702,7 @@ class Artifacts extends BaseController
             'success'   => false,
             'message'   => $body['message'] ?? lang('Artifacts.form.failed'),
             'errors'    => $errors ?: null,
+            'stock'     => $stock ?: null,
             'csrf_hash' => csrf_hash(),
         ]);
     }

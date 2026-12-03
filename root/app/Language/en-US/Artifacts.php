@@ -86,6 +86,8 @@ return [
         'stock'         => 'Stock',
         'stock-help'    => 'The quantity at each store; leave a store empty when it does not stock this variant.',
         'error'         => 'Variant {0}: {1}',
+        'stock-at'      => 'Stock at {0}',
+        'stock-now'     => 'Now {0}',
         'hours'         => 'hr',
         'minutes-short' => 'min',
         'duration-invalid' => 'Enter the duration in hours and minutes: at least 1 minute.',

@@ -86,6 +86,8 @@ return [
         'stock'         => '재고',
         'stock-help'    => '매장별 수량입니다. 이 옵션 상품을 취급하지 않는 매장은 비워 두세요.',
         'error'         => '옵션 상품 {0}: {1}',
+        'stock-at'      => '{0}의 재고',
+        'stock-now'     => '현재 {0}',
         'hours'         => '시간',
         'minutes-short' => '분',
         'duration-invalid' => '소요 시간을 시간과 분으로 입력해 주세요(최소 1분).',

@@ -86,6 +86,8 @@ return [
         'stock'         => 'Stok',
         'stock-help'    => 'Kuantiti di setiap kedai; biarkan kosong bagi kedai yang tidak menyimpan stok varian ini.',
         'error'         => 'Varian {0}: {1}',
+        'stock-at'      => 'Stok di {0}',
+        'stock-now'     => 'Kini {0}',
         'hours'         => 'jam',
         'minutes-short' => 'min',
         'duration-invalid' => 'Masukkan tempoh dalam jam dan minit: sekurang-kurangnya 1 minit.',

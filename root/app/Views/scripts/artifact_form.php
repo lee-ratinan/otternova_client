@@ -47,6 +47,7 @@ $config = [
         'needsAttributes' => lang('Artifacts.variants.needs-attributes'),
         'stock'         => lang('Artifacts.variants.stock'),
         'stockHelp'     => lang('Artifacts.variants.stock-help'),
+        'stockNow'      => lang('Artifacts.variants.stock-now'),
         'column'        => lang('Artifacts.variants.column'),
         'statuses'      => lang('Artifacts.enum.variant_status'),
         'bookingTypes'  => lang('Artifacts.enum.booking_type'),
@@ -137,7 +138,7 @@ $config = [
 
     function blank() {
       return { public_id: '', sku: '', barcode: '', price_active: '', price_compare: '', variant_status: 'A', weight_grams: '', duration_minutes: '',
-        duration_h: '', duration_m: '', booking_type: 'A', staff_required: '1', capacity: '', values: {}, stock: {},
+        duration_h: '', duration_m: '', booking_type: 'A', staff_required: '1', capacity: '', values: {}, stock: {}, counted: {}, shown: {}, moved: {},
         own_window: false, win_horizon: '', win_unit: 'M', win_value: '', win_time: '' };
     }
     function text(v) { return v === null || v === undefined ? '' : String(v); }
@@ -159,12 +160,17 @@ $config = [
       rows = (ed.variants || []).map(function (v) {
         var values = {};
         (v.attribute_values || []).forEach(function (x) { values[x.attribute_public_id] = x.value_public_id; used[x.attribute_public_id] = true; });
-        var stock = {};
-        (v.inventory || []).forEach(function (s) { stock[s.store_public_id] = text(s.quantity); });
+        // the stock as loaded: a count is sent only when changed, with the figure it was made against (shown)
+        var stock = {}, counted = {}, shown = {};
+        (v.inventory || []).forEach(function (s) {
+          stock[s.store_public_id] = counted[s.store_public_id] = text(s.quantity);
+          shown[s.store_public_id] = Number(s.quantity);
+        });
         return splitMinutes({
           public_id: v.public_id, sku: text(v.sku), barcode: text(v.barcode), price_active: text(v.price_active), price_compare: text(v.price_compare),
           variant_status: v.variant_status || 'A', weight_grams: text(v.weight_grams), duration_minutes: text(v.duration_minutes),
           booking_type: v.booking_type || 'A', staff_required: text(v.staff_required || 1), capacity: text(v.capacity), values: values, stock: stock,
+          counted: counted, shown: shown, moved: {},
           moderation: v.moderation_status || 'N',
           // its own booking window, or none (null) for the business's
           own_window: v.booking_horizon_days !== null && v.booking_horizon_days !== undefined, win_horizon: text(v.booking_horizon_days),
@@ -248,8 +254,12 @@ $config = [
         if (product && stores.length) {
           html += '<tr><td></td><td colspan="' + (width - 1) + '" class="pt-0 border-top-0"><div class="d-flex flex-wrap align-items-center gap-2 small">'
             + '<span class="text-muted" title="' + esc(L.stockHelp) + '">' + esc(L.stock) + '</span>' + stores.map(function (s) {
-              return '<label class="d-inline-flex align-items-center gap-1">' + esc(s.name) + ' <input type="number" step="1" class="form-control form-control-sm" style="width: 6rem;" data-row="' + i
-                + '" data-store="' + esc(s.public_id) + '" value="' + esc(r.stock[s.public_id] || '') + '"></label>';
+              // the stock moved since the form was opened: what it is now, beside what was typed
+              var moved = r.moved[s.public_id];
+              return '<label class="d-inline-flex align-items-center gap-1">' + esc(s.name) + ' <input type="number" min="0" step="1" class="form-control form-control-sm'
+                + (moved !== undefined ? ' is-invalid' : '') + '" style="width: 6rem;" data-row="' + i
+                + '" data-store="' + esc(s.public_id) + '" value="' + esc(r.stock[s.public_id] || '') + '">'
+                + (moved !== undefined ? '<span class="text-danger">' + esc(fmt(L.stockNow, [moved])) + '</span>' : '') + '</label>';
             }).join('') + '</div></td></tr>';
         }
         return html;
@@ -340,8 +350,15 @@ $config = [
         if (product) {
           v.barcode = r.barcode;
           v.weight_grams = r.weight_grams;
-          v.inventory = stores.map(function (s) { return { store_public_id: s.public_id, quantity: r.stock[s.public_id] || '' }; })
-            .filter(function (s) { return s.quantity !== ''; });
+          // only the counts changed: one left as loaded would overwrite what orders took since
+          v.inventory = stores.filter(function (s) {
+            var q = r.stock[s.public_id] || '';
+            return q !== '' && q !== (r.counted[s.public_id] || '');
+          }).map(function (s) {
+            var count = { store_public_id: s.public_id, quantity: r.stock[s.public_id] };
+            if (r.shown[s.public_id] !== undefined) { count.shown = r.shown[s.public_id]; }
+            return count;
+          });
         } else {
           v.duration_minutes = r.duration_minutes;
           v.booking_type = r.booking_type;
@@ -366,7 +383,14 @@ $config = [
       var r = rows[Number(t.getAttribute('data-row'))];
       if (!t.hasAttribute('data-row') || !r) { return; }
       if (t.hasAttribute('data-attr')) { r.values[t.getAttribute('data-attr')] = t.value; }
-      else if (t.hasAttribute('data-store')) { r.stock[t.getAttribute('data-store')] = t.value.trim(); }
+      else if (t.hasAttribute('data-store')) {
+        r.stock[t.getAttribute('data-store')] = t.value.trim();
+        if (r.moved[t.getAttribute('data-store')] !== undefined) {
+          delete r.moved[t.getAttribute('data-store')];
+          t.classList.remove('is-invalid');
+          if (t.nextElementSibling) { t.nextElementSibling.remove(); }
+        }
+      }
       else if (t.hasAttribute('data-key')) {
         r[t.getAttribute('data-key')] = t.value.trim();
         if (/^duration_[hm]$/.test(t.getAttribute('data-key'))) { joinMinutes(r); }
@@ -412,6 +436,25 @@ $config = [
       }
     });
     if (typeSelect && !ed.type) { typeSelect.addEventListener('change', renderTable); }
+    // a stock count refused because the stock moved since the form was opened: the counts typed stay, now made
+    // against the stock as it is, shown beside each, so saving again is a count of what is there now
+    form.addEventListener('fb:failed', function (e) {
+      var stock = (e.detail && e.detail.stock) || [];
+      if (!stock.length) { return; }
+      stock.forEach(function (s) {
+        rows.forEach(function (r) {
+          if (r.public_id !== s.variant_public_id) { return; }
+          r.shown[s.store_public_id] = Number(s.quantity);
+          r.counted[s.store_public_id] = text(s.quantity);
+          r.moved[s.store_public_id] = s.quantity;
+        });
+        (ed.variants || []).forEach(function (v) {
+          if (v.public_id !== s.variant_public_id) { return; }
+          (v.inventory || []).forEach(function (x) { if (x.store_public_id === s.store_public_id) { x.quantity = s.quantity; } });
+        });
+      });
+      renderTable();
+    });
     // Cancel resets the form's inputs: the variants go back to the saved ones too
     form.addEventListener('reset', function () {
       setTimeout(function () { start(); renderOptions(); renderTable(); syncTax(); }, 0);

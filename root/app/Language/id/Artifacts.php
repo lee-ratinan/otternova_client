@@ -86,6 +86,8 @@ return [
         'stock'         => 'Stok',
         'stock-help'    => 'Jumlah di setiap toko; kosongkan toko yang tidak menyediakan varian ini.',
         'error'         => 'Varian {0}: {1}',
+        'stock-at'      => 'Stok di {0}',
+        'stock-now'     => 'Sekarang {0}',
         'hours'         => 'jam',
         'minutes-short' => 'mnt',
         'duration-invalid' => 'Masukkan durasi dalam jam dan menit: minimal 1 menit.',
