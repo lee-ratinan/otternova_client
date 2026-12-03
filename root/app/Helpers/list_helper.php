@@ -27,8 +27,7 @@ if (!function_exists("listSocialMediaKeys")) {
             "instagram" => "Instagram",
             "linkedin"  => "LinkedIn",
             "youtube"   => "Youtube",
-            "line"      => "Line",
-            "tiktok"    => "Tiktok",
+            "globe"     => "Website",
         ];
     }
 }
@@ -41,18 +40,19 @@ if (!function_exists("listSupportedLanguages")) {
     {
         return [
             "en-US" => "English (US)",
+            "th"    => "ภาษาไทย (Thai)",
             "id"    => "Bahasa Indonesia",
             "ms"    => "Bahasa Malaysia",
-            "th"    => "ภาษาไทย (Thai)",
-            "zh-SG" => "华语 (Huayu)",
             "ja"    => "日本語 (Japanese)",
+            "ko"    => "한국어 (Korean)",
             "zh-TW" => "國語 (Mandarin)",
+            "zh-SG" => "华语 (Huayu)",
         ];
     }
 }
 if (!function_exists("listLanguages")) {
     /**
-     * List all languages - this will be available on mart
+     * List all languages
      * TODO: add more languages
      * @return array
      */
@@ -60,20 +60,19 @@ if (!function_exists("listLanguages")) {
     {
         return [
             "en-US" => "English (US)",
-            //            "en-GB" => "English (GB)",
-            //            "en-AU" => "English (AU)",
+            "en-GB" => "English (GB)",
+            "en-AU" => "English (AU)",
             "id"    => "Bahasa Indonesia",
             "ms"    => "Bahasa Malaysia",
-            //            "vi"    => "tiếng Việt (Vietnamese)",
+            "vi"    => "tiếng Việt (Vietnamese)",
             "th"    => "ภาษาไทย (Thai)",
             "zh-SG" => "华语 (Huayu)",
             "ja"    => "日本語 (Japanese)",
-            //            "ko"    => "한국어 (Korean)",
+            "ko"    => "한국어 (Korean)",
             "zh-TW" => "國語 (Mandarin)",
-            //            "nan-TW" => "台語 (Taiwanese)",
-            //            "ta"    => "தமிழ் (Tamil)",
-            //            "su"    => "ᮘᮞ ᮞᮥᮔ᮪ᮓ / Basa Sunda (Sundanese)",
-            //            "jv"    => "ꦧꦱꦗꦮ / Basa Jawa (Javanese)"
+            "ta"    => "தமிழ் (Tamil)",
+            "su"    => "ᮘᮞ ᮞᮥᮔ᮪ᮓ / Basa Sunda (Sundanese)",
+            "jv"    => "ꦧꦱꦗꦮ / Basa Jawa (Javanese)"
         ];
     }
 }
@@ -867,124 +866,13 @@ if (!function_exists('listSupportedTelephoneCountryCodes')) {
     }
 }
 
-if (!function_exists('listSupportedTypefaces')) {
-    /**
-     * List supported typefaces
-     * @return array
-     */
-    function listSupportedTypefaces(): array
-    {
-        $typefaces = [
-            // For Latin-based
-            'en-US' => [
-                'Audiowide'          => 'family=Audiowide',
-                'Cormorant Garamond' => 'family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400;1,700',
-                'Inter'              => 'family=Inter:ital,wght@0,400;0,700;1,400;1,700',
-                'Lato'               => 'family=Lato:ital,wght@0,400;0,700;1,400;1,700',
-                'Merriweather'       => 'family=Merriweather:ital,wght@0,400..700;1,400..700',
-                'Montserrat'         => 'family=Montserrat:ital,wght@0,400;0,700;1,400;1,700',
-                'Noto Sans'          => 'family=Noto+Sans:ital,wght@0,400;0,700;1,400;1,700',
-                'Noto Serif'         => 'family=Noto+Serif:ital,wght@0,400;0,700;1,400;1,700',
-                'Open Sans'          => 'family=Open+Sans:ital,wght@0,400;0,700;1,400;1,700',
-                'Oswald'             => 'family=Oswald:wght@400;700',
-                'Playfair Display'   => 'family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700',
-                'Raleway'            => 'family=Raleway:ital,wght@0,400;0,700;1,400;1,700',
-                'Roboto'             => 'family=Roboto:ital,wght@0,400;0,700;1,400;1,700',
-                'Schoolbell'         => 'family=Schoolbell',
-                'Ubuntu'             => 'family=Ubuntu:ital,wght@0,400;0,700;1,400;1,700'
-            ],
-            'ja'    => [
-                'BIZ UDGothic'      => 'family=BIZ+UDGothic:wght@400;700',
-                'Delta Gothic One'  => 'family=Dela+Gothic+One',
-                'Kaisei Opti'       => 'family=Kaisei+Opti:wght@400;700',
-                'M PLUS 1'          => 'family=M+PLUS+1:wght@400;700',
-                'M PLUS Rounded 1c' => 'family=M+PLUS+Rounded+1c:wght@400;700',
-                'Noto Sans JP'      => 'family=Noto+Sans+JP:wght@400;700',
-                'Noto Serif JP'     => 'family=Noto+Serif+JP:wght@400;700',
-                'Rampart One'       => 'family=Rampart+One',
-                'RocknRoll One'     => 'family=RocknRoll+One',
-                'Shippori Mincho'   => 'family=Shippori+Mincho:wght@400;700'
-            ],
-            'th'    => [
-                'Athiti'                => 'family=Athiti:wght@400;700',
-                'Bai Jamjuree'          => 'family=Bai+Jamjuree:ital,wght@0,400;0,700;1,400;1,700',
-                'Chonburi'              => 'family=Chonburi',
-                'Itim'                  => 'family=Itim',
-                'Kanit'                 => 'family=Kanit:ital,wght@0,400;0,700;1,400;1,700',
-                'Mitr'                  => 'family=Mitr:wght@400;700',
-                'Noto Sans Thai'        => 'family=Noto+Sans+Thai:wght@400;700',
-                'Noto Sans Thai Looped' => 'family=Noto+Sans+Thai+Looped:wght@400;700',
-                'Noto Serif Thai'       => 'family=Noto+Serif+Thai:wght@400;700',
-                'Pattaya'               => 'family=Pattaya',
-                'Pridi'                 => 'family=Pridi:wght@400;700',
-                'Prompt'                => 'family=Prompt:ital,wght@0,400;0,700;1,400;1,700',
-                'Sarabun'               => 'family=Sarabun:ital,wght@0,400;0,700;1,400;1,700',
-                'Sriracha'              => 'family=Sriracha',
-            ],
-            'zh-TW' => [
-                'Chiron GoRound TC' => 'family=Chiron+GoRound+TC:wght@400;700',
-                'Huninn'            => 'family=Huninn',
-                'LXGW WenKai TC'    => 'family=LXGW+WenKai+TC:wght@400;700',
-                'Noto Sans TC'      => 'family=Noto+Sans+TC:wght@400;700',
-                'Noto Serif TC'     => 'family=Noto+Serif+TC:wght@400;700',
-                'Zen Old Mincho'    => 'family=Zen+Old+Mincho:wght@400;700'
-            ],
-        ];
-        $typefaces['id']    = $typefaces['en-US'];
-        $typefaces['ms']    = $typefaces['en-US'];
-        $typefaces['zh-SG'] = $typefaces['zh-TW'];
-        return $typefaces;
-    }
-}
-
-if (!function_exists('listSupportedTypefacesFlat')) {
-    /**
-     * List supported typefaces - flattened array
-     * @return array
-     */
-    function listSupportedTypefacesFlat(): array
-    {
-        $fontConfig = listSupportedTypefaces();
-        $flattened = [];
-        foreach ($fontConfig as $locale => $fonts) {
-            foreach ($fonts as $name => $queryString) {
-                $flattened[$name] = $queryString; // Keyed by name to prevent duplicate keys across locales
-            }
-        }
-        return $flattened;
-    }
-}
-
-if (!function_exists('listSupportedTypefacesNameOnly')) {
-    /**
-     * List supported typefaces - name only
-     * @param string|null $locale
-     * @return array
-     */
-    function listSupportedTypefacesNameOnly(?string $locale = null): array
-    {
-        $fontConfig = listSupportedTypefaces();
-        if ($locale !== null) {
-            // Return names for a specific locale only
-            return isset($fontConfig[$locale]) ? array_keys($fontConfig[$locale]) : [];
-        }
-        // Flatten all locales and remove duplicates
-        $allNames = [];
-        foreach ($fontConfig as $localeGroup) {
-            $allNames = array_merge($allNames, array_keys($localeGroup));
-        }
-        return array_values(array_unique($allNames));
-    }
-}
-
-
-if (!function_exists('listDefaultThemeVariables')) {
+if (!function_exists('listTypefaces')) {
     /**
      * Note: need to fix website.php startingFonts() in Views/scripts when update the typefaces here
-     * @param string|null $locale
+     * @param string $locale
      * @return array
      */
-    function listDefaultThemeVariables(?string $locale = null): array
+    function listTypefaces(string $locale): array
     {
         $fonts = [
             'en-US' => [
@@ -993,7 +881,7 @@ if (!function_exists('listDefaultThemeVariables')) {
                 '--nav-font'     => 'Oswald, sans-serif'
             ],
             'ja'    => [
-                '--default-font' => '"Noto Sans JP", system-ui, -apple-system, "Noto Sans", sans-serif',
+                '--default-font' => '"Noto Serif JP", system-ui, -apple-system, "Noto Sans", sans-serif',
                 '--heading-font' => '"M PLUS Rounded 1c", sans-serif',
                 '--nav-font'     => '"M PLUS Rounded 1c", sans-serif'
             ],
@@ -1002,43 +890,22 @@ if (!function_exists('listDefaultThemeVariables')) {
                 '--heading-font' => 'Prompt, sans-serif',
                 '--nav-font'     => 'Prompt, sans-serif'
             ],
+            'zh-SG' => [
+                '--default-font' => '"Noto Serif SC", system-ui, -apple-system, "Noto Sans", sans-serif',
+                '--heading-font' => '"Noto Sans SC", sans-serif',
+                '--nav-font'     => '"Noto Sans SC", sans-serif'
+            ],
             'zh-TW' => [
-                '--default-font' => '"Noto Sans TC", system-ui, -apple-system, "Noto Sans", sans-serif',
-                '--heading-font' => '"Zen Old Mincho", sans-serif',
-                '--nav-font'     => '"Zen Old Mincho", sans-serif'
+                '--default-font' => '"Noto Serif TC", system-ui, -apple-system, "Noto Sans", sans-serif',
+                '--heading-font' => '"Chiron GoRound TC", sans-serif',
+                '--nav-font'     => '"Chiron GoRound TC", sans-serif'
+            ],
+            'ko'    => [
+                '--default-font' => '"Noto Serif KR", system-ui, -apple-system, "Noto Sans", sans-serif',
+                '--heading-font' => '"Chiron GoRound TC", sans-serif',
+                '--nav-font'     => '"Chiron GoRound TC", sans-serif'
             ]
         ];
-        if (in_array($locale, ['id', 'ms'])) {
-            $locale = 'en-US';
-        } else if ('zh-SG' === $locale) {
-            $locale = 'zh-TW';
-        }
-        $usedFonts = $fonts[$locale] ?? $fonts['en-US'];
-        return [
-            'fonts'  => $usedFonts,
-            'colors' => [
-                '--background-color' => '#ffffff', /* Background color for the entire website, including individual sections */
-                '--default-color'    => '#5a6577', /* Default color used for the majority of the text content across the entire website */
-                '--heading-color'    => '#10243d', /* Color for headings, subheadings and title throughout the website */
-                '--accent-color'     => '#ff7533', /* Accent color that represents your brand on the website. It's used for buttons, links, and other elements that need to stand out */
-                '--surface-color'    => '#ffffff', /* The surface color is used as a background of boxed elements within sections, such as cards, icon boxes, or other elements that require a visual separation from the global background. */
-                '--contrast-color'   => '#ffffff' /* Contrast color for text, ensuring readability against backgrounds of accent, heading, or default colors. */
-            ]
-        ];
-    }
-}
-
-if (!function_exists('listTypefacesOfLanguage')) {
-    /**
-     * The typefaces a language of listLanguages() may use on a business's web pages: its own list of
-     * listSupportedTypefaces() when it has one, else the Latin one (en-US), so a language is never left without
-     * fonts; the browser falls back to a system font for the letters a typeface does not have
-     * @param string $languageCode
-     * @return array name => Google Fonts query (family=...)
-     */
-    function listTypefacesOfLanguage(string $languageCode): array
-    {
-        $typefaces = listSupportedTypefaces();
-        return $typefaces[$languageCode] ?? $typefaces['en-US'] ?? [];
+        return $fonts[$locale] ?? $fonts['en-US'];
     }
 }
