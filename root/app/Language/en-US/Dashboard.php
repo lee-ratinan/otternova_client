@@ -1,10 +1,35 @@
 <?php
 return [
     'greeting'    => [
-        'hello'     => 'Hello, {0}',
-        'morning'   => 'Good morning, {0}',
-        'afternoon' => 'Good afternoon, {0}',
-        'evening'   => 'Good evening, {0}',
+        // the dashboard's heading: the viewer's browser picks a bucket by its own clock and day, then one at random
+        'morning'   => [
+            'Good morning, {0}! Coffee first, dashboard second.',
+            'Rise and shine, {0}. Let’s see what’s on the docket.',
+        ],
+        'afternoon' => [
+            'Good afternoon, {0}. Hope your day is going smoothly.',
+            'Afternoon, {0}! Ready to tackle the rest of the day?',
+        ],
+        'evening'   => [
+            'Good evening, {0}. Burning the midnight oil, or just wrapping up?',
+        ],
+        'late'      => [
+            'Look who’s up late! What are we working on tonight, {0}?',
+        ],
+        'monday'    => [
+            'Happy Monday, {0}! Deep breaths—you’ve got this.',
+        ],
+        'friday'    => [
+            'Happy Friday, {0}! Let’s wrap this week up in style.',
+        ],
+        'weekend'   => [
+            'Working on a weekend, {0}? Now that’s dedication.',
+        ],
+        'generic'   => [
+            'Welcome back, {0}. Let’s get things done.',
+            'Ready to make things happen, {0}?',
+            'Let’s crush some goals today, {0}.',
+        ],
     ],
     'birthday'    => [
         'title' => 'Happy birthday, {0}!',

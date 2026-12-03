@@ -1,10 +1,35 @@
 <?php
 return [
     'greeting'    => [
-        'hello'     => 'Helo, {0}',
-        'morning'   => 'Selamat pagi, {0}',
-        'afternoon' => 'Selamat petang, {0}',
-        'evening'   => 'Selamat malam, {0}',
+        // the dashboard's heading: the viewer's browser picks a bucket by its own clock and day, then one at random
+        'morning'   => [
+            'Selamat pagi, {0}! Kopi dahulu, papan pemuka kemudian.',
+            'Ayuh bersemangat, {0}. Mari lihat agenda hari ini.',
+        ],
+        'afternoon' => [
+            'Selamat petang, {0}. Semoga hari anda berjalan lancar.',
+            'Petang, {0}! Bersedia untuk menyelesaikan baki hari ini?',
+        ],
+        'evening'   => [
+            'Selamat malam, {0}. Masih bekerja lewat malam, atau sudah hendak berhenti?',
+        ],
+        'late'      => [
+            'Lewat malam pun masih berjaga! Apa yang kita usahakan malam ini, {0}?',
+        ],
+        'monday'    => [
+            'Selamat hari Isnin, {0}! Tarik nafas—anda pasti boleh.',
+        ],
+        'friday'    => [
+            'Selamat hari Jumaat, {0}! Mari tutup minggu ini dengan bergaya.',
+        ],
+        'weekend'   => [
+            'Bekerja pada hujung minggu, {0}? Itulah dedikasi.',
+        ],
+        'generic'   => [
+            'Selamat kembali, {0}. Mari selesaikan kerja.',
+            'Bersedia untuk merealisasikan sesuatu, {0}?',
+            'Mari capai matlamat hari ini, {0}.',
+        ],
     ],
     'birthday'    => [
         'title' => 'Selamat hari jadi, {0}!',

@@ -1,10 +1,35 @@
 <?php
 return [
     'greeting'    => [
-        'hello'     => '您好，{0}',
-        'morning'   => '早安，{0}',
-        'afternoon' => '午安，{0}',
-        'evening'   => '晚安，{0}',
+        // the dashboard's heading: the viewer's browser picks a bucket by its own clock and day, then one at random
+        'morning'   => [
+            '早安，{0}！先來杯咖啡，再看儀表板。',
+            '早安，{0}。來看看今天有什麼安排。',
+        ],
+        'afternoon' => [
+            '午安，{0}。希望您今天一切順利。',
+            '午安，{0}！準備好迎接接下來的工作了嗎？',
+        ],
+        'evening'   => [
+            '晚上好，{0}。還在加班，還是準備收工了？',
+        ],
+        'late'      => [
+            '這麼晚還沒睡！{0}，今晚要忙些什麼呢？',
+        ],
+        'monday'    => [
+            '週一快樂，{0}！深呼吸——您一定可以的。',
+        ],
+        'friday'    => [
+            '週五快樂，{0}！讓我們漂亮地結束這一週。',
+        ],
+        'weekend'   => [
+            '週末還在工作，{0}？真是敬業。',
+        ],
+        'generic'   => [
+            '歡迎回來，{0}。我們開始吧。',
+            '準備好大展身手了嗎，{0}？',
+            '今天一起衝刺目標吧，{0}。',
+        ],
     ],
     'birthday'    => [
         'title' => '{0}，生日快樂！',

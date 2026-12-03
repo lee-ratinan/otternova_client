@@ -13,11 +13,11 @@
  */
 $this->extend('_layout_admin');
 
-// the time of day is the viewer's own (they may be anywhere), so the script under the heading picks the greeting;
-// without it the neutral one stays
+// the time of day and the day of the week are the viewer's own (they may be anywhere), so the script under the
+// heading picks the greeting from these buckets; without it the first generic one stays
 $greetings = [];
-foreach (['hello', 'morning', 'afternoon', 'evening'] as $time) {
-    $greetings[$time] = lang('Dashboard.greeting.' . $time, [userDisplayName($user)]);
+foreach (['morning', 'afternoon', 'evening', 'late', 'monday', 'friday', 'weekend', 'generic'] as $bucket) {
+    $greetings[$bucket] = array_values((array) lang('Dashboard.greeting.' . $bucket, [userDisplayName($user)]));
 }
 $roles = (array) lang('Dashboard.role');
 
@@ -49,14 +49,28 @@ $order = ['revenue', 'today', 'orders', 'traffic', 'reviews', 'subscription'];
     <div class="card mb-3">
         <div class="card-body d-flex flex-wrap align-items-center gap-3">
             <div class="me-auto">
-                <h4 class="mb-1" data-greeting="<?= esc(json_encode($greetings, JSON_UNESCAPED_UNICODE), 'attr') ?>"><?= esc($greetings['hello']) ?></h4>
+                <h4 class="mb-1" data-greeting="<?= esc(json_encode($greetings, JSON_UNESCAPED_UNICODE), 'attr') ?>"><?= esc($greetings['generic'][0] ?? '') ?></h4>
                 <script>
                 (function () {
-                    // morning until noon, afternoon until 18:00, on the viewer's own clock
+                    // on the viewer's own clock: the weekend wins all day, Monday and Friday until 18:00; otherwise the
+                    // time of day (late 22:00-04:59, morning until noon, afternoon until 18:00, evening) or a generic one
                     var heading = document.querySelector('[data-greeting]');
                     var greetings = JSON.parse(heading.getAttribute('data-greeting'));
-                    var hour = new Date().getHours();
-                    heading.textContent = greetings[hour < 12 ? 'morning' : (hour < 18 ? 'afternoon' : 'evening')];
+                    var now = new Date();
+                    var hour = now.getHours();
+                    var day = now.getDay(); // 0 Sunday … 6 Saturday
+                    var time = hour < 5 || hour >= 22 ? 'late' : (hour < 12 ? 'morning' : (hour < 18 ? 'afternoon' : 'evening'));
+                    var pool;
+                    if (day === 0 || day === 6) {
+                        pool = greetings.weekend;
+                    } else if ((day === 1 || day === 5) && hour >= 5 && hour < 18) {
+                        pool = greetings[day === 1 ? 'monday' : 'friday'];
+                    } else {
+                        pool = (greetings[time] || []).concat(greetings.generic || []);
+                    }
+                    if (pool && pool.length) {
+                        heading.textContent = pool[Math.floor(Math.random() * pool.length)];
+                    }
                 })();
                 </script>
                 <?php if (null !== $birthday) : ?>
