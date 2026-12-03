@@ -1,0 +1,56 @@
+<?php
+return [
+    'all-stores'  => '모든 매장',
+    'list'        => [
+        'title'       => '결제 수단',
+        'subtitle'    => '{0}의 고객이 결제할 수 있는 방법',
+        'add'         => '결제 수단 추가',
+        'load-failed' => '결제 수단을 불러올 수 없습니다. 다시 시도해 주세요.',
+    ],
+    'form'        => [
+        'create-title' => '결제 수단 추가',
+        'edit-title'   => '결제 수단',
+        'subtitle'     => '{0}의 고객이 결제할 수 있는 방법',
+        'not-found'    => '결제 수단을 찾을 수 없습니다.',
+        'created'      => '결제 수단이 추가되었습니다.',
+        'saved'        => '결제 수단이 저장되었습니다.',
+        'failed'       => '결제 수단을 저장할 수 없습니다. 다시 시도해 주세요.',
+    ],
+    'heading'     => [
+        'method'      => '결제 수단',
+        'translation' => '{0}',
+    ],
+    'fields'      => [
+        'store'          => '매장',
+        'method_code'    => '고객 결제 방식',
+        'handler_code'   => '처리 방식',
+        'promptpay_id'   => 'PromptPay ID',
+        'method_name'    => '이름',
+        'instruction'    => '안내',
+        'is_active'      => '상태',
+        'allow_shipping' => '배송 주문',
+        'sort_order'     => '정렬 순서',
+    ],
+    'translation' => [
+        'method_name' => '{0} 이름',
+        'instruction' => '{0} 안내',
+    ],
+    'enum'        => [
+        'method'         => ['cash' => '현금', 'bank_transfer' => '계좌 이체', 'promptpay' => 'PromptPay', 'other' => '기타'],
+        'handler'        => ['instruction' => '안내 표시', 'promptpay_qr' => 'PromptPay QR 코드'],
+        'is_active'      => ['Y' => '활성', 'N' => '비활성'],
+        'allow_shipping' => ['Y' => '허용', 'N' => '매장 픽업 전용'],
+    ],
+    'help'        => [
+        'store'            => '모든 매장: 비즈니스의 모든 매장에서 제공됩니다. 특정 매장에서만 제공하려면 매장을 선택하세요(예: 해당 지점의 은행 계좌).',
+        'method-code'      => '고객이 결제하는 수단입니다.',
+        'handler-code'     => '고객에게 결제 방법을 안내하는 방식입니다. PromptPay QR 코드에는 금액이 포함되어 있지만, 직원이 결제를 확인해야 합니다.',
+        'promptpay-id'     => 'QR 코드로 결제를 받을 휴대전화 번호(10자리), 주민번호 또는 사업자번호(13자리), 전자지갑 ID(15자리)입니다.',
+        'method-name'      => '고객에게 표시되는 이름입니다(예: "현금", "계좌 이체 – KBank").',
+        'instruction'      => '고객에게 안내하는 내용입니다(예: "현금을 준비해 서비스 전에 카운터에서 결제해 주세요" 또는 은행, 계좌번호, 예금주).',
+        'is-active'        => '비활성 결제 수단은 고객에게 제공되지 않습니다.',
+        'allow-shipping'   => '매장 픽업 전용: 택배 배송이나 보관함·픽업 지점을 이용할 때는 이 결제 수단을 선택할 수 없고, 매장에서 픽업할 때만 선택할 수 있습니다. 매장에서 결제하는 현금에 사용하세요.',
+        'sort-order'       => '숫자가 작을수록 먼저 표시됩니다.',
+        'translation-name' => '비워 두면 위의 이름이 이 언어로 표시됩니다.',
+    ],
+];

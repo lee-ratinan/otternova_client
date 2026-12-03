@@ -1,0 +1,21 @@
+<?php
+return [
+    'invalidRequest'       => '요청을 읽을 수 없습니다. 페이지를 새로고침한 후 다시 시도해 주세요.',
+    'invalidFields'        => '표시된 항목을 수정해 주세요.',
+    'loadFailed'           => '데이터를 불러올 수 없습니다. 다시 시도해 주세요.',
+    'saveFailed'           => '저장할 수 없습니다. 다시 시도해 주세요.',
+    'subscriptionNotFound' => '구독을 찾을 수 없습니다.',
+    'paymentNotFound'      => '결제를 찾을 수 없습니다.',
+    'invoiceNotFound'      => '청구서를 찾을 수 없습니다.',
+    'paymentNotPending'    => '이 결제는 이미 검토되었습니다.',
+    'invoiceNotPending'    => '이 결제의 청구서는 더 이상 결제 대기 상태가 아닙니다.',
+    'reasonRequired'       => '사유를 255자 이내로 입력해 주세요.',
+    'paymentApproved'      => '결제가 승인되었습니다.',
+    'paymentRejected'      => '결제가 거부되었습니다.',
+    'noSlip'               => '이 결제에는 이체 확인증이 없습니다.',
+    'invalidStatus'        => 'S(정지), A(재활성화), C(해지) 중 하나를 선택해 주세요.',
+    'cannotSuspend'        => '활성 구독만 정지할 수 있습니다.',
+    'cannotReactivate'     => '기간이 끝나지 않은 정지된 구독만 재활성화할 수 있습니다.',
+    'alreadyEnded'         => '이 구독은 이미 종료되었습니다.',
+    'statusChanged'        => '구독이 업데이트되었습니다.',
+];
