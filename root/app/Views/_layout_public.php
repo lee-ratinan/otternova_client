@@ -23,7 +23,7 @@
     <?php elseif ('zh-SG' == $locale): ?>
         <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400..700&family=Noto+Serif+SC:wght@400..700&display=swap" rel="stylesheet">
     <?php else: ?>
-        <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400..700&family=Raleway:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
     <?php endif; ?>
     <!-- Vendor CSS Files -->
     <link href="<?= assets_url('vendor/bootstrap5.3.8/css/bootstrap.min.css') ?>" rel="stylesheet">

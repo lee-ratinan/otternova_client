@@ -866,6 +866,66 @@ if (!function_exists('listSupportedTelephoneCountryCodes')) {
     }
 }
 
+if (!function_exists('listDefaultThemeVariables')) {
+    /**
+     * Note: need to fix website.php startingFonts() in Views/scripts when update the typefaces here
+     * @param string|null $locale
+     * @return array
+     */
+    function listDefaultThemeVariables(?string $locale = null): array
+    {
+        $fonts = [
+            'en-US' => [
+                '--default-font' => 'Raleway, system-ui, -apple-system, "Noto Sans", sans-serif',
+                '--heading-font' => 'Oswald, sans-serif',
+                '--nav-font'     => 'Oswald, sans-serif'
+            ],
+            'ja'    => [
+                '--default-font' => '"Noto Serif JP", system-ui, -apple-system, "Noto Sans", sans-serif',
+                '--heading-font' => '"M PLUS Rounded 1c", sans-serif',
+                '--nav-font'     => '"M PLUS Rounded 1c", sans-serif'
+            ],
+            'th'    => [
+                '--default-font' => '"Noto Serif Thai", Sarabun, system-ui, -apple-system, "Noto Sans", sans-serif',
+                '--heading-font' => 'Prompt, sans-serif',
+                '--nav-font'     => 'Prompt, sans-serif'
+            ],
+            'zh-SG' => [
+                '--default-font' => '"Noto Serif SC", system-ui, -apple-system, "Noto Sans", sans-serif',
+                '--heading-font' => '"Noto Sans SC", sans-serif',
+                '--nav-font'     => '"Noto Sans SC", sans-serif'
+            ],
+            'zh-TW' => [
+                '--default-font' => '"Noto Serif TC", system-ui, -apple-system, "Noto Sans", sans-serif',
+                '--heading-font' => '"Chiron GoRound TC", sans-serif',
+                '--nav-font'     => '"Chiron GoRound TC", sans-serif'
+            ],
+            'ko'    => [
+                '--default-font' => '"Noto Serif KR", system-ui, -apple-system, "Noto Sans", sans-serif',
+                '--heading-font' => '"Chiron GoRound TC", sans-serif',
+                '--nav-font'     => '"Chiron GoRound TC", sans-serif'
+            ]
+        ];
+        if (in_array($locale, ['id', 'ms'])) {
+            $locale = 'en-US';
+        } else if ('zh-SG' === $locale) {
+            $locale = 'zh-TW';
+        }
+        $usedFonts = $fonts[$locale] ?? $fonts['en-US'];
+        return [
+            'fonts'  => $usedFonts,
+            'colors' => [
+                '--background-color' => '#ffffff', /* Background color for the entire website, including individual sections */
+                '--default-color'    => '#5a6577', /* Default color used for the majority of the text content across the entire website */
+                '--heading-color'    => '#10243d', /* Color for headings, subheadings and title throughout the website */
+                '--accent-color'     => '#ff7533', /* Accent color that represents your brand on the website. It's used for buttons, links, and other elements that need to stand out */
+                '--surface-color'    => '#ffffff', /* The surface color is used as a background of boxed elements within sections, such as cards, icon boxes, or other elements that require a visual separation from the global background. */
+                '--contrast-color'   => '#ffffff' /* Contrast color for text, ensuring readability against backgrounds of accent, heading, or default colors. */
+            ]
+        ];
+    }
+}
+
 if (!function_exists('listTypefaces')) {
     /**
      * Note: need to fix website.php startingFonts() in Views/scripts when update the typefaces here
