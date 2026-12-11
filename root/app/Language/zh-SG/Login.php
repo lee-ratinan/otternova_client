@@ -99,4 +99,13 @@ return [
         'success' => '您的账户已启用。现在可以登录。',
         'invalid' => '此激活链接无效或已过期。请重新注册以获取新链接。',
     ],
+    // shown in place of the sign-in and sign-up pages while STATUS_LIVE is 0
+    'coming-soon'     => [
+        'title'     => '即将推出，敬请期待！',
+        'paragraph' => '我们的水獭们正在为您的全新商业平台做最后的润色。准备就绪后，您即可在此登录和注册。',
+        'thank-you' => '感谢您的耐心等候，我们期待与您见面！',
+        'website'   => '访问我们的网站',
+        'image-alt' => '水獭宇航员在太空站里使用笔记本电脑工作',
+        'not-open'  => '我们尚未开放，请稍后再来。',
+    ],
 ];

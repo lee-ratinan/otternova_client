@@ -3,6 +3,7 @@ return [
     'site-title' => 'OtterNova',
     'page'       => [
         'login'                 => 'Masuk',
+        'coming-soon'           => 'Segera Hadir',
         'create-account'        => 'Buat Akun',
         'legal-accept'          => 'Ketentuan Terbaru',
         'forgot-password'       => 'Lupa Kata Sandi',

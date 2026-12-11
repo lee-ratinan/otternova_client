@@ -3,6 +3,7 @@ return [
     'site-title' => 'OtterNova',
     'page'       => [
         'login'                 => '登录',
+        'coming-soon'           => '即将推出',
         'create-account'        => '创建账户',
         'legal-accept'          => '条款更新',
         'forgot-password'       => '忘记密码',

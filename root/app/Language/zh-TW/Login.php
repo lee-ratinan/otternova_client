@@ -99,4 +99,13 @@ return [
         'success' => '您的帳號已啟用。現在可以登入。',
         'invalid' => '此啟用連結無效或已過期。請重新註冊以取得新連結。',
     ],
+    // shown in place of the sign-in and sign-up pages while STATUS_LIVE is 0
+    'coming-soon'     => [
+        'title'     => '即將推出，敬請期待！',
+        'paragraph' => '我們的水獺們正在為您的全新商業平台做最後的潤飾。準備就緒後，您即可在此登入和註冊。',
+        'thank-you' => '感謝您的耐心等候，我們期待與您見面！',
+        'website'   => '造訪我們的網站',
+        'image-alt' => '水獺太空人在太空站裡使用筆記型電腦工作',
+        'not-open'  => '我們尚未開放，請稍後再來。',
+    ],
 ];

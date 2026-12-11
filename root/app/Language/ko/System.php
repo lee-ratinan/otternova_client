@@ -3,6 +3,7 @@ return [
     'site-title' => 'OtterNova',
     'page'       => [
         'login'                 => '로그인',
+        'coming-soon'           => '곧 공개됩니다',
         'create-account'        => '계정 만들기',
         'legal-accept'          => '약관 업데이트',
         'forgot-password'       => '비밀번호 찾기',

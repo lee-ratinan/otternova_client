@@ -3,6 +3,7 @@ return [
     'site-title' => 'OtterNova',
     'page'       => [
         'login'                 => 'Sign In',
+        'coming-soon'           => 'Coming Soon',
         'create-account'        => 'Create Account',
         'legal-accept'          => 'Updated Terms',
         'forgot-password'       => 'Forgot Password',

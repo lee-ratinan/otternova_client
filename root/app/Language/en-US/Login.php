@@ -99,4 +99,13 @@ return [
         'success' => 'Your account is active. You can now sign in.',
         'invalid' => 'This activation link is invalid or has expired. Please sign up again to get a new link.',
     ],
+    // shown in place of the sign-in and sign-up pages while STATUS_LIVE is 0
+    'coming-soon'     => [
+        'title'     => 'Coming soon. Hang tight!',
+        'paragraph' => 'Our otters are busy putting the finishing touches on your new business portal. Sign-in and sign-up will open here as soon as it is ready.',
+        'thank-you' => 'Thank you for your patience. We can’t wait to welcome you aboard!',
+        'website'   => 'Visit our website',
+        'image-alt' => 'An otter astronaut working on a laptop aboard a space station',
+        'not-open'  => 'We are not open yet. Please come back soon.',
+    ],
 ];

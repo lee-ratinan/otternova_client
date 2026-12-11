@@ -99,4 +99,13 @@ return [
         'success' => 'Akun Anda sudah aktif. Sekarang Anda dapat masuk.',
         'invalid' => 'Tautan aktivasi ini tidak valid atau sudah kedaluwarsa. Silakan daftar kembali untuk mendapatkan tautan baru.',
     ],
+    // shown in place of the sign-in and sign-up pages while STATUS_LIVE is 0
+    'coming-soon'     => [
+        'title'     => 'Segera hadir. Nantikan, ya!',
+        'paragraph' => 'Para otter kami sedang menyelesaikan sentuhan akhir portal bisnis baru Anda. Halaman masuk dan pendaftaran akan dibuka di sini segera setelah siap.',
+        'thank-you' => 'Terima kasih atas kesabaran Anda. Kami tidak sabar untuk menyambut Anda!',
+        'website'   => 'Kunjungi situs web kami',
+        'image-alt' => 'Seekor otter astronaut bekerja dengan laptop di stasiun luar angkasa',
+        'not-open'  => 'Kami belum dibuka. Silakan kembali lagi nanti.',
+    ],
 ];
