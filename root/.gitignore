@@ -126,3 +126,5 @@ _modules/*
 /phpunit.xml
 
 tests/
+# Per-environment writable folders (see public/index.php)
+/environments/*/writable/
