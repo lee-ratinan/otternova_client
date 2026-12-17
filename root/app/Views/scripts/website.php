@@ -187,7 +187,7 @@ $config = [
       for (var i = 0; i < wanted.length; i++) { if (names.indexOf(wanted[i]) !== -1) { return wanted[i]; } }
       return names[0] || '';
     }
-    var heading = pick(['Prompt', 'M PLUS Rounded 1c', 'Zen Old Mincho', 'Montserrat', 'Noto Sans']);
+    var heading = pick(['Noto Sans Thai', 'Prompt', 'M PLUS Rounded 1c', 'Zen Old Mincho', 'Montserrat', 'Noto Sans']);
     return { heading_font: heading, nav_font: heading, default_font: pick(['Sarabun', 'Noto Sans JP', 'Noto Sans TC', 'Open Sans', 'Noto Sans']) };
   }
 

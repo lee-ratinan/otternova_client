@@ -886,9 +886,9 @@ if (!function_exists('listDefaultThemeVariables')) {
                 '--nav-font'     => '"M PLUS Rounded 1c", sans-serif'
             ],
             'th'    => [
-                '--default-font' => '"Noto Serif Thai", Sarabun, system-ui, -apple-system, "Noto Sans", sans-serif',
-                '--heading-font' => 'Prompt, sans-serif',
-                '--nav-font'     => 'Prompt, sans-serif'
+                '--default-font' => 'Sarabun, system-ui, -apple-system, "Noto Sans", sans-serif',
+                '--heading-font' => '"Noto Sans Thai", sans-serif',
+                '--nav-font'     => '"Noto Sans Thai", sans-serif'
             ],
             'zh-SG' => [
                 '--default-font' => '"Noto Serif SC", system-ui, -apple-system, "Noto Sans", sans-serif',
@@ -946,9 +946,9 @@ if (!function_exists('listTypefaces')) {
                 '--nav-font'     => '"M PLUS Rounded 1c", sans-serif'
             ],
             'th'    => [
-                '--default-font' => '"Noto Serif Thai", Sarabun, system-ui, -apple-system, "Noto Sans", sans-serif',
-                '--heading-font' => 'Prompt, sans-serif',
-                '--nav-font'     => 'Prompt, sans-serif'
+                '--default-font' => 'Sarabun, system-ui, -apple-system, "Noto Sans", sans-serif',
+                '--heading-font' => '"Noto Sans Thai", sans-serif',
+                '--nav-font'     => '"Noto Sans Thai", sans-serif'
             ],
             'zh-SG' => [
                 '--default-font' => '"Noto Serif SC", system-ui, -apple-system, "Noto Sans", sans-serif',
