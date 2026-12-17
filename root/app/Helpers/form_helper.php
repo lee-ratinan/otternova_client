@@ -88,6 +88,9 @@
  *   'preview'     => 'https://.../avatar.webp',  // thumbnail shown beside the input ('' = empty box)
  *   'stored'      => true,               // an image is saved now: upload forms with urls.delete show Delete
  *   'default_preview' => 'https://.../default.webp',  // thumbnail once the image is deleted ('' = empty box)
+ *   'crop'        => 'profile-picture',  // crop and resize in the browser first (themes/client/js/image-cropper.js):
+ *                                        // a used-for of the API's image-sizes; the file sent is a WebP or PNG of it
+ *   'crop_shape'  => 'circle',           // the crop and the thumbnail are round (the file is still square)
  *   'help'        => 'JPG, PNG or WEBP. Max size 2MB',  // default for images (Form.image-hint)
  * ]
  *
@@ -694,6 +697,15 @@ if (! function_exists('fb_field')) {
             $f['stored']    = ! empty($f['stored']);
             $f['default_preview'] = (string) ($f['default_preview'] ?? '');
             $a['accept']    = $f['accept'] . ($f['heic'] ? ',.heic,.heif' : '');
+            $f['preview_class'] = ($f['crop_shape'] ?? '') === 'circle' ? 'rounded-circle' : 'rounded-2';
+            if (! empty($f['crop'])) {
+                // the cropper sends a small WebP or PNG of the exact size, so the type and size hint say nothing
+                $a['data-crop'] = (string) $f['crop'];
+                if (! empty($f['crop_shape'])) {
+                    $a['data-crop-shape'] = (string) $f['crop_shape'];
+                }
+                $f['help'] = $f['help'] === lang('Form.image-hint', [$f['max_size_label']]) ? '' : $f['help'];
+            }
         }
 
         if ($type === 'tel' && $pane !== 'view') {
@@ -987,7 +999,7 @@ if (! function_exists('fb_file_row')) {
     function fb_file_row(array $f): string
     {
         $img = $f['preview'] !== ''
-            ? '<img src="' . fb_esc($f['preview'], 'attr') . '" alt="" class="rounded-2" style="width: 64px; height: 64px; object-fit: cover;">'
+            ? '<img src="' . fb_esc($f['preview'], 'attr') . '" alt="" class="' . $f['preview_class'] . '" style="width: 64px; height: 64px; object-fit: cover;">'
             : '';
 
         return '<div class="mb-0' . (! empty($f['row_class']) ? ' ' . fb_esc($f['row_class'], 'attr') : '') . '" data-fb-row="' . fb_esc($f['name'], 'attr') . '">'
@@ -1059,7 +1071,7 @@ if (! function_exists('fb_view_value')) {
 
         if ($f['type'] === 'file') {
             return $f['preview'] !== ''
-                ? '<img src="' . fb_esc($f['preview'], 'attr') . '" alt="" class="rounded-2" style="width: 64px; height: 64px; object-fit: cover;">'
+                ? '<img src="' . fb_esc($f['preview'], 'attr') . '" alt="" class="' . $f['preview_class'] . '" style="width: 64px; height: 64px; object-fit: cover;">'
                 : $empty;
         }
 
@@ -1275,6 +1287,7 @@ if (! function_exists('fb_script')) {
                 'maxSize'      => $f['max_size'],
                 'maxSizeLabel' => $f['max_size_label'],
                 'defaultPreview' => $f['default_preview'],
+                'previewClass' => $f['preview_class'],
             ] : []) + ($f['type'] === 'emoji' ? [
                 'append'       => ! empty($f['append']),
             ] : []);
@@ -1791,7 +1804,7 @@ if (! function_exists('fb_script')) {
       if (!img) {
         img = document.createElement('img');
         img.alt = '';
-        img.className = 'rounded-2';
+        img.className = f.previewClass || 'rounded-2';
         img.style.cssText = 'width: 64px; height: 64px; object-fit: cover;';
         box.appendChild(img);
       }

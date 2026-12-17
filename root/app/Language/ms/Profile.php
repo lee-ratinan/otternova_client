@@ -24,7 +24,7 @@ return [
     ],
     'picture'  => [
         'title'         => 'Gambar Profil',
-        'subtitle'      => 'Imej segi empat sama sekurang-kurangnya 512 × 512 piksel adalah terbaik',
+        'subtitle'      => 'Pilih mana-mana foto, kemudian pangkas kepada bulatan sebelum dimuat naik',
         'label'         => 'Gambar profil',
         'choose'        => 'Sila pilih imej.',
         'too-large'     => 'Imej terlalu besar. Sila pilih imej yang lebih kecil.',

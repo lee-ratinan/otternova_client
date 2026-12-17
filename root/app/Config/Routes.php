@@ -38,6 +38,8 @@ $routes->group('admin', ['filter' => 'auth'], static function($routes) {
     $routes->get('profile', 'Admin::profile');
     $routes->post('profile/save', 'Admin::profileEditPost');
     $routes->post('profile/password', 'Admin::profilePasswordPost');
+    // the sizes the image cropper makes (themes/client/js/image-cropper.js), from v1/client/image-sizes
+    $routes->get('image-sizes', 'Admin::imageSizes');
     $routes->post('image-upload', 'Admin::imageUpload');
     $routes->post('image-delete', 'Admin::imageDelete');
     $routes->get('my-businesses', 'Admin::myBusinesses');

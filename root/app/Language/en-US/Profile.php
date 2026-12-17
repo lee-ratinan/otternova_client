@@ -24,7 +24,7 @@ return [
     ],
     'picture'  => [
         'title'         => 'Profile Picture',
-        'subtitle'      => 'A square image of at least 512 × 512 pixels works best',
+        'subtitle'      => 'Pick any photo, then crop it to a circle before it uploads',
         'label'         => 'Profile picture',
         'choose'        => 'Please choose an image.',
         'too-large'     => 'The image is too large. Please choose a smaller one.',

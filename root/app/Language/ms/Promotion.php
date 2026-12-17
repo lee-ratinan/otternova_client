@@ -25,7 +25,7 @@ return [
     ],
     'image'        => [
         'title'      => 'Imej pop timbul',
-        'subtitle'   => 'Dipaparkan sekali kepada setiap pelawat, sesaat selepas halaman dibuka; klik untuk menutup. {0}×{1} px: gambar yang lebih besar dipotong dari tengah.',
+        'subtitle'   => 'Dipaparkan sekali kepada setiap pelawat, sesaat selepas halaman dibuka; klik untuk menutup. {0}×{1} px: anda memangkas gambar supaya muat sebelum dimuat naik.',
         'save-first' => 'Simpan pengumuman dahulu, kemudian tambah imejnya.',
         'none'       => 'Belum ada imej.',
         'fallback'   => 'Tiada imej: imej bahasa utama dipaparkan.',

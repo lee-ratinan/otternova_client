@@ -179,6 +179,7 @@ class Admin extends BaseController
                     ['name' => 'used-for', 'type' => 'hidden'],
                     ['name' => 'image-name', 'type' => 'hidden'],
                     ['name' => 'image', 'type' => 'file', 'label' => lang('Profile.picture.label'), 'rules' => 'required',
+                     'crop' => 'profile-picture', 'crop_shape' => 'circle',
                      'preview' => '' === $avatar ? $fallback : avatarUrl($avatar), 'stored' => '' !== $avatar, 'default_preview' => $fallback],
                 ],
             ], [
@@ -311,6 +312,25 @@ class Admin extends BaseController
             'url'       => $url,
             'csrf_hash' => csrf_hash(),
         ]);
+    }
+
+    /**
+     * GET admin/image-sizes: what the browser's image cropper must make for each upload (LINK_INTERNAL_API
+     * v1/client/image-sizes), kept in the session as the sizes only change with a release
+     */
+    public function imageSizes(): ResponseInterface
+    {
+        $sizes = session('image_sizes');
+        if (! is_array($sizes)) {
+            [$code, $body] = $this->callApi('v1/client/image-sizes', []);
+            if ($code !== 200 || ($body['status'] ?? '') !== 'success' || ! is_array($body['data'] ?? null)) {
+                return $this->response->setStatusCode($code === 200 ? 503 : $code)->setJSON(['success' => false, 'message' => $body['message'] ?? lang('Login.error.service-unavailable')]);
+            }
+            $sizes = $body['data'];
+            session()->set('image_sizes', $sizes);
+        }
+
+        return $this->response->setJSON(['success' => true, 'data' => $sizes]);
     }
 
     /**

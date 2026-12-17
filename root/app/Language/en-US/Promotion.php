@@ -25,7 +25,7 @@ return [
     ],
     'image'        => [
         'title'      => 'Popup image',
-        'subtitle'   => 'Shown once to each visitor, a second after a page opens; a click closes it. {0}×{1} px: a larger picture is cropped to fit from its centre.',
+        'subtitle'   => 'Shown once to each visitor, a second after a page opens; a click closes it. {0}×{1} px: you crop the picture to fit before it uploads.',
         'save-first' => 'Save the announcement first, then add its images.',
         'none'       => 'No image yet.',
         'fallback'   => 'No image: the default language\'s is shown.',

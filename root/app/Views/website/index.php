@@ -119,7 +119,7 @@ $maxFeatured = (int) ($settings['options']['max_featured'] ?? 3);
                         </div>
                         <div class="col-md-6">
                             <label class="form-label" for="logo-file"><?= lang('Website.logo.choose') ?></label>
-                            <input class="form-control" type="file" id="logo-file" accept="image/png,image/jpeg,image/webp">
+                            <input class="form-control" type="file" id="logo-file" accept="image/*,.heic,.heif" data-crop="business-logo">
                             <div class="form-text"><?= lang('Website.logo.help') ?></div>
                             <div class="d-flex gap-2 mt-3">
                                 <button type="button" class="btn btn-primary" id="logo-upload" disabled><i class="bi bi-upload"></i> <?= lang('Website.logo.upload') ?></button>

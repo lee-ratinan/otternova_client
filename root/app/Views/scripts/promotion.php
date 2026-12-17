@@ -193,7 +193,7 @@ $config = [
     if (!saved) { return; }
     languages.forEach(function (language, i) {
       var url = promotion.languages && promotion.languages[language.code] ? promotion.languages[language.code].image_url : null;
-      var file = el('input', { type: 'file', 'class': 'form-control form-control-sm', accept: 'image/png,image/jpeg,image/webp', 'aria-label': M.choose + ' (' + language.name + ')', disabled: !allowed });
+      var file = el('input', { type: 'file', 'class': 'form-control form-control-sm', accept: 'image/*,.heic,.heif', 'data-crop': 'promotion-image', 'aria-label': M.choose + ' (' + language.name + ')', disabled: !allowed });
       var upload = el('button', { type: 'button', 'class': 'btn btn-sm btn-primary', disabled: true }, [el('i', { 'class': 'bi bi-upload' }), ' ' + M.upload]);
       var remove = url ? el('button', { type: 'button', 'class': 'btn btn-sm btn-outline-danger' }, [el('i', { 'class': 'bi bi-trash' }), ' ' + M.remove]) : null;
       file.addEventListener('change', function () { upload.disabled = !file.files.length; });

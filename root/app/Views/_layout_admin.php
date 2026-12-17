@@ -470,6 +470,7 @@
 <script src="<?= assets_url('themes/client/js/theme.js') ?>"></script>
 <script src="<?= assets_url('themes/client/js/main.js') ?>"></script>
 <script src="<?= assets_url('themes/client/js/local-time.js') ?>"></script>
+<?= $this->include('partials/image_cropper') ?>
 <!-- App Sidebar Toggle (for app pages with sidebars) -->
 <script src="<?= assets_url('themes/client/js/apps-sidebar-toggle.js') ?>"></script>
 <script src="<?= assets_url('themes/client/js/notification-center.js') ?>"></script>

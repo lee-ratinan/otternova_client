@@ -23,7 +23,7 @@
             <form class="row g-2 align-items-end" data-images-upload novalidate>
                 <div class="col-md-5">
                     <label class="form-label" for="artifact-image-file"><?= esc(lang('Artifacts.images.image')) ?></label>
-                    <input type="file" class="form-control" id="artifact-image-file" name="image" accept="image/jpeg,image/png,image/webp">
+                    <input type="file" class="form-control" id="artifact-image-file" name="image" accept="image/*,.heic,.heif" data-crop="artifact-image">
                 </div>
                 <div class="col-md-5">
                     <label class="form-label" for="artifact-image-variant"><?= esc(lang('Artifacts.images.variant')) ?></label>

@@ -25,7 +25,7 @@ return [
     ],
     'image'        => [
         'title'      => 'Gambar popup',
-        'subtitle'   => 'Ditampilkan sekali kepada setiap pengunjung, satu detik setelah halaman dibuka; klik untuk menutup. {0}×{1} px: gambar yang lebih besar dipotong dari tengah.',
+        'subtitle'   => 'Ditampilkan sekali kepada setiap pengunjung, satu detik setelah halaman dibuka; klik untuk menutup. {0}×{1} px: Anda memangkas gambar agar pas sebelum diunggah.',
         'save-first' => 'Simpan pengumuman terlebih dahulu, lalu tambahkan gambarnya.',
         'none'       => 'Belum ada gambar.',
         'fallback'   => 'Tidak ada gambar: gambar bahasa utama yang ditampilkan.',

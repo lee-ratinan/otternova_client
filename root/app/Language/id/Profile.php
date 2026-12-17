@@ -24,7 +24,7 @@ return [
     ],
     'picture'  => [
         'title'         => 'Foto Profil',
-        'subtitle'      => 'Gambar persegi minimal 512 × 512 piksel paling baik',
+        'subtitle'      => 'Pilih foto apa saja, lalu pangkas menjadi lingkaran sebelum diunggah',
         'label'         => 'Foto profil',
         'choose'        => 'Silakan pilih gambar.',
         'too-large'     => 'Gambar terlalu besar. Silakan pilih yang lebih kecil.',

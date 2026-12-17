@@ -121,7 +121,7 @@ return [
     ],
     'images'                  => [
         'title'          => 'Gambar',
-        'subtitle'       => 'Gambar pertama menjadi sampul. JPG, PNG, atau WEBP, minimal 1000 × 1000 piksel; ditampilkan sebagai persegi.',
+        'subtitle'       => 'Gambar pertama menjadi sampul. Pilih foto apa saja dan pangkas menjadi persegi sebelum diunggah; disimpan pada 1000 × 1000 piksel.',
         'count'          => '{0} dari {1} gambar pada paket {2}.',
         'limit-reached'  => 'Paket {1} memungkinkan hingga {0} gambar per produk atau layanan. Hapus salah satu terlebih dahulu, atau tingkatkan paket Anda.',
         'save-first'     => 'Simpan produk atau layanan terlebih dahulu, lalu tambahkan gambarnya.',

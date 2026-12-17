@@ -121,7 +121,7 @@ return [
     ],
     'images'                  => [
         'title'          => 'Imej',
-        'subtitle'       => 'Imej pertama ialah imej muka depan. JPG, PNG atau WEBP, sekurang-kurangnya 1000 × 1000 piksel; dipaparkan sebagai segi empat sama.',
+        'subtitle'       => 'Imej pertama ialah imej muka depan. Pilih mana-mana foto dan pangkas kepada segi empat sama sebelum dimuat naik; disimpan pada 1000 × 1000 piksel.',
         'count'          => '{0} daripada {1} imej pada pelan {2}.',
         'limit-reached'  => 'Pelan {1} membenarkan sehingga {0} imej bagi setiap produk atau perkhidmatan. Padam satu dahulu, atau naik taraf pelan anda.',
         'save-first'     => 'Simpan produk atau perkhidmatan dahulu, kemudian tambah imejnya.',

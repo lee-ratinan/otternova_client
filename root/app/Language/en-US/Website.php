@@ -89,7 +89,7 @@ return [
     'logo'          => [
         'title'          => 'Logo',
         'subtitle'       => 'Shown at the top of every page, and when a link to your pages is shared.',
-        'help'           => 'PNG, JPEG or WebP, at least 200 pixels on its shorter side. A square-ish logo is saved at 1000×1000, a wider one at 2000×1000; the whole logo is kept, with a transparent background around it.',
+        'help'           => 'Any image, at least 200 pixels on its shorter side. A square-ish logo is saved at 1000×1000, a wider one at 2000×1000; the whole logo is kept, with a transparent background around it.',
         'choose'         => 'Choose a logo',
         'upload'         => 'Upload',
         'remove'         => 'Remove',

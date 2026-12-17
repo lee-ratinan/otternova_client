@@ -432,7 +432,7 @@ $config       = [
             [el('i', { class: 'bi bi-trash' })]),
         ]);
       }));
-      var file = el('input', { type: 'file', class: 'form-control', accept: 'image/jpeg,image/png,image/webp', disabled: full, 'aria-label': M.upload + ': ' + slotName(slot) });
+      var file = el('input', { type: 'file', class: 'form-control', accept: 'image/*,.heic,.heif', 'data-crop': 'custom', 'data-crop-width': rule.width, 'data-crop-height': rule.height, disabled: full, 'aria-label': M.upload + ': ' + slotName(slot) });
       var upload = el('button', { type: 'button', class: 'btn btn-outline-primary', disabled: true }, [el('i', { class: 'bi bi-upload' }), ' ' + M.upload]);
       file.addEventListener('change', function () { upload.disabled = !file.files.length; });
       upload.addEventListener('click', function () { uploadImage(section, slot, file, upload); });
@@ -460,7 +460,7 @@ $config       = [
     Object.keys(design.images).forEach(function (slot) {
       var rule = design.images[slot];
       var max = rule.max === null || rule.max === undefined ? null : rule.max;
-      var file = el('input', { type: 'file', class: 'form-control', accept: 'image/jpeg,image/png,image/webp', multiple: max !== 1,
+      var file = el('input', { type: 'file', class: 'form-control', accept: 'image/*,.heic,.heif', 'data-crop': 'custom', 'data-crop-width': rule.width, 'data-crop-height': rule.height, multiple: max !== 1,
         disabled: total >= maxImages, 'aria-label': M.upload + ': ' + slotName(slot) });
       file.addEventListener('change', function () {
         var files = Array.prototype.slice.call(file.files);

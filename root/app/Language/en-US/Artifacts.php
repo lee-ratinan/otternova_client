@@ -121,7 +121,7 @@ return [
     ],
     'images'                  => [
         'title'          => 'Images',
-        'subtitle'       => 'The first image is the cover. JPG, PNG or WEBP, at least 1000 × 1000 pixels; shown as a square.',
+        'subtitle'       => 'The first image is the cover. Pick any photo and crop it to a square before it uploads; it is saved at 1000 × 1000 pixels.',
         'count'          => '{0} of {1} images on the {2} plan.',
         'limit-reached'  => 'The {1} plan allows up to {0} images per product or service. Delete one first, or upgrade your plan.',
         'save-first'     => 'Save the product or service first, then add its images.',
