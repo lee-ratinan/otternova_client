@@ -49,7 +49,7 @@
             <span class="auth-logo-mark">
                 <img src="<?= assets_url('img/logo.webp') ?>" alt="<?= SITE_TITLE ?>">
             </span>
-            <span><?= SITE_TITLE ?></span>
+            <span><img class="text-logo" src="<?= assets_url('img/otternova-text-logo-white.webp') ?>" alt="<?= SITE_TITLE ?>"></span>
         </span>
         <div class="auth-panel-body">
             <h2 class="auth-panel-title"><?= lang('Login.auth-panel.title') ?></h2>
@@ -68,7 +68,7 @@
             <span class="auth-logo-mark">
                 <img src="<?= assets_url('img/logo.webp') ?>" alt="<?= SITE_TITLE ?>">
             </span>
-            <span><?= SITE_TITLE ?></span>
+            <span><img class="text-logo" src="<?= assets_url('img/otternova-text-logo-black.webp') ?>" alt="<?= SITE_TITLE ?>"></span>
         </a>
         <div class="auth-content-inner">
             <?= $this->renderSection('content') ?>
@@ -96,7 +96,6 @@
 <?php endif; ?>
 <!-- Vendor JS Files -->
 <script src="<?= assets_url('vendor/bootstrap5.3.8/js/bootstrap.bundle.min.js') ?>"></script>
-<script src="<?= assets_url('themes/client/js/theme.js') ?>"></script>
 <script src="<?= assets_url('themes/client/js/main.js') ?>"></script>
 <script src="<?= assets_url('themes/client/js/local-time.js') ?>"></script>
 <?= $this->renderSection('script') ?>

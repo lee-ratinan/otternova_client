@@ -33,6 +33,9 @@
     <!-- Template Main CSS File -->
     <style>
         :root {<?php foreach (listTypefaces($locale) as $key => $values) : ?><?= $key . ': ' . $values ?>;<?php endforeach; ?>}
+        /* Long business names: cut to one line and end with "..." */
+        .header-left, .header-logo { min-width: 0; }
+        .header-logo-text { display: block; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
     </style>
     <link href="<?= assets_url('themes/client/css/main.css') ?>" rel="stylesheet">
     <!-- =======================================================
@@ -51,9 +54,21 @@
                 <i class="bi bi-layout-sidebar-inset"></i>
             </button>
             <a href="<?= base_url('admin/dashboard') ?>" class="header-logo">
-                <span class="header-logo-mark"><img src="<?= assets_url('img/logo.webp') ?>" alt="<?= lang('System.site-title') ?>" /></span>
+                <?php if (!currentBusinessName()) : ?>
+                    <span class="header-logo-mark"><img src="<?= assets_url('img/logo.webp') ?>" alt="<?= lang('System.site-title') ?>" /></span>
+                <?php endif; ?>
                 <span class="header-logo-text">
-                    <?= esc(currentBusinessName() ?? lang('System.site-title')) ?>
+                    <?php if (currentBusinessName()) : ?>
+                        <?php
+                        $businessNameForTruncate = currentBusinessName();
+                        if (26 < strlen($businessNameForTruncate)) {
+                            $businessNameForTruncate = substr($businessNameForTruncate, 0, 23) . '...';
+                        }
+                        echo $businessNameForTruncate;
+                        ?>
+                    <?php else: ?>
+                        <?= '<span><img class="header-text-logo" src="' . assets_url('img/otternova-text-logo-white.webp') . '" alt="' . SITE_TITLE . '"></span>' ?>
+                    <?php endif; ?>
                 </span>
             </a>
         </div>
@@ -220,7 +235,7 @@
                 <span class="sidebar-logo-mark"><img src="<?= assets_url('img/logo.webp') ?>" alt="<?= lang('System.site-title') ?>" /></span>
             <?php endif; ?>
             <span class="sidebar-logo-text">
-                <?= esc(currentBusinessName() ?? lang('System.site-title')) ?>
+                <?= $businessNameForTruncate ?? '<span><img class="header-text-logo" src="' . assets_url('img/otternova-text-logo-white.webp') . '" alt="' . SITE_TITLE . '"></span>' ?>
             </span>
         </a>
         <button class="sidebar-close">
