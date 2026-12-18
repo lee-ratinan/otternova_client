@@ -4,6 +4,7 @@ return [
     'page'       => [
         'login'                 => 'Sign In',
         'coming-soon'           => 'Coming Soon',
+        'not-found'             => 'Page Not Found',
         'create-account'        => 'Create Account',
         'legal-accept'          => 'Updated Terms',
         'forgot-password'       => 'Forgot Password',

@@ -4,6 +4,7 @@ return [
     'page'       => [
         'login'                 => '登录',
         'coming-soon'           => '即将推出',
+        'not-found'             => '找不到页面',
         'create-account'        => '创建账户',
         'legal-accept'          => '条款更新',
         'forgot-password'       => '忘记密码',

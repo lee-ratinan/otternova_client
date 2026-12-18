@@ -4,6 +4,7 @@ return [
     'page'       => [
         'login'                 => 'เข้าสู่ระบบ',
         'coming-soon'           => 'เร็วๆ นี้',
+        'not-found'             => 'ไม่พบหน้า',
         'create-account'        => 'สร้างบัญชี',
         'legal-accept'          => 'ข้อกำหนดฉบับปรับปรุง',
         'forgot-password'       => 'ลืมรหัสผ่าน',

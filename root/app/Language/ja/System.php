@@ -4,6 +4,7 @@ return [
     'page'       => [
         'login'                 => 'サインイン',
         'coming-soon'           => '近日公開',
+        'not-found'             => 'ページが見つかりません',
         'create-account'        => 'アカウントを作成',
         'legal-accept'          => '規約の更新',
         'forgot-password'       => 'パスワードをお忘れの場合',

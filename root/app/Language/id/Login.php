@@ -108,4 +108,11 @@ return [
         'image-alt' => 'Seekor otter astronaut bekerja dengan laptop di stasiun luar angkasa',
         'not-open'  => 'Kami belum dibuka. Silakan kembali lagi nanti.',
     ],
+    // shown on the 404 page
+    'not-found'       => [
+        'title'     => 'Halaman tidak ditemukan',
+        'paragraph' => 'Halaman ini melayang ke luar angkasa. Mungkin sudah dipindahkan, atau tautannya salah.',
+        'home'      => 'Kembali ke beranda',
+        'image-alt' => 'Berang-berang astronaut yang sedih duduk di bulan di samping bendera bertanda X',
+    ],
 ];

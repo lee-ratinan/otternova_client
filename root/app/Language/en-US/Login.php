@@ -108,4 +108,11 @@ return [
         'image-alt' => 'An otter astronaut working on a laptop aboard a space station',
         'not-open'  => 'We are not open yet. Please come back soon.',
     ],
+    // shown on the 404 page
+    'not-found'       => [
+        'title'     => 'Page not found',
+        'paragraph' => 'This page drifted off into space. It may have moved, or the link may be wrong.',
+        'home'      => 'Back to home',
+        'image-alt' => 'A sad otter astronaut sitting on the moon beside a flag marked with an X',
+    ],
 ];

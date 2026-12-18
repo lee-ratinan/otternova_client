@@ -108,4 +108,11 @@ return [
         'image-alt' => 'Seekor memerang angkasawan bekerja dengan komputer riba di stesen angkasa',
         'not-open'  => 'Kami belum dibuka. Sila kembali lagi nanti.',
     ],
+    // shown on the 404 page
+    'not-found'       => [
+        'title'     => 'Halaman tidak ditemui',
+        'paragraph' => 'Halaman ini telah hanyut ke angkasa lepas. Ia mungkin telah dipindahkan, atau pautannya salah.',
+        'home'      => 'Kembali ke laman utama',
+        'image-alt' => 'Memerang angkasawan yang sedih duduk di bulan di sebelah bendera bertanda X',
+    ],
 ];

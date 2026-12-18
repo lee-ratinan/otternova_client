@@ -4,6 +4,7 @@ return [
     'page'       => [
         'login'                 => 'Log Masuk',
         'coming-soon'           => 'Akan Datang',
+        'not-found'             => 'Halaman Tidak Ditemui',
         'create-account'        => 'Cipta Akaun',
         'legal-accept'          => 'Terma Dikemas Kini',
         'forgot-password'       => 'Lupa Kata Laluan',

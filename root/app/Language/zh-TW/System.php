@@ -4,6 +4,7 @@ return [
     'page'       => [
         'login'                 => '登入',
         'coming-soon'           => '即將推出',
+        'not-found'             => '找不到頁面',
         'create-account'        => '建立帳號',
         'legal-accept'          => '條款更新',
         'forgot-password'       => '忘記密碼',
