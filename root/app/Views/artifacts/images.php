@@ -20,12 +20,14 @@
             <div class="row g-3 mb-3" data-images-grid></div>
             <p class="text-muted d-none" data-images-empty><?= esc(lang('Artifacts.images.empty')) ?></p>
             <?php if (empty($removed)): ?>
-            <form class="row g-2 align-items-end" data-images-upload novalidate>
-                <div class="col-md-5">
+            <?php // the cropper's Upload button submits the form; "Shown For" is asked in the cropper, so it is hidden here ?>
+            <form class="row g-2" data-images-upload novalidate>
+                <div class="col-md-6">
                     <label class="form-label" for="artifact-image-file"><?= esc(lang('Artifacts.images.image')) ?></label>
-                    <input type="file" class="form-control" id="artifact-image-file" name="image" accept="image/*,.heic,.heif" data-crop="artifact-image">
+                    <input type="file" class="form-control" id="artifact-image-file" name="image" accept="image/*,.heic,.heif" data-crop="artifact-image" data-crop-upload="[data-images-upload]"<?= [] === $labels ? '' : ' data-crop-extra="[data-images-variant]"' ?>>
                 </div>
-                <div class="col-md-5">
+                <?php if ([] !== $labels): ?>
+                <div data-images-variant hidden>
                     <label class="form-label" for="artifact-image-variant"><?= esc(lang('Artifacts.images.variant')) ?></label>
                     <select class="form-select" id="artifact-image-variant" name="variant_public_id">
                         <option value=""><?= esc(lang('Artifacts.images.whole')) ?></option>
@@ -34,11 +36,7 @@
                         <?php endforeach ?>
                     </select>
                 </div>
-                <div class="col-md-2 d-grid">
-                    <button type="submit" class="btn btn-primary" data-images-submit>
-                        <i class="bi bi-upload"></i> <?= esc(lang('Artifacts.images.upload')) ?>
-                    </button>
-                </div>
+                <?php endif ?>
             </form>
             <div class="form-text" data-images-count></div>
             <?php endif ?>

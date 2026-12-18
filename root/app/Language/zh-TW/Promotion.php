@@ -30,7 +30,6 @@ return [
         'none'       => '尚無圖片。',
         'fallback'   => '無圖片：將顯示預設語言的圖片。',
         'choose'     => '選擇圖片',
-        'upload'     => '上傳',
         'remove'     => '刪除',
         'failed'     => '無法儲存圖片。請再試一次。',
         'too-large'  => '圖片太大。',

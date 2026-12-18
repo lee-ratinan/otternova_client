@@ -129,7 +129,6 @@ return [
         'image'          => '이미지',
         'variant'        => '표시 대상',
         'whole'          => '상품 또는 서비스 전체',
-        'upload'         => '업로드',
         'cover'          => '대표',
         'move-earlier'   => '앞으로 이동',
         'move-later'     => '뒤로 이동',

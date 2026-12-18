@@ -129,7 +129,6 @@ return [
         'image'          => '圖片',
         'variant'        => '顯示於',
         'whole'          => '整個商品或服務',
-        'upload'         => '上傳',
         'cover'          => '封面',
         'move-earlier'   => '前移',
         'move-later'     => '後移',

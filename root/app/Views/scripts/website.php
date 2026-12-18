@@ -84,7 +84,6 @@ $config = [
         'confirmRemoveLogo'=> lang('Website.logo.confirm-remove'),
         'confirmYes'       => lang('Website.logo.confirm-yes'),
         'confirmNo'        => lang('Website.logo.confirm-no'),
-        'chooseLogo'       => lang('Website.logo.choose'),
         'logoFailed'       => lang('Website.logo.failed'),
         'saved'            => lang('Website.saved'),
         'saveFailed'       => lang('Website.save-failed'),
@@ -521,26 +520,25 @@ $config = [
     drawPreview();
   }
 
+  // the cropper fits the logo and its Upload button sends it at once: the page has no Upload button
   var logoFile = document.getElementById('logo-file');
-  var logoUpload = document.getElementById('logo-upload');
-  logoFile.addEventListener('change', function () { logoUpload.disabled = !logoFile.files.length; });
-  logoUpload.addEventListener('click', function () {
-    if (!logoFile.files.length) { notify('error', M.chooseLogo); return; }
+  logoFile.otterCropUpload = function () {
+    if (!logoFile.files.length) { return; }
     var body = new FormData();
     body.append('image', logoFile.files[0]);
-    logoUpload.disabled = true;
+    logoFile.disabled = true;
     post(cfg.urls.logoUpload, body).then(function (result) {
+      logoFile.disabled = false;
+      logoFile.value = ''; // a failed one is tried again by choosing it again
       if (result.ok) {
         state.logo = result.json.logo;
-        logoFile.value = '';
         drawLogo();
         notify('success', result.json.message);
       } else {
-        logoUpload.disabled = false;
         notify('error', result.json.message || M.logoFailed);
       }
     });
-  });
+  };
   document.getElementById('logo-delete').addEventListener('click', function () {
     confirmAsk(M.confirmRemoveLogo).then(function (yes) {
       if (!yes) { return; }

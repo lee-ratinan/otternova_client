@@ -1,0 +1,50 @@
+<?php
+
+// the header's search box and its results page; see App\Controllers\Search
+return [
+    'type'       => [
+        'all'         => 'Semua',
+        'orders'      => 'Pesanan',
+        'customers'   => 'Pelanggan',
+        'artifacts'   => 'Produk & layanan',
+        'staff'       => 'Staf',
+        'pages'       => 'Halaman admin',
+    ],
+    'customer'   => [
+        'orders'   => '{0} pesanan',
+    ],
+    'page'       => [
+        'title'                => 'Hasil untuk “{0}”',
+        'too-short'            => 'Ketik minimal {0} karakter untuk mencari.',
+        'hint'                 => 'Coba nama, nomor telepon, email, nomor pesanan, atau nama halaman.',
+        'summary'              => '{0, plural, =0{Tidak ada hasil} other{# hasil}}',
+        'archived-shown'       => 'data arsip ditampilkan',
+        'archived-hidden'      => 'data arsip disembunyikan',
+        'exact'                => 'Buka {0}: {1}',
+        'show-archived'        => 'Tampilkan arsip',
+        'none'                 => 'Tidak ada yang cocok dengan “{0}”',
+        'none-hint'            => 'Periksa ejaan atau coba lebih sedikit huruf.',
+        'none-hint-archived'   => 'Periksa ejaan, coba lebih sedikit huruf, atau aktifkan Tampilkan arsip.',
+        'new-order'            => 'Pesanan baru',
+        'view-all'             => 'Lihat semua {0}',
+        'failed'               => '{0} tidak dapat dicari saat ini.',
+        'retry'                => 'Coba lagi',
+        'page-of'              => 'Halaman {0} dari {1}',
+        'previous'             => 'Sebelumnya',
+        'next'                 => 'Berikutnya',
+    ],
+    'suggest'    => [
+        'recent'        => 'Pencarian terakhir',
+        'clear'         => 'Hapus',
+        'type-more'     => 'Ketik minimal {0} karakter untuk mencari.',
+        'searching'     => 'Mencari…',
+        'none'          => 'Tidak ada yang cocok dengan “{0}”',
+        'none-hint'     => 'Periksa ejaan, atau tekan Enter untuk melihat data arsip di halaman hasil.',
+        'failed'        => 'Pencarian tidak merespons. Tekan Enter untuk membuka halaman hasil.',
+        'type-failed'   => 'Jenis ini tidak dapat dicari saat ini.',
+        'see-all'       => 'Lihat semua {0}',
+        'all'           => 'Semua hasil ({0}) →',
+        'go-to'         => 'Buka {0}',
+        'keys'          => '↑ ↓ pindah · Enter buka · Esc tutup · Ctrl K cari',
+    ],
+];

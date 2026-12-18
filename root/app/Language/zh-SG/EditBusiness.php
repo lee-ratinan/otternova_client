@@ -33,5 +33,7 @@ return [
         'confirm-yes'   => '是，关闭',
         'confirm-no'    => '保持开放',
         'owner-only'    => '只有此商家的业主可以开放或关闭它。',
+        'website-needed'  => '开店前请先设置您的网站：{1} 项必填资料中至少需要 {2} 项，目前已填写 {0} 项。',
+        'website-missing' => '待填写：{0}。',
     ],
 ];

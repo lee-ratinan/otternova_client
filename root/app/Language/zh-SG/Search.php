@@ -1,0 +1,50 @@
+<?php
+
+// the header's search box and its results page; see App\Controllers\Search
+return [
+    'type'       => [
+        'all'         => '全部',
+        'orders'      => '订单',
+        'customers'   => '顾客',
+        'artifacts'   => '产品与服务',
+        'staff'       => '员工',
+        'pages'       => '管理页面',
+    ],
+    'customer'   => [
+        'orders'   => '{0} 个订单',
+    ],
+    'page'       => [
+        'title'                => '“{0}”的搜索结果',
+        'too-short'            => '请至少输入 {0} 个字符进行搜索。',
+        'hint'                 => '可按姓名、电话、电邮、订单号或页面名称搜索。',
+        'summary'              => '{0, plural, =0{没有结果} other{# 个结果}}',
+        'archived-shown'       => '已显示归档记录',
+        'archived-hidden'      => '已隐藏归档记录',
+        'exact'                => '前往{0}：{1}',
+        'show-archived'        => '显示归档',
+        'none'                 => '没有与“{0}”匹配的结果',
+        'none-hint'            => '请检查拼写或减少字数。',
+        'none-hint-archived'   => '请检查拼写、减少字数，或开启“显示归档”。',
+        'new-order'            => '新订单',
+        'view-all'             => '查看全部 {0} 个',
+        'failed'               => '暂时无法搜索{0}。',
+        'retry'                => '重试',
+        'page-of'              => '第 {0} 页，共 {1} 页',
+        'previous'             => '上一页',
+        'next'                 => '下一页',
+    ],
+    'suggest'    => [
+        'recent'        => '最近搜索',
+        'clear'         => '清除',
+        'type-more'     => '请至少输入 {0} 个字符进行搜索。',
+        'searching'     => '搜索中…',
+        'none'          => '没有与“{0}”匹配的结果',
+        'none-hint'     => '请检查拼写，或按 Enter 在结果页查看归档记录。',
+        'failed'        => '搜索没有响应。按 Enter 打开结果页。',
+        'type-failed'   => '暂时无法搜索此类型。',
+        'see-all'       => '查看全部 {0} 个',
+        'all'           => '全部结果（{0}）→',
+        'go-to'         => '前往 {0}',
+        'keys'          => '↑ ↓ 移动 · Enter 打开 · Esc 关闭 · Ctrl K 搜索',
+    ],
+];

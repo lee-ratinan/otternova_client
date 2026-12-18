@@ -12,6 +12,7 @@ return [
     'flip'          => '翻轉',
     'cancel'        => '取消',
     'use'           => '使用此圖片',
+    'upload'        => '上傳',
     'preparing'     => '正在開啟圖片…',
     'savedSize'     => '將以 {0} × {1} 像素儲存。',
     'logoShape'     => '{0}，將以 {1} × {2} 像素儲存。',

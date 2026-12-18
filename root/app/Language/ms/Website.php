@@ -91,7 +91,6 @@ return [
         'subtitle'       => 'Dipaparkan di bahagian atas setiap halaman, dan apabila pautan ke halaman anda dikongsi.',
         'help'           => 'Mana-mana imej, sekurang-kurangnya 200 piksel pada sisi yang lebih pendek. Logo yang hampir segi empat sama disimpan pada 1000×1000, yang lebih lebar pada 2000×1000; keseluruhan logo dikekalkan, dengan latar belakang lutsinar di sekelilingnya.',
         'choose'         => 'Pilih logo',
-        'upload'         => 'Muat Naik',
         'remove'         => 'Buang',
         'none'           => 'Belum ada logo',
         'shape-S'        => 'Segi empat sama, 1000×1000',

@@ -91,6 +91,8 @@
  *   'crop'        => 'profile-picture',  // crop and resize in the browser first (themes/client/js/image-cropper.js):
  *                                        // a used-for of the API's image-sizes; the file sent is a WebP or PNG of it
  *   'crop_shape'  => 'circle',           // the crop and the thumbnail are round (the file is still square)
+ *                                        // a crop field uploads as soon as its crop is done: the dialog's Upload
+ *                                        // button submits the form, which then has no Upload or Reset button
  *   'help'        => 'JPG, PNG or WEBP. Max size 2MB',  // default for images (Form.image-hint)
  * ]
  *
@@ -556,6 +558,9 @@ if (! function_exists('fb_defaults')) {
         if ($form['upload']) {
             $form['mode'] = 'edit';
         }
+        // every file field is cropped first: the cropper's Upload button submits the form, so it has no Upload or Reset
+        $files        = array_filter((array) $form['fields'], static fn ($f) => strtolower((string) ($f['type'] ?? 'text')) === 'file');
+        $form['crop'] = $form['upload'] && [] === array_filter($files, static fn ($f) => empty($f['crop']));
         $form['edit_mode'] = $form['mode'] === 'create' ? 'create' : 'edit';
         $form['method']    = strtoupper((string) $form['method']);
         $form['form_id']   = preg_replace('/[^A-Za-z0-9_\-]/', '_', (string) $form['form_id']);
@@ -704,6 +709,7 @@ if (! function_exists('fb_field')) {
                 if (! empty($f['crop_shape'])) {
                     $a['data-crop-shape'] = (string) $f['crop_shape'];
                 }
+                $a['data-crop-upload'] = '#' . $form['form_id'];
                 $f['help'] = $f['help'] === lang('Form.image-hint', [$f['max_size_label']]) ? '' : $f['help'];
             }
         }
@@ -1158,10 +1164,14 @@ if (! function_exists('fb_buttons_edit')) {
         $form = fb_defaults($form);
         $l    = $form['labels'];
         $html = '<hr /><div class="row"><div class="col-6">'
-            . '<button type="reset" class="btn btn-outline-secondary ms-2"><i class="bi bi-arrow-counterclockwise"></i> ' . fb_esc($l['reset']) . '</button>';
+            . ($form['crop'] ? '' : '<button type="reset" class="btn btn-outline-secondary ms-2"><i class="bi bi-arrow-counterclockwise"></i> ' . fb_esc($l['reset']) . '</button>');
+        $stored = (bool) array_filter(fb_fields($form, 'edit'), static fn ($f) => $f['type'] === 'file' && $f['stored']);
         if ($form['upload'] && $form['deletable']) {
-            $stored = (bool) array_filter(fb_fields($form, 'edit'), static fn ($f) => $f['type'] === 'file' && $f['stored']);
             $html  .= '<button type="button" class="btn btn-outline-danger btn-delete ms-2' . ($stored ? '' : ' d-none') . '" data-fb-action="delete"><i class="bi bi-trash"></i> ' . fb_esc($l['delete']) . '</button>';
+        }
+        if ($form['crop']) {
+            // the cropper uploads: only the Delete button is left, and nothing at all without one
+            return $form['deletable'] ? $html . '</div></div>' : '';
         }
         $html .= '</div><div class="col-6 text-end">';
         if ($form['mode'] === 'view') {
@@ -1325,6 +1335,7 @@ if (! function_exists('fb_script')) {
             'labels'       => ['delete' => $form['labels']['delete'], 'keep' => $form['labels']['keep']],
             'validation'   => lang('Form.validation'),
             'upload'       => $form['upload'],
+            'crop'         => $form['crop'],
             'heicDecoder'  => $form['heic_decoder'],
             'emoji'        => $emoji,
             'fields'       => $fields,
@@ -1783,7 +1794,20 @@ if (! function_exists('fb_script')) {
         if (on) { b.setAttribute('disabled', 'disabled'); b.classList.add('disabled'); }
         else { b.removeAttribute('disabled'); b.classList.remove('disabled'); }
       });
+      syncUpload();
     }
+
+    // an upload form's submit button stays off until an image is chosen
+    function syncUpload() {
+      if (!cfg.upload) { return; }
+      var chosen = fileFields().some(function (f) { var input = els(f)[0]; return !!(input && input.files && input.files.length); });
+      form.querySelectorAll('[type="submit"]').forEach(function (b) {
+        var off = busy || !chosen;
+        b.disabled = off;
+        b.classList.toggle('disabled', off);
+      });
+    }
+    form.addEventListener('change', function (e) { if (e.target && e.target.type === 'file') { syncUpload(); } });
 
     function applyServerErrors(errors) {
       var out = [];
@@ -1859,6 +1883,8 @@ if (! function_exists('fb_script')) {
         try { await preparing[f.name]; } catch (err) { showError(f, err.message); notify('error', esc(err.message)); return; }
         finally { delete preparing[f.name]; }
       }
+      // an emptied file field (the cropper cancelled) is no mistake yet: Upload stays off until an image is chosen
+      if (f.type === 'file' && !prepared[f.name]) { showError(f, ''); return; }
       var m = validateField(f);
       showError(f, m);
       if (m) { notify('error', esc(m)); }
@@ -1937,9 +1963,11 @@ if (! function_exists('fb_script')) {
           if (!list.length) { list = [r.data.message || (cfg.upload ? cfg.messages.uploadFailed : cfg.messages.saveFailed)]; }
           notify('error', list.map(esc).join('<br>'), r.data.errors ? cfg.messages.fixErrors : '');
           form.dispatchEvent(new CustomEvent('fb:failed', { bubbles: true, detail: r.data }));
+          dropCropped();
         }
       } catch (err) {
         notify('error', esc(cfg.upload ? cfg.messages.uploadFailed : cfg.messages.saveFailed));
+        dropCropped();
       } finally {
         setBusy(false);
       }
@@ -2023,6 +2051,17 @@ if (! function_exists('fb_script')) {
       else if (action === 'delete') { doDelete(); }
     });
 
+    // a cropped image that did not upload is dropped: with no Upload button, it is tried again by choosing it again
+    function dropCropped() {
+      if (!cfg.crop) { return; }
+      fileFields().forEach(function (f) {
+        var input = els(f)[0];
+        if (input) { input.value = ''; }
+        delete prepared[f.name];
+        setPreview(f, previews[f.name]);
+      });
+    }
+
     // ---- 5. reset: restore the original values (native reset uses the rendered defaults) ----
     form.addEventListener('reset', function () {
       fileFields().forEach(function (f) { delete prepared[f.name]; setPreview(f, previews[f.name]); });
@@ -2038,7 +2077,9 @@ if (! function_exists('fb_script')) {
         });
       }, 0);
       setTimeout(clearErrors, 0);
+      setTimeout(syncUpload, 0); // the inputs are emptied after this event
     });
+    syncUpload();
 
     // Public handle, e.g. window.FormBuilder['fb-form'].validateAll()
     window.FormBuilder = window.FormBuilder || {};

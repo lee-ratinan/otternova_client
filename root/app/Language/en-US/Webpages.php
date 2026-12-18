@@ -123,7 +123,6 @@ return [
         'delete'         => 'Delete picture',
         'confirm-delete' => 'Delete this picture?',
         'full'           => 'This place is full. Delete a picture to add another.',
-        'uploading'      => 'Uploading…',
         'failed'         => 'Could not save the picture. Please try again.',
         'too-large'      => 'The picture is too large.',
         'choose'         => 'Please choose a picture.',

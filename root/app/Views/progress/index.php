@@ -1,7 +1,9 @@
 <?php
 /**
  * The setup guide (Progress::index()): a progress bar, then the steps of the business's plan by phase, each filled in
- * by the script below from admin/progress/check/{step}, so each loads (or fails) apart
+ * by the script below from admin/progress/check/{step}, so each loads (or fails) apart. The steps of a phase hang on a
+ * track that fills in as they are done. A step made of details (business, website) lists them in a popup; a step that
+ * does not apply to the business (shipping with no physical products) is shown disabled.
  *
  * @var array<string, list<string>> $phases       phase => its steps shown, in order
  * @var bool                         $paid         whether the business is on a paid plan
@@ -17,6 +19,48 @@ $this->extend('_layout_admin');
 $number = 0;
 ?>
 <?= $this->section('content') ?>
+<style>
+    /* the dots and the next step take the theme's accent, the colour of its primary buttons */
+    #progress { --pg-dot: 2.25rem; --pg-track: 2px; --pg-accent: var(--accent-color, var(--bs-primary)); --pg-on-accent: var(--contrast-color, #fff);
+        --pg-next-bg: color-mix(in srgb, var(--pg-accent) 9%, var(--bs-body-bg)); }
+    #progress .pg-steps { list-style: none; margin: 0; padding: 0 1rem .5rem; }
+    #progress .pg-step { position: relative; display: flex; align-items: flex-start; gap: 1rem; padding: 1rem .75rem; border-radius: var(--bs-border-radius-lg); }
+    /* the track: from this step's dot down to the next one's, green once this step is done */
+    #progress .pg-step:not(:last-child)::before {
+        content: ""; position: absolute; left: calc(.75rem + var(--pg-dot) / 2 - var(--pg-track) / 2);
+        top: calc(1rem + var(--pg-dot)); bottom: -1rem; width: var(--pg-track); background: var(--bs-border-color);
+    }
+    #progress .pg-step[data-state="done"]:not(:last-child)::before { background: var(--bs-success); }
+    #progress .pg-step.pg-next { background: var(--pg-next-bg); }
+    #progress .pg-icon { color: var(--pg-accent); }
+    #progress .pg-dot {
+        position: relative; z-index: 1; flex: 0 0 var(--pg-dot); width: var(--pg-dot); height: var(--pg-dot);
+        display: inline-flex; align-items: center; justify-content: center; border-radius: 50%;
+        font-weight: 600; font-variant-numeric: tabular-nums; color: var(--pg-on-accent); background: var(--pg-accent);
+        box-shadow: 0 0 0 4px var(--bs-body-bg);
+    }
+    #progress .pg-step.pg-next .pg-dot { box-shadow: 0 0 0 4px var(--pg-next-bg); }
+    #progress .pg-step[data-state="done"] .pg-dot { background: var(--bs-success); color: #fff; }
+    #progress .pg-step[data-state="na"] .pg-dot { background: var(--bs-secondary-bg); color: var(--bs-secondary-color); }
+    #progress .pg-step[data-state="error"] .pg-dot { background: var(--bs-danger); color: #fff; }
+    #progress .pg-step[data-state="na"] .pg-body { opacity: .7; }
+    #progress .pg-tag {
+        display: inline-block; padding: .2rem .55rem; border-radius: 2rem; font-size: .75rem; font-weight: 600; line-height: 1.2;
+        color: var(--bs-secondary-text-emphasis); background: var(--bs-secondary-bg-subtle); border: 1px solid var(--bs-secondary-border-subtle);
+    }
+    #progress .pg-tag-paid { color: var(--bs-primary-text-emphasis); background: var(--bs-primary-bg-subtle); border-color: var(--bs-primary-border-subtle); }
+    #progress .pg-tag-na { color: var(--bs-warning-text-emphasis); background: var(--bs-warning-bg-subtle); border-color: var(--bs-warning-border-subtle); }
+    #progress .pg-details { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline dotted; text-underline-offset: .2em; }
+    #progress .pg-details:hover, #progress .pg-details:focus-visible { text-decoration-style: solid; }
+    #progress .pg-step .btn.disabled { pointer-events: none; }
+    #progress-details .pg-detail-icon { width: 1.5rem; flex: 0 0 1.5rem; text-align: center; }
+    @media (max-width: 575.98px) {
+        #progress .pg-steps { padding: 0 .25rem .5rem; }
+        #progress .pg-step { flex-wrap: wrap; gap: .75rem; }
+        #progress .pg-step .pg-open { margin-left: calc(var(--pg-dot) + .75rem); }
+    }
+</style>
+
 <div class="page-progress" id="progress">
     <div class="card mb-3">
         <div class="card-body">
@@ -25,7 +69,7 @@ $number = 0;
                     <h4 class="mb-1"><?= esc(lang('Progress.title', [$businessName])) ?></h4>
                     <p class="text-muted mb-0"><?= esc(lang('Progress.subtitle')) ?></p>
                 </div>
-                <span class="badge <?= $paid ? 'bg-primary' : 'bg-secondary' ?> fs-6"><?= esc(lang($paid ? 'Progress.plan.paid' : 'Progress.plan.free')) ?></span>
+                <span class="pg-tag<?= $paid ? ' pg-tag-paid' : '' ?> fs-6"><?= esc(lang($paid ? 'Progress.plan.paid' : 'Progress.plan.free')) ?></span>
             </div>
             <div class="d-flex justify-content-between small mb-1">
                 <span data-progress-label><?= esc(lang('Progress.loading')) ?></span>
@@ -51,29 +95,30 @@ $number = 0;
                 <span class="small text-muted" data-phase-count></span>
             </div>
             <div class="card-body pb-0">
-                <p class="text-muted small"><?= esc(lang('Progress.phase.' . $phase . '.text')) ?></p>
+                <p class="text-muted small mb-1"><?= esc(lang('Progress.phase.' . $phase . '.text')) ?></p>
             </div>
-            <ul class="list-group list-group-flush">
+            <ol class="pg-steps">
                 <?php foreach ($steps as $step) :
                     [$url, $icon, $required, $for] = Progress::STEPS[$step];
                     $number++;
+                    $title = lang('Progress.step.' . $step . '.title');
                     ?>
-                    <li class="list-group-item d-flex align-items-start gap-3 py-3" data-step="<?= esc($step, 'attr') ?>"
-                        data-required="<?= $required ? '1' : '0' ?>" data-title="<?= esc(lang('Progress.step.' . $step . '.title'), 'attr') ?>"
-                        data-url="<?= esc(base_url($url), 'attr') ?>">
-                        <span class="d-inline-flex align-items-center justify-content-center rounded-circle border flex-shrink-0 fw-semibold"
-                              style="width: 2.25rem; height: 2.25rem;" data-step-badge>
+                    <li class="pg-step" data-step="<?= esc($step, 'attr') ?>" data-required="<?= $required ? '1' : '0' ?>"
+                        data-title="<?= esc($title, 'attr') ?>" data-url="<?= esc(base_url($url), 'attr') ?>">
+                        <span class="pg-dot" data-step-badge aria-hidden="true">
                             <span data-step-number><?= $number ?></span>
+                            <i class="bi bi-check-lg d-none" data-step-tick></i>
                         </span>
-                        <div class="flex-grow-1 min-w-0">
+                        <div class="pg-body flex-grow-1 min-w-0">
                             <div class="d-flex flex-wrap align-items-center gap-2">
-                                <i class="bi <?= $icon ?> text-primary"></i>
-                                <span class="fw-semibold"><?= esc(lang('Progress.step.' . $step . '.title')) ?></span>
+                                <i class="bi <?= $icon ?> pg-icon" aria-hidden="true"></i>
+                                <span class="fw-semibold"><?= esc($title) ?></span>
                                 <?php if (! $required) : ?>
-                                    <span class="badge bg-light text-dark border"><?= esc(lang('Progress.optional')) ?></span>
+                                    <span class="pg-tag" data-tag-optional><?= esc(lang('Progress.optional')) ?></span>
                                 <?php endif; ?>
+                                <span class="pg-tag pg-tag-na d-none" data-tag-na><?= esc(lang('Progress.not-applicable')) ?></span>
                                 <?php if ('paid' === $for) : ?>
-                                    <span class="badge bg-primary-subtle text-primary-emphasis border"><?= esc(lang('Progress.paid-only')) ?></span>
+                                    <span class="pg-tag pg-tag-paid"><?= esc(lang('Progress.paid-only')) ?></span>
                                 <?php endif; ?>
                             </div>
                             <div class="text-muted small mt-1"><?= esc(lang('Progress.step.' . $step . '.text')) ?></div>
@@ -82,14 +127,34 @@ $number = 0;
                                 <span class="visually-hidden"><?= esc(lang('Progress.loading')) ?></span>
                             </div>
                         </div>
-                        <a href="<?= esc(base_url($url), 'attr') ?>" class="btn btn-sm btn-outline-secondary flex-shrink-0" data-step-link>
-                            <?= esc(lang('Progress.open')) ?> <i class="bi bi-arrow-right"></i>
+                        <a href="<?= esc(base_url($url), 'attr') ?>" class="btn btn-sm btn-primary flex-shrink-0 pg-open" data-step-link>
+                            <?= esc(lang('Progress.open')) ?> <i class="bi bi-arrow-right" aria-hidden="true"></i>
                         </a>
                     </li>
                 <?php endforeach; ?>
-            </ul>
+            </ol>
         </div>
     <?php endforeach; ?>
+
+    <?php // the details of a step (business, website), filled in by the script from the step's check ?>
+    <div class="modal fade" id="progress-details" tabindex="-1" aria-labelledby="progress-details-title" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div>
+                        <h5 class="modal-title" id="progress-details-title"></h5>
+                        <div class="small text-muted" data-details-count></div>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<?= esc(lang('Progress.details-close'), 'attr') ?>"></button>
+                </div>
+                <ul class="list-group list-group-flush" data-details-list></ul>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal"><?= esc(lang('Progress.details-close')) ?></button>
+                    <a href="#" class="btn btn-primary" data-details-link><?= esc(lang('Progress.open')) ?> <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
 
 <script>
@@ -98,32 +163,73 @@ $number = 0;
     var csrfHash = cfg.csrf.hash;
     var root = document.getElementById('progress');
     var steps = Array.prototype.slice.call(root.querySelectorAll('[data-step]'));
+    var modalEl = document.getElementById('progress-details');
 
-    // the badge, note and button of a step by its state: done, todo, optional, or error (not known)
-    function show(item, state, note) {
-        item.setAttribute('data-state', state);
-        var badge = item.querySelector('[data-step-badge]');
-        badge.className = badge.className.replace(/\b(bg-success|text-white|border-success|border-warning|border-danger)\b/g, '').trim();
-        var number = badge.querySelector('[data-step-number]');
-        var tick = badge.querySelector('i');
-        if (tick) { tick.remove(); }
-        number.classList.toggle('d-none', state === 'done');
-        if (state === 'done') {
-            badge.classList.add('bg-success', 'text-white', 'border-success');
+    // the popup of a step's details: each with whether it is filled in, the optional ones marked
+    function showDetails(item) {
+        var details = item._details || [];
+        modalEl.querySelector('#progress-details-title').textContent = item.getAttribute('data-title');
+        modalEl.querySelector('[data-details-count]').textContent = item._note || '';
+        modalEl.querySelector('[data-details-link]').href = item.getAttribute('data-url');
+        var list = modalEl.querySelector('[data-details-list]');
+        list.innerHTML = '';
+        details.forEach(function (detail) {
+            var li = document.createElement('li');
+            li.className = 'list-group-item d-flex align-items-center gap-2';
             var icon = document.createElement('i');
-            icon.className = 'bi bi-check-lg';
-            badge.appendChild(icon);
-        } else if (state === 'todo') {
-            badge.classList.add('border-warning');
-        } else if (state === 'error') {
-            badge.classList.add('border-danger');
-        }
+            icon.className = 'pg-detail-icon bi ' + (detail.done ? 'bi-check-circle-fill text-success' : 'bi-circle text-secondary');
+            icon.setAttribute('aria-hidden', 'true');
+            var label = document.createElement('span');
+            label.className = 'me-auto';
+            label.textContent = detail.label;
+            li.appendChild(icon);
+            li.appendChild(label);
+            if (detail.optional) {
+                var tag = document.createElement('span');
+                tag.className = 'pg-tag';
+                tag.textContent = cfg.optional;
+                li.appendChild(tag);
+            }
+            var state = document.createElement('span');
+            state.className = 'small ' + (detail.done ? 'text-success' : 'text-body-secondary');
+            state.textContent = detail.done ? cfg.detailDone : cfg.detailTodo;
+            li.appendChild(state);
+            list.appendChild(li);
+        });
+        if (window.bootstrap) { window.bootstrap.Modal.getOrCreateInstance(modalEl).show(); }
+    }
+
+    // the dot, tags, note and button of a step by its state: done, todo, optional, na (not applicable) or error
+    function show(item, state, note, details, required) {
+        item.setAttribute('data-state', state);
+        if (typeof required === 'boolean') { item.setAttribute('data-required', required ? '1' : '0'); }
+        item._details = details || null;
+        item._note = note || '';
+
+        item.querySelector('[data-step-number]').classList.toggle('d-none', state === 'done');
+        item.querySelector('[data-step-tick]').classList.toggle('d-none', state !== 'done');
+        var optionalTag = item.querySelector('[data-tag-optional]');
+        if (optionalTag) { optionalTag.classList.toggle('d-none', state === 'na' || item.getAttribute('data-required') === '1'); }
+        item.querySelector('[data-tag-na]').classList.toggle('d-none', state !== 'na');
 
         var box = item.querySelector('[data-step-note]');
         box.innerHTML = '';
-        var text = document.createElement('span');
-        text.className = state === 'done' ? 'text-success' : (state === 'todo' ? 'text-warning-emphasis' : (state === 'error' ? 'text-danger' : 'text-muted'));
-        text.textContent = note || '';
+        var tone = state === 'done' ? 'text-success' : (state === 'todo' ? 'text-warning-emphasis' : (state === 'error' ? 'text-danger' : 'text-body-secondary'));
+        var text;
+        if (details && details.length) {
+            text = document.createElement('button');
+            text.type = 'button';
+            text.className = 'pg-details ' + tone;
+            text.setAttribute('aria-haspopup', 'dialog');
+            text.setAttribute('title', cfg.detailsOpen);
+            text.innerHTML = '<i class="bi bi-list-check me-1" aria-hidden="true"></i>';
+            text.appendChild(document.createTextNode(note || ''));
+            text.addEventListener('click', function () { showDetails(item); });
+        } else {
+            text = document.createElement('span');
+            text.className = tone;
+            text.textContent = note || '';
+        }
         box.appendChild(text);
         if (state === 'error') {
             var retry = document.createElement('button');
@@ -135,8 +241,15 @@ $number = 0;
         }
 
         var link = item.querySelector('[data-step-link]');
-        link.classList.toggle('btn-outline-secondary', state !== 'todo');
-        link.classList.toggle('btn-primary', state === 'todo');
+        var off = state === 'na';
+        link.classList.toggle('disabled', off);
+        if (off) {
+            link.setAttribute('aria-disabled', 'true');
+            link.setAttribute('tabindex', '-1');
+        } else {
+            link.removeAttribute('aria-disabled');
+            link.removeAttribute('tabindex');
+        }
     }
 
     function load(item) {
@@ -151,14 +264,16 @@ $number = 0;
                 if (json.csrf_hash) { csrfHash = json.csrf_hash; }
                 if (json.redirect && json.status === 'error') { window.location.href = json.redirect; return; } // session expired
                 if (!result.ok || !json.success) { show(item, 'error', json.message || cfg.failed); return; }
-                show(item, json.state, json.note);
+                show(item, json.state, json.note, json.items, json.required);
             })
             .catch(function () { show(item, 'error', cfg.failed); });
     }
 
-    // the bar counts the required steps; the next step is the first required one still to do, else the first optional
+    // the bar counts the required steps that apply; the next step is the first required one still to do, else the
+    // first optional
     function summarise() {
-        var required = steps.filter(function (item) { return item.getAttribute('data-required') === '1'; });
+        var applies = function (item) { return item.getAttribute('data-state') !== 'na'; };
+        var required = steps.filter(function (item) { return applies(item) && item.getAttribute('data-required') === '1'; });
         var done = required.filter(function (item) { return item.getAttribute('data-state') === 'done'; }).length;
         var percent = required.length ? Math.round(done * 100 / required.length) : 100;
         root.querySelector('[data-progress-label]').textContent = cfg.label.replace('{0}', done).replace('{1}', required.length);
@@ -170,15 +285,15 @@ $number = 0;
         fill.classList.toggle('bg-success', percent === 100);
 
         root.querySelectorAll('[data-phase]').forEach(function (phase) {
-            var items = phase.querySelectorAll('[data-step]');
-            var finished = Array.prototype.filter.call(items, function (item) { return item.getAttribute('data-state') === 'done'; }).length;
+            var items = Array.prototype.filter.call(phase.querySelectorAll('[data-step]'), applies);
+            var finished = items.filter(function (item) { return item.getAttribute('data-state') === 'done'; }).length;
             phase.querySelector('[data-phase-count]').textContent = cfg.phaseCount.replace('{0}', finished).replace('{1}', items.length);
         });
 
         var pending = steps.filter(function (item) { return !item.hasAttribute('data-state'); }).length > 0;
         var next = required.filter(function (item) { return item.getAttribute('data-state') === 'todo'; })[0]
             || steps.filter(function (item) { return item.getAttribute('data-state') === 'optional'; })[0];
-        steps.forEach(function (item) { item.classList.toggle('bg-body-tertiary', item === next); });
+        steps.forEach(function (item) { item.classList.toggle('pg-next', item === next); });
         var nextBox = root.querySelector('[data-progress-next]');
         nextBox.classList.toggle('d-none', pending || !next);
         if (next) {
@@ -195,12 +310,16 @@ $number = 0;
         return chain.then(function () { return load(item); }).then(summarise);
     }, Promise.resolve());
 })(<?= json_encode([
-    'url'        => $checkUrl,
-    'failed'     => lang('Progress.load-failed'),
-    'retry'      => lang('Progress.retry'),
-    'label'      => lang('Progress.bar', ['{0}', '{1}']),
-    'phaseCount' => lang('Progress.phase-count', ['{0}', '{1}']),
-    'csrf'       => ['header' => csrf_header(), 'hash' => csrf_hash()],
+    'url'         => $checkUrl,
+    'failed'      => lang('Progress.load-failed'),
+    'retry'       => lang('Progress.retry'),
+    'optional'    => lang('Progress.optional'),
+    'detailsOpen' => lang('Progress.details-open'),
+    'detailDone'  => lang('Progress.details-state.done'),
+    'detailTodo'  => lang('Progress.details-state.todo'),
+    'label'       => lang('Progress.bar', ['{0}', '{1}']),
+    'phaseCount'  => lang('Progress.phase-count', ['{0}', '{1}']),
+    'csrf'        => ['header' => csrf_header(), 'hash' => csrf_hash()],
 ], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>);
 </script>
 <?= $this->endSection() ?>

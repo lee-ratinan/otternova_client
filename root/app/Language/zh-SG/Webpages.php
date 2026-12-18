@@ -123,7 +123,6 @@ return [
         'delete'         => '删除图片',
         'confirm-delete' => '删除这张图片？',
         'full'           => '此位置已满。请删除一张图片后再添加。',
-        'uploading'      => '上传中…',
         'failed'         => '无法保存图片。请再试一次。',
         'too-large'      => '图片太大。',
         'choose'         => '请选择图片。',

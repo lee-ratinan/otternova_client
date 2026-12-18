@@ -1,0 +1,50 @@
+<?php
+
+// the header's search box and its results page; see App\Controllers\Search
+return [
+    'type'       => [
+        'all'         => '전체',
+        'orders'      => '주문',
+        'customers'   => '고객',
+        'artifacts'   => '상품 및 서비스',
+        'staff'       => '직원',
+        'pages'       => '관리 페이지',
+    ],
+    'customer'   => [
+        'orders'   => '주문 {0}건',
+    ],
+    'page'       => [
+        'title'                => '“{0}” 검색 결과',
+        'too-short'            => '검색하려면 {0}자 이상 입력하세요.',
+        'hint'                 => '이름, 전화번호, 이메일, 주문 번호 또는 페이지 이름으로 검색해 보세요.',
+        'summary'              => '{0, plural, =0{결과 없음} other{#건}}',
+        'archived-shown'       => '보관된 항목 표시 중',
+        'archived-hidden'      => '보관된 항목 숨김',
+        'exact'                => '{0} 열기: {1}',
+        'show-archived'        => '보관된 항목 표시',
+        'none'                 => '“{0}”와(과) 일치하는 항목이 없습니다',
+        'none-hint'            => '맞춤법을 확인하거나 더 짧게 입력해 보세요.',
+        'none-hint-archived'   => '맞춤법을 확인하거나, 더 짧게 입력하거나, 보관된 항목 표시를 켜 보세요.',
+        'new-order'            => '새 주문',
+        'view-all'             => '모두 보기 ({0})',
+        'failed'               => '지금은 {0}을(를) 검색할 수 없습니다.',
+        'retry'                => '다시 시도',
+        'page-of'              => '{1}페이지 중 {0}페이지',
+        'previous'             => '이전',
+        'next'                 => '다음',
+    ],
+    'suggest'    => [
+        'recent'        => '최근 검색',
+        'clear'         => '지우기',
+        'type-more'     => '검색하려면 {0}자 이상 입력하세요.',
+        'searching'     => '검색 중…',
+        'none'          => '“{0}”와(과) 일치하는 항목이 없습니다',
+        'none-hint'     => '맞춤법을 확인하거나 Enter를 눌러 결과 페이지에서 보관된 항목을 확인하세요.',
+        'failed'        => '검색이 응답하지 않습니다. Enter를 눌러 결과 페이지를 여세요.',
+        'type-failed'   => '지금은 이 유형을 검색할 수 없습니다.',
+        'see-all'       => '모두 보기 ({0})',
+        'all'           => '전체 결과 ({0}) →',
+        'go-to'         => '{0} 열기',
+        'keys'          => '↑ ↓ 이동 · Enter 열기 · Esc 닫기 · Ctrl K 검색',
+    ],
+];

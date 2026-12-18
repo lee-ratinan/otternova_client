@@ -30,7 +30,6 @@ return [
         'none'       => 'No image yet.',
         'fallback'   => 'No image: the default language\'s is shown.',
         'choose'     => 'Choose an image',
-        'upload'     => 'Upload',
         'remove'     => 'Remove',
         'failed'     => 'Could not save the image. Please try again.',
         'too-large'  => 'The image is too large.',

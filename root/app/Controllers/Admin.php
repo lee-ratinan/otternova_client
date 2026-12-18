@@ -631,22 +631,36 @@ class Admin extends BaseController
             ]) . view('scripts/notice_time', ['formId' => $formId, 'days' => BusinessMasterModel::NOTICE_DAYS, 'pairs' => self::NOTICE_TIMES]),
         ];
         // whether the business shows on OtterNovaMart: its owners only see and switch it (the API refuses others)
+        // and it can only be opened once its website is set up (Progress::websiteReadiness())
         if (isBusinessOwner()) {
             $data['extraHtml'] = view('partials/business_open', [
-                'open'    => 'Y' === (string) ($values['is_business_open'] ?? 'N'),
-                'paid'    => $this->isPaidPlan(),
-                'shopUrl' => $this->storeBaseUrl() . rawurlencode($slug),
-                'url'     => base_url('admin/business/open'),
-                'locked'  => in_array($moderation, ['B', 'R'], true),
+                'open'       => 'Y' === (string) ($values['is_business_open'] ?? 'N'),
+                'paid'       => $this->isPaidPlan(),
+                'shopUrl'    => $this->storeBaseUrl() . rawurlencode($slug),
+                'url'        => base_url('admin/business/open'),
+                'locked'     => in_array($moderation, ['B', 'R'], true),
+                'website'    => $this->websiteReadiness(),
+                'websiteUrl' => base_url('admin/business/website'),
             ]);
         }
         return view('generic_form', $data);
     }
 
     /**
+     * Whether the session business's website is set up enough for its shop to open (Progress::websiteReadiness());
+     * null when the website cannot be read
+     */
+    private function websiteReadiness(): ?array
+    {
+        $settings = $this->websiteSettings();
+        return null === $settings ? null : Progress::websiteReadiness(Progress::websiteDetails($settings));
+    }
+
+    /**
      * Open the session business on OtterNovaMart, or close it, through LINK_INTERNAL_API v1/client/business/open
      * { business_slug, is_business_open }; the page's switch posts JSON { is_business_open: "Y"|"N" }. Its owners
-     * only: 403 for anyone else, before the API is asked. The session business follows.
+     * only: 403 for anyone else, before the API is asked. It opens only once its website is set up (409 before, with
+     * what is missing; when the website cannot be read, the API decides). The session business follows.
      * @return ResponseInterface { success, message, is_business_open } or { success: false, message }
      */
     public function businessOpenPost(): ResponseInterface
@@ -655,6 +669,14 @@ class Admin extends BaseController
             return $this->response->setStatusCode(403)->setJSON(['success' => false, 'message' => lang('EditBusiness.open.owner-only'), 'csrf_hash' => csrf_hash()]);
         }
         $open = (string) (((array) ($this->request->getJSON(true) ?? []))['is_business_open'] ?? '');
+        $website = 'Y' === $open ? $this->websiteReadiness() : null;
+        if (null !== $website && ! $website['ready']) {
+            return $this->response->setStatusCode(409)->setJSON([
+                'success'   => false,
+                'message'   => lang('EditBusiness.open.website-needed', [$website['filled'], $website['total'], $website['minimum']]),
+                'csrf_hash' => csrf_hash(),
+            ]);
+        }
         [$code, $body] = $this->callApi('v1/client/business/open', ['business_slug' => (string) currentBusinessSlug(), 'is_business_open' => $open]);
         if ($code !== 200 || ($body['status'] ?? '') !== 'success') {
             return $this->response->setStatusCode($code === 200 ? 502 : $code)->setJSON([

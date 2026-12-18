@@ -156,6 +156,30 @@ abstract class BaseController extends Controller
     /** websiteLanguages() of this request, fetched once */
     private ?array $websiteLanguages = null;
 
+    /** websiteSettings() of this request: unset until fetched, then the data or null when the call failed */
+    private array|null|false $websiteSettings = false;
+
+    /**
+     * The session business's website settings (the data of v1/client/website: languages, colors, logo, featured,
+     * options), fetched once a request; null when there is no session business or the call fails
+     */
+    protected function websiteSettings(): ?array
+    {
+        if (false !== $this->websiteSettings) {
+            return $this->websiteSettings;
+        }
+        $this->websiteSettings = null;
+        $slug = (string) currentBusinessSlug();
+        if ('' === $slug) {
+            return null;
+        }
+        [$code, $body] = $this->callApi('v1/client/website', ['business_slug' => $slug]);
+        if ($code === 200 && ($body['status'] ?? '') === 'success') {
+            $this->websiteSettings = (array) ($body['data'] ?? []);
+        }
+        return $this->websiteSettings;
+    }
+
     /**
      * The languages the session business's web pages are in (business_website_language, through
      * v1/client/website), the default first, as language_code => name of listLanguages(). The forms ask for the
@@ -169,17 +193,13 @@ abstract class BaseController extends Controller
             return $this->websiteLanguages;
         }
         $this->websiteLanguages = [];
-        $slug = (string) currentBusinessSlug();
-        if ('' === $slug) {
-            return $this->websiteLanguages;
-        }
-        [$code, $body] = $this->callApi('v1/client/website', ['business_slug' => $slug]);
-        if ($code !== 200 || ($body['status'] ?? '') !== 'success') {
+        $settings = $this->websiteSettings();
+        if (null === $settings) {
             return $this->websiteLanguages;
         }
         helper('list');
         $names = listLanguages();
-        foreach ((array) ($body['data']['languages'] ?? []) as $language) {
+        foreach ((array) ($settings['languages'] ?? []) as $language) {
             $languageCode = (string) ($language['language_code'] ?? '');
             if ('' !== $languageCode) {
                 $this->websiteLanguages[$languageCode] = $names[$languageCode] ?? $languageCode;

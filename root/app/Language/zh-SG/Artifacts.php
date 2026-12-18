@@ -129,7 +129,6 @@ return [
         'image'          => '图片',
         'variant'        => '显示于',
         'whole'          => '整个产品或服务',
-        'upload'         => '上传',
         'cover'          => '封面',
         'move-earlier'   => '前移',
         'move-later'     => '后移',

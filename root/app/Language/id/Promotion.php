@@ -30,7 +30,6 @@ return [
         'none'       => 'Belum ada gambar.',
         'fallback'   => 'Tidak ada gambar: gambar bahasa utama yang ditampilkan.',
         'choose'     => 'Pilih gambar',
-        'upload'     => 'Unggah',
         'remove'     => 'Hapus',
         'failed'     => 'Tidak dapat menyimpan gambar. Silakan coba lagi.',
         'too-large'  => 'Gambar terlalu besar.',

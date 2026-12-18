@@ -293,6 +293,11 @@ $routes->group('admin', ['filter' => 'auth'], static function($routes) {
     $routes->post('support/reply', 'Support::reply');
     $routes->post('support/resolve', 'Support::resolve');
 
+    // the search box at the top of every page: its dropdown (JSON) and the full results page; what each type shows
+    // is decided by the client's role, as the API allows; see App\Controllers\Search
+    $routes->get('search', 'Search::index');
+    $routes->get('search/suggest', 'Search::suggest');
+
     // JSON lookups for the pages' scripts; see App\Controllers\ApiList
     $routes->post('api/telephone-format-e164', 'ApiList::telephoneFormatE164');
     $routes->match(['GET', 'POST'], 'api/subdivisions', 'ApiList::subdivisions');

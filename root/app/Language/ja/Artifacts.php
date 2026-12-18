@@ -129,7 +129,6 @@ return [
         'image'          => '画像',
         'variant'        => '表示対象',
         'whole'          => '商品・サービス全体',
-        'upload'         => 'アップロード',
         'cover'          => 'カバー',
         'move-earlier'   => '前へ移動',
         'move-later'     => '後ろへ移動',

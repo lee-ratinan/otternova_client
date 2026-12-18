@@ -30,7 +30,6 @@ return [
         'none'       => 'Belum ada imej.',
         'fallback'   => 'Tiada imej: imej bahasa utama dipaparkan.',
         'choose'     => 'Pilih imej',
-        'upload'     => 'Muat naik',
         'remove'     => 'Buang',
         'failed'     => 'Tidak dapat menyimpan imej. Sila cuba lagi.',
         'too-large'  => 'Imej terlalu besar.',

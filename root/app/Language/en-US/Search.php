@@ -1,0 +1,50 @@
+<?php
+
+// the header's search box and its results page; see App\Controllers\Search
+return [
+    'type'       => [
+        'all'         => 'All',
+        'orders'      => 'Orders',
+        'customers'   => 'Customers',
+        'artifacts'   => 'Products & services',
+        'staff'       => 'Staff',
+        'pages'       => 'Admin pages',
+    ],
+    'customer'   => [
+        'orders'   => '{0, plural, =1{# order} other{# orders}}',
+    ],
+    'page'       => [
+        'title'                => 'Results for “{0}”',
+        'too-short'            => 'Type at least {0} characters to search.',
+        'hint'                 => 'Try a name, phone number, email, order number or page name.',
+        'summary'              => '{0, plural, =0{No results} =1{1 result} other{# results}}',
+        'archived-shown'       => 'archived records shown',
+        'archived-hidden'      => 'archived records hidden',
+        'exact'                => 'Go to {0}: {1}',
+        'show-archived'        => 'Show archived',
+        'none'                 => 'No matches for “{0}”',
+        'none-hint'            => 'Check the spelling or try fewer letters.',
+        'none-hint-archived'   => 'Check the spelling, try fewer letters, or turn on Show archived.',
+        'new-order'            => 'New order',
+        'view-all'             => 'View all {0}',
+        'failed'               => '{0} could not be searched just now.',
+        'retry'                => 'Try again',
+        'page-of'              => 'Page {0} of {1}',
+        'previous'             => 'Previous',
+        'next'                 => 'Next',
+    ],
+    'suggest'    => [
+        'recent'        => 'Recent searches',
+        'clear'         => 'Clear',
+        'type-more'     => 'Type at least {0} characters to search.',
+        'searching'     => 'Searching…',
+        'none'          => 'No matches for “{0}”',
+        'none-hint'     => 'Check the spelling, or press Enter to see archived records on the results page.',
+        'failed'        => 'Search is not responding. Press Enter to try the results page.',
+        'type-failed'   => 'This type could not be searched just now.',
+        'see-all'       => 'See all {0}',
+        'all'           => 'All results ({0}) →',
+        'go-to'         => 'Go to {0}',
+        'keys'          => '↑ ↓ move · Enter open · Esc close · Ctrl K search',
+    ],
+];

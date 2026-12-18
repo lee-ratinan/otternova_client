@@ -12,6 +12,7 @@ return [
     'flip'          => 'Terbalikkan',
     'cancel'        => 'Batal',
     'use'           => 'Guna imej ini',
+    'upload'        => 'Muat naik',
     'preparing'     => 'Membuka imej…',
     'savedSize'     => 'Disimpan pada {0} × {1} piksel.',
     'logoShape'     => '{0}, disimpan pada {1} × {2} piksel.',

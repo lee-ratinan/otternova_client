@@ -1,0 +1,50 @@
+<?php
+
+// the header's search box and its results page; see App\Controllers\Search
+return [
+    'type'       => [
+        'all'         => 'すべて',
+        'orders'      => '注文',
+        'customers'   => '顧客',
+        'artifacts'   => '商品・サービス',
+        'staff'       => 'スタッフ',
+        'pages'       => '管理ページ',
+    ],
+    'customer'   => [
+        'orders'   => '注文 {0} 件',
+    ],
+    'page'       => [
+        'title'                => '「{0}」の検索結果',
+        'too-short'            => '{0} 文字以上入力して検索してください。',
+        'hint'                 => '名前、電話番号、メールアドレス、注文番号、ページ名で検索できます。',
+        'summary'              => '{0, plural, =0{結果はありません} other{# 件}}',
+        'archived-shown'       => 'アーカイブを表示中',
+        'archived-hidden'      => 'アーカイブは非表示',
+        'exact'                => '{0}「{1}」を開く',
+        'show-archived'        => 'アーカイブを表示',
+        'none'                 => '「{0}」に一致するものはありません',
+        'none-hint'            => 'つづりを確認するか、文字数を減らしてください。',
+        'none-hint-archived'   => 'つづりを確認するか、文字数を減らすか、「アーカイブを表示」をオンにしてください。',
+        'new-order'            => '新規注文',
+        'view-all'             => 'すべて表示（{0}）',
+        'failed'               => '{0}を現在検索できません。',
+        'retry'                => '再試行',
+        'page-of'              => '{1} ページ中 {0} ページ',
+        'previous'             => '前へ',
+        'next'                 => '次へ',
+    ],
+    'suggest'    => [
+        'recent'        => '最近の検索',
+        'clear'         => '消去',
+        'type-more'     => '{0} 文字以上入力して検索してください。',
+        'searching'     => '検索中…',
+        'none'          => '「{0}」に一致するものはありません',
+        'none-hint'     => 'つづりを確認するか、Enter で結果ページのアーカイブを確認してください。',
+        'failed'        => '検索が応答しません。Enter で結果ページを開いてください。',
+        'type-failed'   => 'この種類は現在検索できません。',
+        'see-all'       => 'すべて表示（{0}）',
+        'all'           => 'すべての結果（{0}）→',
+        'go-to'         => '{0} を開く',
+        'keys'          => '↑ ↓ 移動 · Enter 開く · Esc 閉じる · Ctrl K 検索',
+    ],
+];

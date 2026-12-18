@@ -91,7 +91,6 @@ return [
         'subtitle'       => 'Ditampilkan di bagian atas setiap halaman, dan saat tautan ke halaman Anda dibagikan.',
         'help'           => 'Gambar apa saja, minimal 200 piksel pada sisi terpendeknya. Logo yang hampir persegi disimpan berukuran 1000×1000, yang lebih lebar 2000×1000; seluruh logo dipertahankan, dengan latar belakang transparan di sekelilingnya.',
         'choose'         => 'Pilih logo',
-        'upload'         => 'Unggah',
         'remove'         => 'Hapus',
         'none'           => 'Belum ada logo',
         'shape-S'        => 'Persegi, 1000×1000',

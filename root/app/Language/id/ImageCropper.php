@@ -12,6 +12,7 @@ return [
     'flip'          => 'Balik',
     'cancel'        => 'Batal',
     'use'           => 'Gunakan gambar ini',
+    'upload'        => 'Unggah',
     'preparing'     => 'Membuka gambar…',
     'savedSize'     => 'Disimpan dengan ukuran {0} × {1} piksel.',
     'logoShape'     => '{0}, disimpan dengan ukuran {1} × {2} piksel.',

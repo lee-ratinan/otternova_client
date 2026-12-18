@@ -76,7 +76,7 @@
             <form class="search-form" action="<?= base_url('admin/search') ?>" method="GET">
                 <label for="any-search" class="d-none"><?= lang('System.header.search-anything') ?></label>
                 <button type="submit"><i class="bi bi-search"></i></button>
-                <input type="search" id="any-search" name="q" placeholder="<?= lang('System.header.search-anything') ?>" autocomplete="off">
+                <input type="search" id="any-search" name="q" placeholder="<?= lang('System.header.search-anything') ?>" autocomplete="off" value="<?= esc($searchQuery ?? '', 'attr') ?>">
             </form>
         </div>
         <div class="header-right">
@@ -190,7 +190,7 @@
 <div class="mobile-search">
     <form class="search-form" action="<?= base_url('admin/search') ?>" method="GET">
         <label for="any-search-mobile" class="d-none"><?= lang('System.header.search-anything') ?></label>
-        <input type="search" name="q" id="any-search-mobile" placeholder="<?= lang('System.header.search-anything') ?>" autocomplete="off">
+        <input type="search" name="q" id="any-search-mobile" placeholder="<?= lang('System.header.search-anything') ?>" autocomplete="off" value="<?= esc($searchQuery ?? '', 'attr') ?>">
         <button type="submit"><i class="bi bi-search"></i></button>
     </form>
 </div>
@@ -490,6 +490,8 @@
 <script src="<?= assets_url('themes/client/js/apps-sidebar-toggle.js') ?>"></script>
 <script src="<?= assets_url('themes/client/js/notification-center.js') ?>"></script>
 <?php if (null !== currentBusinessSlug()): ?>
+    <!-- The header search box's dropdown; see App\Controllers\Search -->
+    <?= view('partials/search_suggest') ?>
     <!-- Unread messages: the badges of the Messages button and menu items -->
     <script><?= view('scripts/message_badge', ['url' => base_url('admin/messages/unread-count')]) ?></script>
 <?php endif; ?>

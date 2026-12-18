@@ -123,7 +123,6 @@ return [
         'delete'         => 'Hapus gambar',
         'confirm-delete' => 'Hapus gambar ini?',
         'full'           => 'Tempat ini sudah penuh. Hapus gambar untuk menambah yang lain.',
-        'uploading'      => 'Mengunggah…',
         'failed'         => 'Tidak dapat menyimpan gambar. Silakan coba lagi.',
         'too-large'      => 'Gambar terlalu besar.',
         'choose'         => 'Silakan pilih gambar.',

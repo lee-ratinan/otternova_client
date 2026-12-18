@@ -12,6 +12,7 @@ return [
     'flip'          => '翻转',
     'cancel'        => '取消',
     'use'           => '使用此图片',
+    'upload'        => '上传',
     'preparing'     => '正在打开图片…',
     'savedSize'     => '将以 {0} × {1} 像素保存。',
     'logoShape'     => '{0}，将以 {1} × {2} 像素保存。',

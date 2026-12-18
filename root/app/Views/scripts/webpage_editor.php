@@ -76,7 +76,6 @@ $config       = [
         'deleteImage'      => lang('Webpages.images.delete'),
         'confirmDeleteImage' => lang('Webpages.images.confirm-delete'),
         'full'             => lang('Webpages.images.full'),
-        'uploading'        => lang('Webpages.images.uploading'),
         'slots'            => lang('Webpages.slots'),
         'slotItem'         => lang('Webpages.slot-item'),
         'slotItems'        => lang('Webpages.slot-items'),
@@ -433,14 +432,13 @@ $config       = [
         ]);
       }));
       var file = el('input', { type: 'file', class: 'form-control', accept: 'image/*,.heic,.heif', 'data-crop': 'custom', 'data-crop-width': rule.width, 'data-crop-height': rule.height, disabled: full, 'aria-label': M.upload + ': ' + slotName(slot) });
-      var upload = el('button', { type: 'button', class: 'btn btn-outline-primary', disabled: true }, [el('i', { class: 'bi bi-upload' }), ' ' + M.upload]);
-      file.addEventListener('change', function () { upload.disabled = !file.files.length; });
-      upload.addEventListener('click', function () { uploadImage(section, slot, file, upload); });
+      // the cropper's Upload button sends the image at once: the page has no Upload button
+      file.otterCropUpload = function () { if (file.files.length) { uploadImage(section, slot, file); } };
       box.appendChild(el('div', { class: 'mt-3' }, [
         el('div', { class: 'fw-semibold small', text: slotName(slot) }),
         el('div', { class: 'form-text mt-0 mb-2', text: max === null ? fill(M.slotHelpAny, [rule.width, rule.height]) : fill(M.slotHelp, [rule.width, rule.height, max]) }),
         list,
-        full ? el('div', { class: 'small text-muted', text: M.full }) : el('div', { class: 'input-group' }, [file, upload]),
+        full ? el('div', { class: 'small text-muted', text: M.full }) : file,
       ]));
     });
     return box;
@@ -500,14 +498,13 @@ $config       = [
     }, Promise.resolve()).then(function () { return failed; });
   }
 
-  function uploadImage(section, slot, file, button) {
+  function uploadImage(section, slot, file) {
     var form = new FormData();
     form.append('page_public_id', page.public_id);
     form.append('section_public_id', section.public_id);
     form.append('slot_code', slot);
     form.append('image', file.files[0]);
-    button.disabled = true;
-    button.textContent = M.uploading;
+    file.disabled = true;
     post(cfg.urls.imageUpload, form).then(function (r) {
       if (!r.ok) {
         notify('error', r.json.message || M.imageFailed);

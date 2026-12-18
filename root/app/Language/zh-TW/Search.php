@@ -1,0 +1,50 @@
+<?php
+
+// the header's search box and its results page; see App\Controllers\Search
+return [
+    'type'       => [
+        'all'         => '全部',
+        'orders'      => '訂單',
+        'customers'   => '顧客',
+        'artifacts'   => '產品與服務',
+        'staff'       => '員工',
+        'pages'       => '管理頁面',
+    ],
+    'customer'   => [
+        'orders'   => '{0} 筆訂單',
+    ],
+    'page'       => [
+        'title'                => '「{0}」的搜尋結果',
+        'too-short'            => '請至少輸入 {0} 個字元進行搜尋。',
+        'hint'                 => '可依姓名、電話、電子郵件、訂單編號或頁面名稱搜尋。',
+        'summary'              => '{0, plural, =0{沒有結果} other{# 筆結果}}',
+        'archived-shown'       => '已顯示封存紀錄',
+        'archived-hidden'      => '已隱藏封存紀錄',
+        'exact'                => '前往{0}：{1}',
+        'show-archived'        => '顯示封存',
+        'none'                 => '沒有符合「{0}」的結果',
+        'none-hint'            => '請檢查拼字或減少字數。',
+        'none-hint-archived'   => '請檢查拼字、減少字數，或開啟「顯示封存」。',
+        'new-order'            => '新訂單',
+        'view-all'             => '查看全部 {0} 筆',
+        'failed'               => '目前無法搜尋{0}。',
+        'retry'                => '重試',
+        'page-of'              => '第 {0} 頁，共 {1} 頁',
+        'previous'             => '上一頁',
+        'next'                 => '下一頁',
+    ],
+    'suggest'    => [
+        'recent'        => '最近搜尋',
+        'clear'         => '清除',
+        'type-more'     => '請至少輸入 {0} 個字元進行搜尋。',
+        'searching'     => '搜尋中…',
+        'none'          => '沒有符合「{0}」的結果',
+        'none-hint'     => '請檢查拼字，或按 Enter 在結果頁查看封存紀錄。',
+        'failed'        => '搜尋沒有回應。按 Enter 開啟結果頁。',
+        'type-failed'   => '目前無法搜尋此類型。',
+        'see-all'       => '查看全部 {0} 筆',
+        'all'           => '全部結果（{0}）→',
+        'go-to'         => '前往 {0}',
+        'keys'          => '↑ ↓ 移動 · Enter 開啟 · Esc 關閉 · Ctrl K 搜尋',
+    ],
+];

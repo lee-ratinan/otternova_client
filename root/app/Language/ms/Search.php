@@ -1,0 +1,50 @@
+<?php
+
+// the header's search box and its results page; see App\Controllers\Search
+return [
+    'type'       => [
+        'all'         => 'Semua',
+        'orders'      => 'Pesanan',
+        'customers'   => 'Pelanggan',
+        'artifacts'   => 'Produk & perkhidmatan',
+        'staff'       => 'Kakitangan',
+        'pages'       => 'Halaman admin',
+    ],
+    'customer'   => [
+        'orders'   => '{0} pesanan',
+    ],
+    'page'       => [
+        'title'                => 'Hasil untuk “{0}”',
+        'too-short'            => 'Taip sekurang-kurangnya {0} aksara untuk mencari.',
+        'hint'                 => 'Cuba nama, nombor telefon, e-mel, nombor pesanan atau nama halaman.',
+        'summary'              => '{0, plural, =0{Tiada hasil} other{# hasil}}',
+        'archived-shown'       => 'rekod arkib ditunjukkan',
+        'archived-hidden'      => 'rekod arkib disembunyikan',
+        'exact'                => 'Pergi ke {0}: {1}',
+        'show-archived'        => 'Tunjukkan arkib',
+        'none'                 => 'Tiada padanan untuk “{0}”',
+        'none-hint'            => 'Semak ejaan atau cuba kurangkan huruf.',
+        'none-hint-archived'   => 'Semak ejaan, cuba kurangkan huruf, atau hidupkan Tunjukkan arkib.',
+        'new-order'            => 'Pesanan baharu',
+        'view-all'             => 'Lihat semua {0}',
+        'failed'               => '{0} tidak dapat dicari sekarang.',
+        'retry'                => 'Cuba lagi',
+        'page-of'              => 'Halaman {0} daripada {1}',
+        'previous'             => 'Sebelumnya',
+        'next'                 => 'Seterusnya',
+    ],
+    'suggest'    => [
+        'recent'        => 'Carian terkini',
+        'clear'         => 'Kosongkan',
+        'type-more'     => 'Taip sekurang-kurangnya {0} aksara untuk mencari.',
+        'searching'     => 'Mencari…',
+        'none'          => 'Tiada padanan untuk “{0}”',
+        'none-hint'     => 'Semak ejaan, atau tekan Enter untuk melihat rekod arkib di halaman hasil.',
+        'failed'        => 'Carian tidak bertindak balas. Tekan Enter untuk membuka halaman hasil.',
+        'type-failed'   => 'Jenis ini tidak dapat dicari sekarang.',
+        'see-all'       => 'Lihat semua {0}',
+        'all'           => 'Semua hasil ({0}) →',
+        'go-to'         => 'Pergi ke {0}',
+        'keys'          => '↑ ↓ alih · Enter buka · Esc tutup · Ctrl K cari',
+    ],
+];

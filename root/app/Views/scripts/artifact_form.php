@@ -74,7 +74,6 @@ $config = [
         'delete'        => lang('Artifacts.images.delete'),
         'keep'          => lang('Artifacts.images.keep'),
         'confirmDelete' => lang('Artifacts.images.confirm-delete'),
-        'choosImage'    => lang('Artifacts.images.choose'),
         'imagesCount'   => lang('Artifacts.images.count'),
         'imagesLimit'   => lang('Artifacts.images.limit-reached'),
         'failed'        => lang('Artifacts.images.failed'),
@@ -502,32 +501,33 @@ $config = [
       empty.classList.toggle('d-none', images.length > 0);
       // Upload stops at the plan's cap; one over it (after moving to a smaller plan) keeps its images
       var full = images.length >= im.max;
-      upload.querySelectorAll('input, select, button').forEach(function (el) { el.disabled = full || busy; });
+      upload.querySelectorAll('input, select').forEach(function (el) { el.disabled = full || busy; });
       count.textContent = full ? fmt(L.imagesLimit, [im.max, im.planName]) : fmt(L.imagesCount, [images.length, im.max, im.planName]);
       count.classList.toggle('text-warning', full);
     }
     function setBusy(on) { busy = on; render(); }
     if (im.removed) { render(); return; }
-
     upload.addEventListener('submit', async function (e) {
       e.preventDefault();
       var input = upload.querySelector('input[type="file"]');
       if (busy) { return; }
-      if (!input.files || !input.files[0]) { notify('error', L.choosImage); return; }
+      if (!input.files || !input.files[0]) { return; }
+      // the cropper's Upload button submits; "Shown For" was chosen in the cropper (only with variants)
+      var variant = upload.querySelector('select');
       var body = new FormData();
       body.set('artifact_public_id', im.artifact);
-      body.set('variant_public_id', upload.querySelector('select').value);
+      body.set('variant_public_id', variant ? variant.value : '');
       body.set('image', input.files[0], input.files[0].name);
       setBusy(true);
       try {
         var r = await post(im.urls.upload, body, false);
         if (!r.ok) { notify('error', r.data.message || L.failed); return; }
         images.push(r.data.image);
-        upload.reset();
         notify('success', r.data.message);
       } catch (err) {
         notify('error', L.failed);
       } finally {
+        upload.reset(); // a failed one is tried again by choosing it again
         setBusy(false);
       }
     });

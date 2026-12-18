@@ -33,5 +33,7 @@ return [
         'confirm-yes'   => 'Yes, close it',
         'confirm-no'    => 'Keep it open',
         'owner-only'    => 'Only the owners of this business can open or close it.',
+        'website-needed'  => 'Set up your website before you open your shop: at least {2} of its {1} required details. {0} are filled in so far.',
+        'website-missing' => 'Still to fill in: {0}.',
     ],
 ];

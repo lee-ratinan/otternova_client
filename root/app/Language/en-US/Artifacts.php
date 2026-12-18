@@ -129,7 +129,6 @@ return [
         'image'          => 'Image',
         'variant'        => 'Shown For',
         'whole'          => 'The whole product or service',
-        'upload'         => 'Upload',
         'cover'          => 'Cover',
         'move-earlier'   => 'Move earlier',
         'move-later'     => 'Move later',

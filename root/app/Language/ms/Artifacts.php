@@ -129,7 +129,6 @@ return [
         'image'          => 'Imej',
         'variant'        => 'Dipaparkan Untuk',
         'whole'          => 'Keseluruhan produk atau perkhidmatan',
-        'upload'         => 'Muat Naik',
         'cover'          => 'Muka Depan',
         'move-earlier'   => 'Alih ke hadapan',
         'move-later'     => 'Alih ke belakang',

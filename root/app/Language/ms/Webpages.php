@@ -123,7 +123,6 @@ return [
         'delete'         => 'Padam gambar',
         'confirm-delete' => 'Padam gambar ini?',
         'full'           => 'Tempat ini sudah penuh. Padam gambar untuk menambah yang lain.',
-        'uploading'      => 'Memuat naik…',
         'failed'         => 'Tidak dapat menyimpan gambar. Sila cuba lagi.',
         'too-large'      => 'Gambar terlalu besar.',
         'choose'         => 'Sila pilih gambar.',

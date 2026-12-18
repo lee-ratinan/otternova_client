@@ -22,7 +22,6 @@ $config = [
         'linePlace'     => lang('Promotion.line.placeholder'),
         'noImage'       => lang('Promotion.image.none'),
         'choose'        => lang('Promotion.image.choose'),
-        'upload'        => lang('Promotion.image.upload'),
         'remove'        => lang('Promotion.image.remove'),
         'imageFailed'   => lang('Promotion.image.failed'),
         'imageFallback' => lang('Promotion.image.fallback'),
@@ -194,21 +193,21 @@ $config = [
     languages.forEach(function (language, i) {
       var url = promotion.languages && promotion.languages[language.code] ? promotion.languages[language.code].image_url : null;
       var file = el('input', { type: 'file', 'class': 'form-control form-control-sm', accept: 'image/*,.heic,.heif', 'data-crop': 'promotion-image', 'aria-label': M.choose + ' (' + language.name + ')', disabled: !allowed });
-      var upload = el('button', { type: 'button', 'class': 'btn btn-sm btn-primary', disabled: true }, [el('i', { 'class': 'bi bi-upload' }), ' ' + M.upload]);
       var remove = url ? el('button', { type: 'button', 'class': 'btn btn-sm btn-outline-danger' }, [el('i', { 'class': 'bi bi-trash' }), ' ' + M.remove]) : null;
-      file.addEventListener('change', function () { upload.disabled = !file.files.length; });
-      upload.addEventListener('click', function () {
-        if (!file.files.length) { notify('error', M.choose); return; }
+      // the cropper's Upload button sends the image at once: the page has no Upload button
+      file.otterCropUpload = function () {
+        if (!file.files.length) { return; }
         var body = new FormData();
         body.append('language_code', language.code);
         body.append('image', file.files[0]);
-        upload.disabled = true;
+        file.disabled = true;
         post(cfg.urls.imageUpload, body).then(function (result) {
           if (result.ok) { refresh(result.json.data); notify('success', result.json.message); return; }
-          upload.disabled = false;
+          file.disabled = !allowed;
+          file.value = ''; // tried again by choosing it again
           notify('error', result.json.message || M.imageFailed);
         });
-      });
+      };
       if (remove) {
         remove.addEventListener('click', function () {
           remove.disabled = true;
@@ -225,7 +224,7 @@ $config = [
           url ? el('img', { src: url, alt: language.name }) : el('span', { 'class': 'small text-muted px-3 text-center', text: i === 0 ? M.noImage : M.imageFallback })
         ]),
         file,
-        el('div', { 'class': 'd-flex gap-2 mt-2' }, [upload, remove])
+        remove ? el('div', { 'class': 'mt-2' }, [remove]) : null
       ]));
     });
   }

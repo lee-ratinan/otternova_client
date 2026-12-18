@@ -33,5 +33,7 @@ return [
         'confirm-yes'   => 'Ya, tutup',
         'confirm-no'    => 'Tetap buka',
         'owner-only'    => 'Hanya pemilik bisnis ini yang dapat membuka atau menutupnya.',
+        'website-needed'  => 'Siapkan situs web Anda sebelum membuka toko: minimal {2} dari {1} detail wajib. Sejauh ini {0} sudah diisi.',
+        'website-missing' => 'Belum diisi: {0}.',
     ],
 ];

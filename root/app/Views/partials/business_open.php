@@ -9,10 +9,17 @@
  * @var string $shopUrl the business's pages on OtterNovaMart
  * @var string $url     admin/business/open
  * @var bool   $locked  Otternova blocked or removed the business: the shop stays closed, and the switch is off
+ * @var array|null $website    Progress::websiteReadiness(): { filled, total, minimum, ready, missing }; null when the
+ *                             website could not be read (the switch is left to the API then). A closed shop cannot be
+ *                             opened until the website is ready; an open one can still be closed.
+ * @var string     $websiteUrl admin/business/website
  */
+$websiteReady = null === ($website ?? null) || ! empty($website['ready']);
+$disabled     = ! empty($locked) || (! $open && ! $websiteReady);
 $config = [
     'url'      => $url,
     'locked'   => ! empty($locked),
+    'ready'    => $websiteReady,
     'csrf'     => ['header' => csrf_header(), 'hash' => csrf_hash()],
     'messages' => [
         'opened'       => lang('EditBusiness.open.opened'),
@@ -33,12 +40,21 @@ $config = [
     </div>
     <div class="card-body">
         <div class="form-check form-switch fs-5 mb-2">
-            <input class="form-check-input" type="checkbox" role="switch" id="business-open-switch"<?= $open ? ' checked' : '' ?><?= empty($locked) ? '' : ' disabled' ?> aria-describedby="business-open-help">
+            <input class="form-check-input" type="checkbox" role="switch" id="business-open-switch"<?= $open ? ' checked' : '' ?><?= $disabled ? ' disabled' : '' ?> aria-describedby="business-open-help<?= $websiteReady ? '' : ' business-open-website' ?>">
             <label class="form-check-label fw-semibold" for="business-open-switch" id="business-open-state"><?= lang($open ? 'EditBusiness.open.state-open' : 'EditBusiness.open.state-closed') ?></label>
         </div>
         <p class="form-text mb-2" id="business-open-help"><?= lang('EditBusiness.open.help') ?></p>
         <?php if (! empty($locked)): ?>
         <div class="alert alert-danger small py-2 mb-2" role="alert" id="business-open-locked"><i class="bi bi-slash-circle"></i> <?= esc(lang('Moderation.open-locked')) ?></div>
+        <?php endif ?>
+        <?php if (! $websiteReady && empty($locked)): ?>
+        <div class="alert alert-info small py-2 mb-2" role="status" id="business-open-website">
+            <p class="mb-1"><i class="bi bi-palette"></i> <?= esc(lang('EditBusiness.open.website-needed', [$website['filled'], $website['total'], $website['minimum']])) ?></p>
+            <?php if ([] !== $website['missing']): ?>
+            <p class="mb-2"><?= esc(lang('EditBusiness.open.website-missing', [implode(', ', $website['missing'])])) ?></p>
+            <?php endif ?>
+            <a href="<?= esc($websiteUrl, 'attr') ?>" class="btn btn-primary btn-sm"><?= esc(lang('Progress.step.website.title')) ?> <i class="bi bi-arrow-right"></i></a>
+        </div>
         <?php endif ?>
         <?php if (! empty($paid)): ?>
         <div class="alert alert-warning small py-2 mb-2" role="alert" id="business-open-paid"><i class="bi bi-exclamation-triangle"></i> <?= lang('EditBusiness.open.paid-warning') ?></div>
@@ -65,8 +81,10 @@ $config = [
     return Promise.resolve(window.confirm(M.confirmClose));
   }
 
+  // a closed shop can only be opened once its website is ready
   function show(open) {
     input.checked = open;
+    input.disabled = !open && !cfg.ready;
     state.textContent = open ? M.stateOpen : M.stateClosed;
   }
 
@@ -80,7 +98,6 @@ $config = [
       })
       .catch(function () { return { ok: false, json: {} }; })
       .then(function (result) {
-        input.disabled = false;
         if (result.json.csrf_hash) { csrfHash = result.json.csrf_hash; }
         if (!result.ok) {
           show(!open); // as it was
