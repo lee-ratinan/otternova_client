@@ -17,6 +17,27 @@ $defaultColors = [];
 foreach ((listDefaultThemeVariables()['colors'] ?? []) as $variable => $value) {
     $defaultColors[str_replace('-', '_', trim($variable, '-'))] = $value;
 }
+// the colour sets the owner may try one by one: the standard one first; each in the fields' order (background, text,
+// headings, accent, cards, text on accent). A light accent has dark text on it, so buttons stay easy to read.
+$colorPresets = [['key' => 'standard', 'name' => lang('Website.colors.presets.standard'), 'colors' => $defaultColors]];
+foreach ([
+    'trust_navy'     => ['#ffffff', '#3d4451', '#0b1f3a', '#1d6fe0', '#f3f6fb', '#ffffff'],
+    'warm_lime'      => ['#f6f5f3', '#3d3d3f', '#1f1f21', '#7dce94', '#ffffff', '#1f1f21'],
+    'apricot'        => ['#fbf8f4', '#4f5b6b', '#2d3644', '#f7882f', '#ffffff', '#2d1a08'],
+    'rose_gold'      => ['#faf7f5', '#49494b', '#2b2b2d', '#bd8c7d', '#f1e9e2', '#2b2b2d'],
+    'forest_moss'    => ['#f7f6f1', '#3a3f38', '#1c201b', '#4f6b3a', '#ffffff', '#ffffff'],
+    'bold_pop'       => ['#fffbea', '#333333', '#111111', '#e8323f', '#ffffff', '#ffffff'],
+    'midnight'       => ['#0f1115', '#c9ced6', '#ffffff', '#7c5cff', '#1a1d24', '#ffffff'],
+    'coastal_teal'   => ['#f4fafa', '#33494d', '#0f2f35', '#0f766e', '#ffffff', '#ffffff'],
+    'terracotta'     => ['#fbf6f0', '#5a4a3f', '#2e211a', '#b4532a', '#ffffff', '#ffffff'],
+    'pastel_lilac'   => ['#fdf7fb', '#4b4453', '#2e2836', '#b583d6', '#ffffff', '#2e2836'],
+    'monochrome'     => ['#ffffff', '#4a4a4a', '#000000', '#111111', '#f5f5f5', '#ffffff'],
+    'gold_red'       => ['#fffaf2', '#4a3b32', '#5c0f14', '#c8961e', '#ffffff', '#2a1a0c'],
+    'blue_orange'    => ['#ffffff', '#3b4656', '#12355b', '#c84f0d', '#eef3f8', '#ffffff'],
+] as $key => $values) {
+    $colorPresets[] = ['key' => $key, 'name' => lang('Website.colors.presets.' . $key), 'colors' => array_combine(
+        ['background_color', 'default_color', 'heading_color', 'accent_color', 'surface_color', 'contrast_color'], $values)];
+}
 $textFields = ['meta_title', 'meta_description', 'meta_keywords', 'hero_badge', 'hero_headline', 'hero_paragraph',
     'staff_term_one', 'staff_term_other', 'participant_term_one', 'participant_term_other'];
 $labels     = [];
@@ -31,7 +52,7 @@ $config = [
     'maxLanguages'  => (int) $languageCap['max'], // the plan's (0: none given); the API refuses more, unless saved before
     'urls'          => $urls,
     'csrf'          => ['header' => csrf_header(), 'hash' => csrf_hash()],
-    'defaultColors' => $defaultColors,
+    'colorPresets'  => $colorPresets,
     'textFields'    => $textFields,
     'labels'        => $labels,
     'messages'      => [
@@ -85,6 +106,8 @@ $config = [
         'confirmYes'       => lang('Website.logo.confirm-yes'),
         'confirmNo'        => lang('Website.logo.confirm-no'),
         'logoFailed'       => lang('Website.logo.failed'),
+        'presetSaved'      => lang('Website.colors.preset-saved'),
+        'presetCustom'     => lang('Website.colors.preset-custom'),
         'saved'            => lang('Website.saved'),
         'saveFailed'       => lang('Website.save-failed'),
         'saving'           => lang('Website.saving'),
@@ -487,7 +510,7 @@ $config = [
 
   Array.prototype.forEach.call(page.querySelectorAll('[data-color]'), function (swatch) {
     var field = swatch.getAttribute('data-color');
-    swatch.addEventListener('input', function () { setColor(field, swatch.value); markDirty(); drawPreview(); });
+    swatch.addEventListener('input', function () { setColor(field, swatch.value); markDirty(); drawPreview(); drawPresets(); });
   });
   Array.prototype.forEach.call(page.querySelectorAll('[data-color-text]'), function (text) {
     var field = text.getAttribute('data-color-text');
@@ -497,15 +520,65 @@ $config = [
       if (value && value.charAt(0) !== '#') { value = '#' + value; }
       var valid = /^#[0-9a-f]{6}$/i.test(value);
       text.classList.toggle('is-invalid', !valid);
-      if (valid) { setColor(field, value); markDirty(); drawPreview(); }
+      if (valid) { setColor(field, value); markDirty(); drawPreview(); drawPresets(); }
     });
     text.addEventListener('blur', function () { text.value = state.colors[field]; text.classList.remove('is-invalid'); });
   });
-  document.getElementById('colors-reset').addEventListener('click', function () {
-    Object.keys(cfg.defaultColors).forEach(function (field) { if (field in state.colors) { setColor(field, cfg.defaultColors[field]); } });
+
+  // The colour sets: the standard one and the suggested ones, tried one by one from the list or with the arrows
+  // beside it. The colours last saved are an option too, so the owner can go back to them, unless they are one of the
+  // sets; once a field is changed by hand, the list shows that the colours are the owner's own.
+  var COLOR_FIELDS = Object.keys(cfg.colorPresets[0].colors);
+  var savedColors = Object.assign({}, cfg.settings.colors || {});
+  var presetSelect = document.getElementById('colors-preset');
+
+  function sameColors(a, b) {
+    return COLOR_FIELDS.every(function (f) { return !!a[f] && String(a[f]).toLowerCase() === String(b[f] || '').toLowerCase(); });
+  }
+
+  function presetColors(key) {
+    if (key === 'saved') { return savedColors; }
+    var preset = cfg.colorPresets.filter(function (p) { return p.key === key; })[0];
+    return preset ? preset.colors : null;
+  }
+
+  function drawPresets() {
+    var options = [];
+    var savedIsPreset = cfg.colorPresets.some(function (p) { return sameColors(p.colors, savedColors); });
+    var savedComplete = COLOR_FIELDS.every(function (f) { return /^#[0-9a-f]{6}$/i.test(savedColors[f] || ''); });
+    if (savedComplete && !savedIsPreset) { options.push({ key: 'saved', name: M.presetSaved }); }
+    cfg.colorPresets.forEach(function (p) { options.push({ key: p.key, name: p.name }); });
+    var current = options.filter(function (o) { return sameColors(presetColors(o.key), state.colors); })[0];
+    if (!current) { current = { key: 'custom', name: M.presetCustom, disabled: true }; options.unshift(current); }
+    presetSelect.textContent = '';
+    options.forEach(function (o) {
+      var option = document.createElement('option');
+      option.value = o.key;
+      option.textContent = o.name;
+      option.disabled = !!o.disabled;
+      presetSelect.appendChild(option);
+    });
+    presetSelect.value = current.key;
+  }
+
+  function applyPreset(key) {
+    var colors = presetColors(key);
+    if (!colors) { return; }
+    COLOR_FIELDS.forEach(function (field) { setColor(field, colors[field]); });
     markDirty();
     drawPreview();
-  });
+    drawPresets();
+  }
+
+  function stepPreset(by) {
+    var keys = Array.prototype.filter.call(presetSelect.options, function (o) { return !o.disabled; }).map(function (o) { return o.value; });
+    var at = keys.indexOf(presetSelect.value); // -1 for the owner's own colours: the next is the first, the previous the last
+    applyPreset(keys[at < 0 ? (by > 0 ? 0 : keys.length - 1) : (at + by + keys.length) % keys.length]);
+  }
+
+  presetSelect.addEventListener('change', function () { applyPreset(presetSelect.value); });
+  document.getElementById('colors-preset-previous').addEventListener('click', function () { stepPreset(-1); });
+  document.getElementById('colors-preset-next').addEventListener('click', function () { stepPreset(1); });
 
   // ---------------------------------------------------------------- logo
 
@@ -656,6 +729,8 @@ $config = [
       var logo = state.logo;
       state = fromSettings(result.json.settings || {});
       state.logo = logo;
+      savedColors = Object.assign({}, state.colors);
+      drawPresets();
       dirty = false;
       changedNames = {};
       document.getElementById('website-dirty').hidden = true;
@@ -673,6 +748,7 @@ $config = [
   // ---------------------------------------------------------------- start
 
   state = fromSettings(cfg.settings);
+  drawPresets();
   document.getElementById('language-add-button').addEventListener('click', addLanguage);
   drawLanguages();
   drawContent();

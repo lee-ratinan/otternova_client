@@ -19,7 +19,7 @@ $maxFeatured = (int) ($settings['options']['max_featured'] ?? 3);
 ?>
 <?= $this->section('content') ?>
 <style>
-    #website-page .wp-swatch { width: 3rem; height: 2.375rem; padding: .25rem; }
+    #website-page .wp-swatch { width: 3rem; height: auto; padding: .25rem; } /* the input group stretches it to the code box's height */
     #website-page .wp-checker { background: repeating-conic-gradient(#e9ecef 0% 25%, #fff 0% 50%) 50% / 16px 16px; }
     #website-page .wp-logo-box { min-height: 9rem; }
     #website-page .wp-logo-box img { max-height: 9rem; max-width: 100%; }
@@ -83,6 +83,15 @@ $maxFeatured = (int) ($settings['options']['max_featured'] ?? 3);
                     <p class="card-subtitle"><?= lang('Website.colors.subtitle') ?></p>
                 </div>
                 <div class="card-body">
+                    <label class="form-label fw-semibold mb-1" for="colors-preset"><?= lang('Website.colors.preset') ?></label>
+                    <div class="input-group">
+                        <button type="button" class="btn btn-outline-secondary" id="colors-preset-previous" title="<?= esc(lang('Website.colors.preset-previous'), 'attr') ?>"
+                                aria-label="<?= esc(lang('Website.colors.preset-previous'), 'attr') ?>"><i class="bi bi-chevron-left"></i></button>
+                        <select class="form-select" id="colors-preset"></select>
+                        <button type="button" class="btn btn-outline-secondary" id="colors-preset-next" title="<?= esc(lang('Website.colors.preset-next'), 'attr') ?>"
+                                aria-label="<?= esc(lang('Website.colors.preset-next'), 'attr') ?>"><i class="bi bi-chevron-right"></i></button>
+                    </div>
+                    <div class="form-text mb-3"><?= lang('Website.colors.preset-help') ?></div>
                     <div class="row g-3">
                         <?php foreach ($colorFields as $field): ?>
                             <div class="col-md-6">
@@ -98,7 +107,6 @@ $maxFeatured = (int) ($settings['options']['max_featured'] ?? 3);
                             </div>
                         <?php endforeach ?>
                     </div>
-                    <button type="button" class="btn btn-link px-0 mt-3" id="colors-reset"><i class="bi bi-arrow-counterclockwise"></i> <?= lang('Website.colors.reset') ?></button>
                 </div>
             </div>
 
