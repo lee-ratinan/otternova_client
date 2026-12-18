@@ -18,5 +18,5 @@ return [
         'store_type'     => ['P' => 'Physical Store', 'O' => 'Online Store'],
         'receipt_format' => ['58mm' => 'Thermal 58mm', '80mm' => 'Thermal 80mm', 'A4' => 'A4 paper'],
     ],
-    'invalidSubdivision' => 'This state or province is not in the business\'s country.',
+    'invalidSubdivision' => 'This state or province is not in the business’s country.',
 ];

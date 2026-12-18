@@ -8,7 +8,7 @@ return [
     'prefix-help'       => 'Up to 4 letters, A to Z. Leave it empty for none.',
     'none'              => 'None',
     'date-part'         => 'Date part',
-    'date-part-help'    => 'The date shown after the prefix, on the business\'s clock.',
+    'date-part-help'    => 'The date shown after the prefix, on the business’s clock.',
     'date-part-options' => ['N' => 'None', 'Y' => 'Year (26)', 'M' => 'Year and month (2611)', 'D' => 'Year, month and day (261113)'],
     'reset'             => 'Start again from 1',
     'reset-help'        => 'When the running number goes back to 1. It cannot be more often than the date part shows.',

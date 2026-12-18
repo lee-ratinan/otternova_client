@@ -72,7 +72,7 @@ return [
     'help'                  => [
         'type-name'       => 'For example, Massage Room or Hot-stone Kit.',
         'buffer'          => 'Time after each booking before the resource can be booked again, such as cleaning a room. 0 for none.',
-        'type-status'     => 'Types cannot be deleted. An inactive type\'s resources are not offered, so services that need it cannot be booked.',
+        'type-status'     => 'Types cannot be deleted. An inactive type’s resources are not offered, so services that need it cannot be booked.',
         'store'           => 'Only physical stores can have resources. The store cannot change once the resource is added.',
         'no-store'        => 'This business has no physical store yet.',
         'type'            => 'The type cannot change once the resource is added.',

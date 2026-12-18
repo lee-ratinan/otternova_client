@@ -54,8 +54,8 @@ return [
         'late_cancel_fee_unit' => ['P' => 'Percentage', 'F' => 'Fixed amount'],
         'no_show_fee_unit'    => ['P' => 'Percentage', 'F' => 'Fixed amount'],
     ],
-    'invalidCurrency'    => 'This currency is not available in the business\'s country.',
-    'invalidSubdivision' => 'This state or province is not in the business\'s country.',
+    'invalidCurrency'    => 'This currency is not available in the business’s country.',
+    'invalidSubdivision' => 'This state or province is not in the business’s country.',
     'window'             => [
         'ahead'       => 'Up to {0} days ahead',
         'minutes'     => '{0} notice',

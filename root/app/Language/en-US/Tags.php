@@ -13,7 +13,7 @@ return [
     'remove'        => 'Remove',
     'too-many'      => 'A business can have at most {0} tags.',
     'already'       => '{0} is added already.',
-    'invalid'       => 'A tag is up to {0} letters, digits and spaces, and may have - \' & or . between them.',
+    'invalid'       => 'A tag is up to {0} letters, digits and spaces, and may have - ’ & or . between them.',
     'used-by'       => '{0} businesses',
     'tips-title'    => 'Tips',
     'tips'          => 'Add the words your customers would search for, in each language they speak. A Thai customer may search for นวดแผนโบราณ or นวดอโรม่า, while a visitor may only know “Thai massage”.',

@@ -15,7 +15,7 @@ return [
     ],
     'visibility'    => [
         'title'    => 'Staff Page',
-        'subtitle' => 'Whether customers see this person on your shop\'s Our Staff page.',
+        'subtitle' => 'Whether customers see this person on your shop’s Our Staff page.',
         'label'    => 'Show on Staff Page',
         'switch'   => 'Show this person to customers',
         'help'     => 'Turn this on for the people who serve your customers, such as teachers, therapists or masseurs. Customers then see their display name, picture, bio, languages, public details and restrictions. Owners, managers and people behind the scenes usually stay off.',
@@ -45,7 +45,7 @@ return [
     ],
     'details'       => [
         'title'       => 'Details',
-        'subtitle'    => 'This person\'s values of what the business records about its people.',
+        'subtitle'    => 'This person’s values of what the business records about its people.',
         'help'        => 'Add as many values as needed under each attribute, such as two specialities.',
         'manage'      => 'Manage the attributes',
         'none'        => 'The business does not record anything about its people yet. Define attributes such as Certification or Specialized in first.',
@@ -75,7 +75,7 @@ return [
         'no-limit'       => 'No limit',
         'notices-title'  => 'What customers are told',
         'notices-none'   => 'Nothing: this person serves every customer.',
-        'notices-help'   => 'Shown in the customer\'s language before they book this person.',
+        'notices-help'   => 'Shown in the customer’s language before they book this person.',
         'saved'          => 'Restrictions saved.',
     ],
 ];

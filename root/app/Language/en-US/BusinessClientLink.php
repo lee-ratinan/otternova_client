@@ -8,7 +8,7 @@ return [
         'is_default_business' => 'Default Business',
         'start_date'          => 'Start Date',
         'termination_date'    => 'Termination Date',
-        'owner_notes'         => 'Owner\'s Notes',
+        'owner_notes'         => 'Owner’s Notes',
     ],
     'enum'   => [
         'client_status'       => ['A' => 'Active', 'T' => 'Terminated'],

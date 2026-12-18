@@ -109,7 +109,7 @@ return [
         'upgrade'            => 'Upgrade',
         'downgrade'          => 'Downgrade',
         'switch-cycle'       => ['M' => 'Switch to monthly', 'Y' => 'Switch to yearly'],
-        'change-note'        => 'A change takes effect from your next billing period, on {0}. Your renewal is invoiced at the new plan\'s price.',
+        'change-note'        => 'A change takes effect from your next billing period, on {0}. Your renewal is invoiced at the new plan’s price.',
         'resume-to-change'   => 'To change your plan, resume your subscription first.',
     ],
     'history'          => [

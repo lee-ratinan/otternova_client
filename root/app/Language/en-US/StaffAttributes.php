@@ -2,7 +2,7 @@
 return [
     'list'              => [
         'title'       => 'Staff Attributes',
-        'subtitle'    => 'What {0} records about its people, such as certifications or specialities. Each person\'s values are filled in on their profile.',
+        'subtitle'    => 'What {0} records about its people, such as certifications or specialities. Each person’s values are filled in on their profile.',
         'add'         => 'Add New Attribute',
         'load-failed' => 'Could not load the attributes. Please try again.',
         'value-count' => 'Values Recorded',
@@ -31,7 +31,7 @@ return [
     ],
     'help'              => [
         'attribute-name'   => 'Such as Certification, Specialized in or Height.',
-        'is-public-switch' => 'Show on the staff\'s profile to customers',
+        'is-public-switch' => 'Show on the staff’s profile to customers',
         'is-public'        => 'Turn this off to keep it for owners and managers only.',
         'sort-order'       => 'Attributes are shown from the smallest number.',
     ],

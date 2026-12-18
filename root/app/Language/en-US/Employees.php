@@ -31,7 +31,7 @@ return [
     ],
     'help'    => [
         'telephone'      => 'Only the account holder can add or change their telephone number.',
-        'account-status' => 'You can let a suspended or blocked account back in. An active account is the person\'s in every business they work at, so it cannot be suspended here: to take them out of this business, end their employment instead.',
+        'account-status' => 'You can let a suspended or blocked account back in. An active account is the person’s in every business they work at, so it cannot be suspended here: to take them out of this business, end their employment instead.',
         'own-status'     => 'You cannot change the status of your own account.',
         'owner-notes'    => 'Only the owners of this business see these notes; not the employee, nor other businesses they work at.',
     ],

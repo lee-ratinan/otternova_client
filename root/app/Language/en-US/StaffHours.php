@@ -13,8 +13,8 @@ return [
     ],
     'weekly'        => [
         'title'    => 'Regular Week',
-        'subtitle' => 'The shifts this person works every week, each at one of their stores, in that store\'s time. A day with no shifts is a day off.',
-        'zones'    => 'Their stores are in different timezones: each shift is in its own store\'s time.',
+        'subtitle' => 'The shifts this person works every week, each at one of their stores, in that store’s time. A day with no shifts is a day off.',
+        'zones'    => 'Their stores are in different timezones: each shift is in its own store’s time.',
         'saved'    => 'Working hours saved.',
     ],
     'day'           => [

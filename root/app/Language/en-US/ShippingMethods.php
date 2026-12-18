@@ -74,7 +74,7 @@ return [
         'from-up'       => '{0} and more',
         'fee-step'      => '{0} + {1} for every {2} or part of it above the start',
         'help-subtotal' => 'Fee brackets by the order total, in {0}. "From" is included, "up to" is not; leave "up to" empty for no limit. An order outside every bracket cannot use this method. Optionally, add an extra fee for every step above "from".',
-        'help-weight'   => 'Fee brackets by the order\'s weight, in grams (the weight of each product variant times its quantity). "From" is included, "up to" is not; leave "up to" empty for no limit. An order outside every bracket cannot use this method. Optionally, add an extra fee for every step above "from", such as 15.00 for every 1000 g.',
+        'help-weight'   => 'Fee brackets by the order’s weight, in grams (the weight of each product variant times its quantity). "From" is included, "up to" is not; leave "up to" empty for no limit. An order outside every bracket cannot use this method. Optionally, add an extra fee for every step above "from", such as 15.00 for every 1000 g.',
         'columns'       => [
             'range_from' => 'From',
             'range_to'   => 'Up To',
@@ -85,7 +85,7 @@ return [
     ],
     'help'        => [
         'store'            => 'All stores: offered at every store of the business. Pick a store to offer it there only; for store pickup, the store customers pick up at.',
-        'method-type'      => 'Home delivery to the customer\'s address; a locker or pickup point the customer chooses; or pickup at the store.',
+        'method-type'      => 'Home delivery to the customer’s address; a locker or pickup point the customer chooses; or pickup at the store.',
         'method-name'      => 'What customers see, such as "Kerry Express" or "Pick up at Siam Square".',
         'description'      => 'More for customers, such as the courier or when orders can be picked up.',
         'eta'              => 'Shown to customers, such as "2–3 days". Leave empty not to show it.',

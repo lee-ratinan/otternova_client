@@ -3,7 +3,7 @@ return [
     'load-failed' => 'Could not load the calendar. Please try again.',
     'day'         => [
         'title'       => 'Bookings',
-        'subtitle'    => 'Group sessions and private appointments of {0}, by start time. Times are of each store\'s clock.',
+        'subtitle'    => 'Group sessions and private appointments of {0}, by start time. Times are of each store’s clock.',
         'date'        => 'Date',
         'go'          => 'Show',
         'previous'    => 'Previous day',

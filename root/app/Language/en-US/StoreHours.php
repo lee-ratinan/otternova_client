@@ -19,7 +19,7 @@ return [
         'date'               => 'Date',
         'date-help'          => 'Saving a date that already has special hours replaces them.',
         'reason'             => 'Reason',
-        'reason-placeholder' => 'X\'Mas, employee training, planned power cut…',
+        'reason-placeholder' => 'Christmas, employee training, planned power cut…',
         'kind'               => 'On This Date',
         'closed'             => 'Closed all day',
         'open'               => 'Open at these hours',
