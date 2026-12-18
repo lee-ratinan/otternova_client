@@ -36,7 +36,7 @@ return [
         'cancel-notice'       => 'In minutes: 1440 is 24 hours before, 0 is right up to the start. In days: 1 is the day before, 0 is the same day.',
         'cancel-notice-time'  => 'The time on that day by which customers can cancel for free, in the store’s time.',
         'late-cancel-allowed' => 'After the free cancellation ends: customers can still cancel online and pay the fee, or must contact you.',
-        'late-cancel-fee'     => 'Charged for cancelling after the free cancellation ends: a percentage of the booked service (100 means no refund), or a fixed amount. 0 for no fee.',
+        'late-cancel-fee'     => 'Charged for canceling after the free cancellation ends: a percentage of the booked service (100 means no refund), or a fixed amount. 0 for no fee.',
         'no-show-fee'         => 'Charged when a customer does not come: a percentage of the booked service (100 means no refund), or a fixed amount. 0 for no fee.',
     ],
     'error'             => [

@@ -104,7 +104,7 @@ return [
         'confirm-design'    => 'Change the design? Pictures that do not fit the new design are deleted.',
         'not-yet'           => 'This page does not have this section yet. Choose a design and write its text.',
         'pick-first'        => 'Start your page: which section comes first?',
-        'pick-first-help'   => 'Most pages start with a Hero. You can add more sections afterwards.',
+        'pick-first-help'   => 'Most pages start with a Hero. You can add more sections afterward.',
         'pick-next'         => 'Add Another Section',
         'pick-next-help'    => 'Pick the section that comes next on the page.',
         'all-added'         => 'Every kind of section is on this page.',

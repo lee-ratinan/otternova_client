@@ -72,7 +72,7 @@ return [
     'orders'      => [
         'open'             => 'Open',
         'awaiting_payment' => 'Awaiting payment',
-        'to_fulfil'        => 'To fulfil',
+        'to_fulfil'        => 'To fulfill',
         'refund_due'       => 'Refunds due',
         'latest'           => 'Latest orders',
         'empty'            => 'No orders yet.',

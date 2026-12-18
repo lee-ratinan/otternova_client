@@ -62,7 +62,7 @@ return [
         'subtitle'       => 'The customers this person does not serve, at any service.',
         'how'            => 'Customers are told these before they book this person, and must agree to them. Customers say who they are themselves, so a booking is not refused: the person can decline at the appointment.',
         'genders'        => 'Does Not Serve',
-        'genders-help'   => 'Leave all unticked to serve every customer.',
+        'genders-help'   => 'Leave all unchecked to serve every customer.',
         'gender'         => [
             'M'  => 'Male customers',
             'F'  => 'Female customers',

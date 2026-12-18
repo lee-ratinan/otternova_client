@@ -14,7 +14,7 @@ return [
         'version'        => 'Version {0}',
         'read-full'      => 'Open the full document in a new tab',
         'agree'          => 'I have read and agree to the documents above',
-        'agree-required' => 'Please tick the box to accept the documents.',
+        'agree-required' => 'Please check the box to accept the documents.',
         'submit'         => 'Accept and continue',
         'decline'        => 'Do not agree?',
         'sign-out'       => 'Sign out',

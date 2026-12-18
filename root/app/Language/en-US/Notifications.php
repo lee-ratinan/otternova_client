@@ -1,5 +1,5 @@
 <?php
-// The header's notification dropdown and the notification centre; see App\Controllers\Notifications
+// The header's notification dropdown and the notification center; see App\Controllers\Notifications
 return [
     'unread'         => '{0} unread',
     'all-caught-up'  => 'All caught up',

@@ -19,7 +19,7 @@ return [
         'failed'        => 'Could not save the shipping method. Please try again.',
         'invalid-rates' => 'The fee brackets could not be read. Please reload the page and try again.',
         'type-blocked'  => 'This type is not available yet. Please choose another.',
-        'areas-required' => 'Please tick at least one province, or choose to deliver anywhere in the country.',
+        'areas-required' => 'Please check at least one province, or choose to deliver anywhere in the country.',
     ],
     'heading'     => [
         'method'      => 'Shipping Method',
@@ -60,7 +60,7 @@ return [
         'provinces'  => 'Only these provinces',
         'search'     => 'Search provinces',
         'only-count' => '{0} provinces only',
-        'count'      => '{0} ticked',
+        'count'      => '{0} checked',
     ],
     'rates'       => [
         'add'           => 'Add Bracket',

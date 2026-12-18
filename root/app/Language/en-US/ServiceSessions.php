@@ -27,8 +27,8 @@ return [
         'seats'               => 'Booked / Capacity',
     ],
     'enum'                    => [
-        'status'      => ['D' => 'Draft', 'O' => 'Open', 'C' => 'Closed', 'X' => 'Cancelled'],
-        'slot_status' => ['S' => 'Scheduled', 'X' => 'Cancelled'],
+        'status'      => ['D' => 'Draft', 'O' => 'Open', 'C' => 'Closed', 'X' => 'Canceled'],
+        'slot_status' => ['S' => 'Scheduled', 'X' => 'Canceled'],
     ],
     'heading'                 => [
         'session'      => 'Session',
@@ -39,10 +39,10 @@ return [
         'variant'           => 'A group service. It cannot change once the session is added.',
         'no-variant'        => 'Set a variant of a service to Group booking first.',
         'store'             => 'Where it is held. It cannot change once the session is added.',
-        'session-name'      => 'Anything customers will recognise, for example "Japanese Basic Course 1 starting 10 Nov 2026 with Jiro Sensei".',
+        'session-name'      => 'Anything customers will recognize, for example "Japanese Basic Course 1 starting Nov 10, 2026 with Jiro Sensei".',
         'capacity'          => 'The most customers it takes; the service’s by default.',
         'booking-closes-at' => 'In the store’s time. Left empty on a new session, it is set from the service’s booking notice before the first slot. Emptied later, booking stays open until the first slot starts.',
-        'status'            => 'A draft is not offered yet and may be incomplete. Open takes bookings; closed takes no more. A cancelled session releases its staff and resources, and cannot change again.',
+        'status'            => 'A draft is not offered yet and may be incomplete. Open takes bookings; closed takes no more. A canceled session releases its staff and resources, and cannot change again.',
     ],
     'slots'                   => [
         'help'         => 'When the session meets, in the store’s time. Customers book the whole session.',

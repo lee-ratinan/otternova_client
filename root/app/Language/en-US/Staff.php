@@ -30,7 +30,7 @@ return [
     'services'  => [
         'title'             => 'Services and Commission',
         'subtitle'          => 'The services this person may perform, so they are never booked for one they cannot do, and what they earn on each.',
-        'help'              => 'Tick the services this person performs. A commission of 0 means none: for a flat salary, or commission worked out elsewhere.',
+        'help'              => 'Check the services this person performs. A commission of 0 means none: for a flat salary, or commission worked out elsewhere.',
         'none'              => 'The business has no services yet.',
         'service'           => 'Service',
         'commission'        => 'Commission',

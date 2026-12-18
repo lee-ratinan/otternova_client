@@ -40,7 +40,7 @@ return [
     'needs'                 => [
         'title'       => 'Resources Needed',
         'subtitle'    => 'What a booking of this service holds besides a person.',
-        'help'        => 'Tick each type this service needs, and how many of it one booking holds. Available is how many active resources of the type there are across the stores.',
+        'help'        => 'Check each type this service needs, and how many of it one booking holds. Available is how many active resources of the type there are across the stores.',
         'none'        => 'This business has no resource types yet.',
         'add-types'   => 'Add resource types',
         'available'   => 'Available',
