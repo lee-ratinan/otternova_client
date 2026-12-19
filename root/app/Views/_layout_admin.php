@@ -57,7 +57,7 @@
             </button>
             <a href="<?= base_url('admin/dashboard') ?>" class="header-logo">
                 <?php if (!currentBusinessName()) : ?>
-                    <span class="header-logo-mark"><img src="<?= assets_url('img/logo.webp') ?>" alt="<?= lang('System.site-title') ?>" /></span>
+                    <span class="header-logo-mark"><img src="<?= assets_url('img/logo') ?>" alt="<?= lang('System.site-title') ?>" /></span>
                 <?php endif; ?>
                 <span class="header-logo-text">
                     <?php if (currentBusinessName()) : ?>
@@ -68,8 +68,6 @@
                         }
                         echo $businessNameForTruncate;
                         ?>
-                    <?php else: ?>
-                        <?= '<span><img class="header-text-logo" src="' . assets_url('img/otternova-text-logo-white.webp') . '" alt="' . lang('System.site-title') . '"></span>' ?>
                     <?php endif; ?>
                 </span>
             </a>
@@ -234,7 +232,7 @@
     <div class="sidebar-header">
         <a href="<?= base_url('admin/dashboard') ?>" class="sidebar-logo">
             <?php if (!currentBusinessName()) : ?>
-                <span class="sidebar-logo-mark"><img src="<?= assets_url('img/logo.webp') ?>" alt="<?= lang('System.site-title') ?>" /></span>
+                <span class="sidebar-logo-mark"><img src="<?= assets_url('img/logo') ?>" alt="<?= lang('System.site-title') ?>" /></span>
             <?php endif; ?>
             <span class="sidebar-logo-text">
                 <?= $businessNameForTruncate ?? '<span><img class="header-text-logo" src="' . assets_url('img/otternova-text-logo-white.webp') . '" alt="' . lang('System.site-title') . '"></span>' ?>

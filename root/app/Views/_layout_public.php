@@ -49,7 +49,7 @@
     <aside class="auth-panel">
         <span class="auth-panel-logo">
             <span class="auth-logo-mark">
-                <img src="<?= assets_url('img/logo.webp') ?>" alt="<?= lang('System.site-title') ?>">
+                <img src="<?= assets_url('img/logo') ?>" alt="<?= lang('System.site-title') ?>">
             </span>
             <span><img class="text-logo" src="<?= assets_url('img/otternova-text-logo-white.webp') ?>" alt="<?= lang('System.site-title') ?>"></span>
         </span>
@@ -68,7 +68,7 @@
     <div class="auth-content">
         <a href="<?= base_url() ?>" class="auth-logo">
             <span class="auth-logo-mark">
-                <img src="<?= assets_url('img/logo.webp') ?>" alt="<?= lang('System.site-title') ?>">
+                <img src="<?= assets_url('img/logo') ?>" alt="<?= lang('System.site-title') ?>">
             </span>
             <span><img class="text-logo" src="<?= assets_url('img/otternova-text-logo-black.webp') ?>" alt="<?= lang('System.site-title') ?>"></span>
         </a>
