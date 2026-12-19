@@ -3,9 +3,11 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= lang('System.page.' . $slug) ?> - <?= SITE_TITLE ?></title>
-    <meta name="description" content="<?= META_DESCRIPTION ?>">
-    <meta name="keywords" content="<?= META_KEYWORDS ?>">
+    <title><?= lang('System.page.' . $slug) ?> - <?= lang('System.site-title') ?></title>
+    <meta name="description" content="<?= lang('System.header.meta-description') ?>">
+    <meta name="robots" content="noindex, nofollow">
+    <meta property="og:title" content="<?= lang('System.site-title') ?>">
+    <meta property="og:description" content="<?= lang('System.header.meta-description') ?>">
     <!-- Favicons -->
     <link href="<?= assets_url('img/logo.webp') ?>" rel="icon">
     <link href="<?= assets_url('img/logo.webp') ?>" rel="apple-touch-icon">
@@ -47,9 +49,9 @@
     <aside class="auth-panel">
         <span class="auth-panel-logo">
             <span class="auth-logo-mark">
-                <img src="<?= assets_url('img/logo.webp') ?>" alt="<?= SITE_TITLE ?>">
+                <img src="<?= assets_url('img/logo.webp') ?>" alt="<?= lang('System.site-title') ?>">
             </span>
-            <span><img class="text-logo" src="<?= assets_url('img/otternova-text-logo-white.webp') ?>" alt="<?= SITE_TITLE ?>"></span>
+            <span><img class="text-logo" src="<?= assets_url('img/otternova-text-logo-white.webp') ?>" alt="<?= lang('System.site-title') ?>"></span>
         </span>
         <div class="auth-panel-body">
             <h2 class="auth-panel-title"><?= lang('Login.auth-panel.title') ?></h2>
@@ -66,9 +68,9 @@
     <div class="auth-content">
         <a href="<?= base_url() ?>" class="auth-logo">
             <span class="auth-logo-mark">
-                <img src="<?= assets_url('img/logo.webp') ?>" alt="<?= SITE_TITLE ?>">
+                <img src="<?= assets_url('img/logo.webp') ?>" alt="<?= lang('System.site-title') ?>">
             </span>
-            <span><img class="text-logo" src="<?= assets_url('img/otternova-text-logo-black.webp') ?>" alt="<?= SITE_TITLE ?>"></span>
+            <span><img class="text-logo" src="<?= assets_url('img/otternova-text-logo-black.webp') ?>" alt="<?= lang('System.site-title') ?>"></span>
         </a>
         <div class="auth-content-inner">
             <?= $this->renderSection('content') ?>
@@ -76,7 +78,7 @@
         <!-- Footer -->
         <footer class="auth-footer">
             <div class="footer-copyright">
-                &copy; 2025-<?= date('Y') ?> <a href="<?= getenv('LINK_WWW') ?>"><?= SITE_TITLE ?></a> <?= lang('System.footer.copyright') ?>
+                &copy; 2025-<?= date('Y') ?> <a href="<?= getenv('LINK_WWW') ?>"><?= lang('System.site-title') ?></a> <?= lang('System.footer.copyright') ?>
             </div>
             <div class="footer-links">
                 <a href="<?= getenv('LINK_WWW') ?>/privacy-policy"><?= lang('System.footer.privacy-policy') ?></a>

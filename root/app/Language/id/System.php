@@ -65,6 +65,7 @@ return [
         'traffic'               => 'Lalu Lintas',
     ],
     'header'     => [
+        'meta-description'       => 'Portal administrasi resmi untuk klien OtterNova.',
         'toggle-theme'           => 'Ganti Tema',
         'theme'                  => 'Tema',
         'toggle-fullscreen'      => 'Layar Penuh',

@@ -65,6 +65,7 @@ return [
         'traffic'               => 'アクセス',
     ],
     'header'     => [
+        'meta-description'       => 'OtterNovaのお客様専用の公式管理ポータルです。',
         'toggle-theme'           => 'テーマを切り替え',
         'theme'                  => 'テーマ',
         'toggle-fullscreen'      => '全画面表示を切り替え',

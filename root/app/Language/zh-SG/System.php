@@ -65,6 +65,7 @@ return [
         'traffic'               => '流量',
     ],
     'header'     => [
+        'meta-description'       => 'OtterNova 客户专用的官方管理平台。',
         'toggle-theme'           => '切换主题',
         'theme'                  => '主题',
         'toggle-fullscreen'      => '切换全屏',

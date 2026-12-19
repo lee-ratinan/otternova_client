@@ -65,6 +65,7 @@ return [
         'traffic'               => 'Trafik',
     ],
     'header'     => [
+        'meta-description'       => 'Portal pentadbiran rasmi untuk pelanggan OtterNova.',
         'toggle-theme'           => 'Tukar Tema',
         'theme'                  => 'Tema',
         'toggle-fullscreen'      => 'Tukar Skrin Penuh',

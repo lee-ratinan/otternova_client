@@ -65,6 +65,7 @@ return [
         'traffic'               => 'Traffic',
     ],
     'header'     => [
+        'meta-description'       => 'Authorized administration portal for OtterNova’s clients.',
         'toggle-theme'           => 'Toggle Theme',
         'theme'                  => 'Theme',
         'toggle-fullscreen'      => 'Toggle Fullscreen',

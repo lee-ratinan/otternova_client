@@ -65,6 +65,7 @@ return [
         'traffic'               => '트래픽',
     ],
     'header'     => [
+        'meta-description'       => 'OtterNova 고객을 위한 공식 관리 포털입니다.',
         'toggle-theme'           => '테마 전환',
         'theme'                  => '테마',
         'toggle-fullscreen'      => '전체 화면 전환',

@@ -65,6 +65,7 @@ return [
         'traffic'               => 'ผู้เข้าชม',
     ],
     'header'     => [
+        'meta-description'       => 'พอร์ทัลการจัดการอย่างเป็นทางการสำหรับลูกค้าของ OtterNova',
         'toggle-theme'           => 'สลับธีม',
         'theme'                  => 'ธีม',
         'toggle-fullscreen'      => 'สลับโหมดเต็มจอ',

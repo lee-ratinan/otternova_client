@@ -4,8 +4,10 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= $page_title ?? lang('System.page.' . $slug) ?> - <?= lang('System.site-title') ?></title>
-    <meta name="description" content="<?= META_DESCRIPTION ?>">
-    <meta name="keywords" content="<?= META_KEYWORDS ?>">
+    <meta name="description" content="<?= lang('System.header.meta-description') ?>">
+    <meta name="robots" content="noindex, nofollow">
+    <meta property="og:title" content="<?= lang('System.site-title') ?>">
+    <meta property="og:description" content="<?= lang('System.header.meta-description') ?>">
     <!-- Favicons -->
     <link href="<?= assets_url('img/logo.webp') ?>" rel="icon">
     <link href="<?= assets_url('img/logo.webp') ?>" rel="apple-touch-icon">
@@ -67,7 +69,7 @@
                         echo $businessNameForTruncate;
                         ?>
                     <?php else: ?>
-                        <?= '<span><img class="header-text-logo" src="' . assets_url('img/otternova-text-logo-white.webp') . '" alt="' . SITE_TITLE . '"></span>' ?>
+                        <?= '<span><img class="header-text-logo" src="' . assets_url('img/otternova-text-logo-white.webp') . '" alt="' . lang('System.site-title') . '"></span>' ?>
                     <?php endif; ?>
                 </span>
             </a>
@@ -235,7 +237,7 @@
                 <span class="sidebar-logo-mark"><img src="<?= assets_url('img/logo.webp') ?>" alt="<?= lang('System.site-title') ?>" /></span>
             <?php endif; ?>
             <span class="sidebar-logo-text">
-                <?= $businessNameForTruncate ?? '<span><img class="header-text-logo" src="' . assets_url('img/otternova-text-logo-white.webp') . '" alt="' . SITE_TITLE . '"></span>' ?>
+                <?= $businessNameForTruncate ?? '<span><img class="header-text-logo" src="' . assets_url('img/otternova-text-logo-white.webp') . '" alt="' . lang('System.site-title') . '"></span>' ?>
             </span>
         </a>
         <button class="sidebar-close">
