@@ -2,7 +2,11 @@
 /**
  * The image cropper of every page (themes/client/js/image-cropper.js): a file input with data-crop has its picture
  * cropped, resized and encoded in the browser before it is uploaded. Included by the layout.
+ *
+ * Raise the version with every change to image-cropper.js: the pages rely on its Upload button, and a browser that
+ * kept an older copy would show "Use this image" and never upload.
  */
+$cropperVersion = '20261218';
 $cropperKeys = ['title', 'titleLogo', 'counter', 'zoom', 'zoomIn', 'zoomOut', 'rotateLeft', 'rotateRight', 'flip', 'cancel',
     'use', 'upload', 'preparing', 'savedSize', 'logoShape', 'shapeS', 'shapeW', 'blurry', 'tooSmall', 'logoTooSmall', 'unreadable',
     'failed', 'gifFirstFrame', 'circleHint', 'dragHint', 'logoHint', 'sizesFailed'];
@@ -11,7 +15,7 @@ foreach ($cropperKeys as $cropperKey) {
     $cropperLabels[$cropperKey] = lang('ImageCropper.' . $cropperKey);
 }
 ?>
-<script src="<?= assets_url('themes/client/js/image-cropper.js') ?>"></script>
+<script src="<?= assets_url('themes/client/js/image-cropper.js') . '?v=' . $cropperVersion ?>"></script>
 <script>
 OtterCropper.configure(<?= json_encode([
     'sizesUrl'    => base_url('admin/image-sizes'),
