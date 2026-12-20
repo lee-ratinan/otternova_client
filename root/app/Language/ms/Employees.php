@@ -33,6 +33,8 @@ return [
         'telephone'      => 'Hanya pemegang akaun boleh menambah atau menukar nombor telefon mereka.',
         'account-status' => 'Anda boleh membenarkan semula akaun yang digantung atau disekat. Akaun aktif adalah milik orang itu di setiap perniagaan tempat mereka bekerja, jadi ia tidak boleh digantung di sini: untuk mengeluarkan mereka daripada perniagaan ini, tamatkan pekerjaan mereka.',
         'own-status'     => 'Anda tidak boleh menukar status akaun anda sendiri.',
+        'own-role'       => 'Anda tidak boleh menukar peranan anda sendiri.',
+        'former-role'    => 'Ambil mereka bekerja semula dahulu untuk menukar peranan mereka.',
         'owner-notes'    => 'Hanya pemilik perniagaan ini dapat melihat nota ini; bukan pekerja itu, mahupun perniagaan lain tempat mereka bekerja.',
     ],
     'terminate' => [

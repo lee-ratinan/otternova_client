@@ -33,6 +33,8 @@ return [
         'telephone'      => 'Hanya pemilik akun yang dapat menambah atau mengubah nomor teleponnya.',
         'account-status' => 'Anda dapat mengaktifkan kembali akun yang ditangguhkan atau diblokir. Akun aktif berlaku di setiap bisnis tempat orang tersebut bekerja, sehingga tidak dapat ditangguhkan di sini: untuk mengeluarkannya dari bisnis ini, akhiri kepegawaiannya.',
         'own-status'     => 'Anda tidak dapat mengubah status akun Anda sendiri.',
+        'own-role'       => 'Anda tidak dapat mengubah peran Anda sendiri.',
+        'former-role'    => 'Pekerjakan kembali orang ini terlebih dahulu untuk mengubah perannya.',
         'owner-notes'    => 'Hanya pemilik bisnis ini yang dapat melihat catatan ini; bukan karyawan tersebut, maupun bisnis lain tempat mereka bekerja.',
     ],
     'terminate' => [

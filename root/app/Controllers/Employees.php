@@ -23,8 +23,9 @@ use RuntimeException;
  *   an owner takes them out of theirs by terminating the link); admin_notes is never shown
  * - client_master: the legal names, display_name and the ID document are changed; the rest (gender,
  *   date of birth, nationality, status, language, bio, marketing) is never shown
- * - business_client_link: role, status and dates are shown only; owner_notes, the business's own notes about the
- *   person, is changed (not client_master.internal_notes, which every business of theirs and Otternova staff share)
+ * - business_client_link: status and dates are shown only; the role is changed for anyone else still working here,
+ *   never their own; owner_notes, the business's own notes about the person, is changed
+ *   (not client_master.internal_notes, which every business of theirs and Otternova staff share)
  */
 class Employees extends BaseController
 {
@@ -37,7 +38,7 @@ class Employees extends BaseController
     private const ACCOUNT_EDITABLE = ['full_name', 'account_status'];
     private const PROFILE_EDITABLE = ['legal_first_name', 'legal_middle_name', 'legal_last_name', 'display_name', 'national_id_type',
         'national_id_number'];
-    private const LINK_EDITABLE    = ['owner_notes'];
+    private const LINK_EDITABLE    = ['client_role', 'owner_notes'];
 
     /**
      * The people of the session business (generic_list). Each row opens the person; the Add button is disabled
@@ -287,7 +288,8 @@ class Employees extends BaseController
                 ],
                 'messages' => ['saved' => lang('Employees.form.saved'), 'saveFailed' => lang('Employees.form.failed')],
                 'values'   => $values,
-                'fields'   => $this->formFields((string) ($account['avatar_path'] ?? ''), $statuses, (bool) ($data['is_self'] ?? false)),
+                'fields'   => $this->formFields((string) ($account['avatar_path'] ?? ''), $statuses, (bool) ($data['is_self'] ?? false),
+                    BusinessClientLinkModel::STATUS_ACTIVE === ($data['link']['client_status'] ?? null)),
             ],
         ];
         return view('generic_form', $page + $this->linkActions($uid, $name, $data));
@@ -548,9 +550,10 @@ class Employees extends BaseController
      * are not submitted.
      * @param string   $avatar   auth_master.avatar_path ('' for none)
      * @param string[] $statuses the account_status values the owner may save (the current one first)
-     * @param bool     $isSelf   the owner's own account, whose status they cannot change
+     * @param bool     $isSelf   the owner's own account, whose status and role they cannot change
+     * @param bool     $isActive they still work here: the role of someone whose employment ended is shown only
      */
-    private function formFields(string $avatar, array $statuses, bool $isSelf): array
+    private function formFields(string $avatar, array $statuses, bool $isSelf, bool $isActive): array
     {
         $config = (new AuthMasterModel())->getConfiguration() + (new ClientMasterModel())->getConfiguration()
             + (new BusinessClientLinkModel())->getConfiguration();
@@ -563,6 +566,10 @@ class Employees extends BaseController
         $config['account_status']['help'] = lang($isSelf ? 'Employees.help.own-status' : 'Employees.help.account-status');
         $config['telephone_number']['help'] = lang('Employees.help.telephone');
         $config['owner_notes']['help']      = lang('Employees.help.owner-notes');
+        $config['client_role']['help']      = lang($isSelf ? 'Employees.help.own-role'
+            : ($isActive ? 'Employees.add.role-help' : 'Employees.help.former-role'));
+        $config['client_role']['rules']     = 'required';
+        $config['client_role']['optional']  = false;
 
         $avatarRow = '<div class="row mb-3"><div class="col-sm-4 text-sm-end">' . esc(lang('AuthMaster.fields.avatar_path')) . '</div>'
             . '<div class="col-sm-8"><img src="' . esc(avatarUrl($avatar), 'attr') . '" alt="" class="rounded-circle" width="64" height="64"></div></div>';
@@ -576,8 +583,9 @@ class Employees extends BaseController
             }
             foreach ($names as $name) {
                 $field = $config[$name];
-                // a status with nowhere to go is shown, not picked
-                $locked = ! in_array($name, $editable, true) || ('account_status' === $name && count($statuses) < 2);
+                // a status with nowhere to go is shown, not picked; so is a role that is not the owner's to change
+                $locked = ! in_array($name, $editable, true) || ('account_status' === $name && count($statuses) < 2)
+                    || ('client_role' === $name && ($isSelf || ! $isActive));
                 if ($locked) {
                     $field['disabled_in'] = ['create', 'edit'];
                     $field['rules']       = '';
