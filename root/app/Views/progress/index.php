@@ -23,6 +23,13 @@ $number = 0;
     /* the dots and the next step take the theme's accent, the colour of its primary buttons */
     #progress { --pg-dot: 2.25rem; --pg-track: 2px; --pg-accent: var(--accent-color, var(--bs-primary)); --pg-on-accent: var(--contrast-color, #fff);
         --pg-next-bg: color-mix(in srgb, var(--pg-accent) 9%, var(--bs-body-bg)); }
+    /* the theme goes dark by data-theme, which Bootstrap's own dark colours do not follow: those used here, as Bootstrap sets them */
+    [data-theme=dark] #progress {
+        --bs-border-color: #495057; --bs-secondary-color: rgba(222, 226, 230, .75); --bs-secondary-bg: #343a40;
+        --bs-primary-text-emphasis: #6ea8fe; --bs-primary-bg-subtle: #031633; --bs-primary-border-subtle: #084298;
+        --bs-secondary-text-emphasis: #a7acb1; --bs-secondary-bg-subtle: #161719; --bs-secondary-border-subtle: #41464b;
+        --bs-warning-text-emphasis: #ffda6a; --bs-warning-bg-subtle: #332701; --bs-warning-border-subtle: #997404;
+    }
     #progress .pg-steps { list-style: none; margin: 0; padding: 0 1rem .5rem; }
     #progress .pg-step { position: relative; display: flex; align-items: flex-start; gap: 1rem; padding: 1rem .75rem; border-radius: var(--bs-border-radius-lg); }
     /* the track: from this step's dot down to the next one's, green once this step is done */
@@ -32,6 +39,9 @@ $number = 0;
     }
     #progress .pg-step[data-state="done"]:not(:last-child)::before { background: var(--bs-success); }
     #progress .pg-step.pg-next { background: var(--pg-next-bg); }
+    /* the text stays beside the dot, clear of the track, and pushes the button to the right edge */
+    #progress .pg-body { flex: 1 1 0; min-width: 0; overflow-wrap: anywhere; }
+    #progress .pg-open { margin-left: auto; }
     #progress .pg-icon { color: var(--pg-accent); }
     #progress .pg-dot {
         position: relative; z-index: 1; flex: 0 0 var(--pg-dot); width: var(--pg-dot); height: var(--pg-dot);
@@ -57,7 +67,8 @@ $number = 0;
     @media (max-width: 575.98px) {
         #progress .pg-steps { padding: 0 .25rem .5rem; }
         #progress .pg-step { flex-wrap: wrap; gap: .75rem; }
-        #progress .pg-step .pg-open { margin-left: calc(var(--pg-dot) + .75rem); }
+        /* the rest of the dot's row, so only the button wraps, below the text */
+        #progress .pg-body { flex-basis: calc(100% - var(--pg-dot) - .75rem); }
     }
 </style>
 
@@ -109,7 +120,7 @@ $number = 0;
                             <span data-step-number><?= $number ?></span>
                             <i class="bi bi-check-lg d-none" data-step-tick></i>
                         </span>
-                        <div class="pg-body flex-grow-1 min-w-0">
+                        <div class="pg-body">
                             <div class="d-flex flex-wrap align-items-center gap-2">
                                 <i class="bi <?= $icon ?> pg-icon" aria-hidden="true"></i>
                                 <span class="fw-semibold"><?= esc($title) ?></span>
