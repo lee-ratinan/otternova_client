@@ -1159,23 +1159,24 @@ if (! function_exists('fb_rows')) {
 }
 
 if (! function_exists('fb_buttons_edit')) {
+    /** Reset/Delete left, Cancel/Save right; the right group wraps to its own line when the card is too narrow. */
     function fb_buttons_edit(array $form): string
     {
         $form = fb_defaults($form);
         $l    = $form['labels'];
-        $html = '<hr /><div class="row"><div class="col-6">'
-            . ($form['crop'] ? '' : '<button type="reset" class="btn btn-outline-secondary ms-2"><i class="bi bi-arrow-counterclockwise"></i> ' . fb_esc($l['reset']) . '</button>');
+        $html = '<hr /><div class="d-flex flex-wrap gap-2"><div class="d-flex flex-wrap gap-2">'
+            . ($form['crop'] ? '' : '<button type="reset" class="btn btn-outline-secondary"><i class="bi bi-arrow-counterclockwise"></i> ' . fb_esc($l['reset']) . '</button>');
         $stored = (bool) array_filter(fb_fields($form, 'edit'), static fn ($f) => $f['type'] === 'file' && $f['stored']);
         if ($form['upload'] && $form['deletable']) {
-            $html  .= '<button type="button" class="btn btn-outline-danger btn-delete ms-2' . ($stored ? '' : ' d-none') . '" data-fb-action="delete"><i class="bi bi-trash"></i> ' . fb_esc($l['delete']) . '</button>';
+            $html  .= '<button type="button" class="btn btn-outline-danger btn-delete' . ($stored ? '' : ' d-none') . '" data-fb-action="delete"><i class="bi bi-trash"></i> ' . fb_esc($l['delete']) . '</button>';
         }
         if ($form['crop']) {
             // the cropper uploads: only the Delete button is left, and nothing at all without one
             return $form['deletable'] ? $html . '</div></div>' : '';
         }
-        $html .= '</div><div class="col-6 text-end">';
+        $html .= '</div><div class="d-flex flex-wrap justify-content-end gap-2 ms-auto">';
         if ($form['mode'] === 'view') {
-            $html .= '<button type="button" class="btn btn-outline-secondary me-2" data-fb-action="cancel">' . fb_esc($l['cancel']) . '</button>';
+            $html .= '<button type="button" class="btn btn-outline-secondary" data-fb-action="cancel">' . fb_esc($l['cancel']) . '</button>';
         }
 
         return $html . '<button type="submit" class="btn btn-primary"><i class="bi bi-floppy"></i> ' . fb_esc($form['upload'] ? $l['upload'] : $l['save']) . '</button></div></div>';
@@ -1187,11 +1188,11 @@ if (! function_exists('fb_buttons_view')) {
     {
         $form = fb_defaults($form);
         $l    = $form['labels'];
-        $html = '<hr /><div class="row"><div class="col-6">';
+        $html = '<hr /><div class="d-flex flex-wrap gap-2"><div class="d-flex flex-wrap gap-2">';
         if ($form['deletable']) {
-            $html .= '<button type="button" class="btn btn-outline-danger btn-delete ms-2" data-fb-action="delete"><i class="bi bi-trash"></i> ' . fb_esc($l['delete']) . '</button>';
+            $html .= '<button type="button" class="btn btn-outline-danger btn-delete" data-fb-action="delete"><i class="bi bi-trash"></i> ' . fb_esc($l['delete']) . '</button>';
         }
-        $html .= '</div><div class="col-6 text-end">';
+        $html .= '</div><div class="d-flex flex-wrap justify-content-end gap-2 ms-auto">';
         if ($form['editable']) {
             $html .= '<a class="btn btn-primary" href="' . fb_esc($form['urls']['edit'], 'attr') . '" data-fb-action="edit"><i class="bi bi-pencil-square"></i> ' . fb_esc($l['edit']) . '</a>';
         }
