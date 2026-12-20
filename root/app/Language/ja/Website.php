@@ -43,6 +43,8 @@ return [
         'hero_headline-help'    => '',
         'hero_paragraph'        => '本文',
         'hero_paragraph-help'   => '見出しの下に表示される1〜2文。',
+        'business_slogan'       => 'ビジネスのスローガン',
+        'business_slogan-help'  => 'ウェブページのフッターで、ビジネス名の下に表示される短い一文。',
         'terms'                 => 'スタッフとお客様の呼び方',
         'terms-help'            => '予約ページでスタッフと予約対象の人を呼ぶ言葉です（スパなら「セラピスト」と「お客様」、スクールなら「講師」と「生徒」など）。空欄の場合は標準の言葉を使用します。',
         'terms-presets'         => 'テンプレート：',

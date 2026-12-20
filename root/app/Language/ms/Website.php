@@ -43,6 +43,8 @@ return [
         'hero_headline-help'    => '',
         'hero_paragraph'        => 'Perenggan',
         'hero_paragraph-help'   => 'Satu atau dua ayat di bawah tajuk utama.',
+        'business_slogan'       => 'Slogan Perniagaan',
+        'business_slogan-help'  => 'Satu ayat pendek di bawah nama perniagaan anda di bahagian pengaki halaman web.',
         'terms'                 => 'Panggilan untuk Orang Anda',
         'terms-help'            => 'Perkataan yang digunakan oleh halaman tempahan anda untuk kakitangan dan untuk orang yang ditempah, seperti “ahli terapi” dan “klien” untuk spa, atau “guru” dan “pelajar” untuk sekolah. Tulis seperti di tengah ayat; tajuk akan menggunakan huruf besar dengan sendirinya. Biarkan perkataan kosong untuk menggunakan perkataan standard.',
         'terms-presets'         => 'Sedia ada:',

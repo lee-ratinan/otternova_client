@@ -43,6 +43,8 @@ return [
         'hero_headline-help'    => '',
         'hero_paragraph'        => '段落',
         'hero_paragraph-help'   => '主標題下方的一兩句話。',
+        'business_slogan'       => '商家標語',
+        'business_slogan-help'  => '顯示在網頁頁尾商家名稱下方的一句短語。',
         'terms'                 => '對人員的稱呼',
         'terms-help'            => '預約頁面對員工和被預約者的稱呼，例如芳療館用「芳療師」和「客人」，學校用「老師」和「學生」。留空則使用標準稱呼。',
         'terms-presets'         => '現成方案：',

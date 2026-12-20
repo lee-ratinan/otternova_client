@@ -43,6 +43,8 @@ return [
         'hero_headline-help'    => '',
         'hero_paragraph'        => 'Paragraf',
         'hero_paragraph-help'   => 'Satu atau dua kalimat di bawah judul utama.',
+        'business_slogan'       => 'Slogan Bisnis',
+        'business_slogan-help'  => 'Satu kalimat pendek di bawah nama bisnis Anda di bagian footer halaman web.',
         'terms'                 => 'Sebutan untuk Orang-Orang Anda',
         'terms-help'            => 'Kata yang digunakan halaman pemesanan Anda untuk staf dan untuk orang yang dipesankan, seperti “terapis” dan “klien” untuk spa, atau “guru” dan “siswa” untuk sekolah. Tulis seperti di tengah kalimat; judul akan otomatis menggunakan huruf kapital. Kosongkan kata untuk menggunakan kata standar.',
         'terms-presets'         => 'Siap pakai:',

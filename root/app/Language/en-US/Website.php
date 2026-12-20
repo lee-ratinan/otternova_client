@@ -43,6 +43,8 @@ return [
         'hero_headline-help'    => '',
         'hero_paragraph'        => 'Paragraph',
         'hero_paragraph-help'   => 'A sentence or two under the headline.',
+        'business_slogan'       => 'Business Slogan',
+        'business_slogan-help'  => 'A short line under your business name in the footer of your web pages.',
         'terms'                 => 'What You Call Your People',
         'terms-help'            => 'The words your booking pages use for your staff and for the people a booking is for, such as “therapist” and “client” for a spa, or “teacher” and “student” for a school. Write them as in the middle of a sentence; headings get capitals by themselves. Leave a word empty to use the standard one.',
         'terms-presets'         => 'Ready-made:',

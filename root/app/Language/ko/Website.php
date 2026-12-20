@@ -43,6 +43,8 @@ return [
         'hero_headline-help'    => '',
         'hero_paragraph'        => '본문 문단',
         'hero_paragraph-help'   => '헤드라인 아래의 한두 문장.',
+        'business_slogan'       => '비즈니스 슬로건',
+        'business_slogan-help'  => '웹페이지 푸터의 비즈니스 이름 아래에 표시되는 짧은 문구.',
         'terms'                 => '사람을 부르는 호칭',
         'terms-help'            => '예약 페이지에서 직원과 예약 대상자를 부르는 말입니다(예: 스파는 “테라피스트”와 “고객”, 학원은 “강사”와 “수강생”). 비워 두면 기본 호칭을 사용합니다.',
         'terms-presets'         => '템플릿:',

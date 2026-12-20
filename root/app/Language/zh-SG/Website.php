@@ -43,6 +43,8 @@ return [
         'hero_headline-help'    => '',
         'hero_paragraph'        => '段落',
         'hero_paragraph-help'   => '主标题下方的一两句话。',
+        'business_slogan'       => '商家标语',
+        'business_slogan-help'  => '显示在网页页脚商家名称下方的一句短语。',
         'terms'                 => '对人员的称呼',
         'terms-help'            => '预约页面对员工和被预约者的称呼，例如水疗中心用“理疗师”和“客户”，学校用“老师”和“学生”。留空则使用标准称呼。',
         'terms-presets'         => '现成方案：',

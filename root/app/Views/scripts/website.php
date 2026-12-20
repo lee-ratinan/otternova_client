@@ -39,7 +39,7 @@ foreach ([
         ['background_color', 'default_color', 'heading_color', 'accent_color', 'surface_color', 'contrast_color'], $values)];
 }
 $textFields = ['meta_title', 'meta_description', 'meta_keywords', 'hero_badge', 'hero_headline', 'hero_paragraph',
-    'staff_term_one', 'staff_term_other', 'participant_term_one', 'participant_term_other'];
+    'business_slogan', 'staff_term_one', 'staff_term_other', 'participant_term_one', 'participant_term_other'];
 $labels     = [];
 foreach (['heading_font', 'nav_font', 'default_font', ...$textFields] as $field) {
     $labels[$field] = ['label' => lang('Website.content.' . $field), 'help' => lang('Website.content.' . $field . '-help')];
@@ -444,6 +444,7 @@ $config = [
         textField(language, index, 'hero_badge'),
         textField(language, index, 'hero_headline'),
         textField(language, index, 'hero_paragraph', true),
+        textField(language, index, 'business_slogan'),
         termsSection(language, index),
         el('h6', { class: 'fw-semibold mt-2 mb-0', text: M.meta }),
         el('p', { class: 'small text-muted', text: M.metaHelp }),
