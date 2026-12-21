@@ -196,6 +196,48 @@ class Home extends BaseController
     }
 
     /**
+     * GET accept-invitation?invitation=: the link a business owner's invitation emails to someone who has an account.
+     * Shows the business and role with an Accept button; nothing happens until they press it. An address with no
+     * account yet goes to the sign-up form with the same invitation instead.
+     */
+    public function acceptInvitation(): string|RedirectResponse
+    {
+        $token = trim((string) $this->request->getGet('invitation'));
+        $data  = ['locale' => $this->request->getLocale(), 'slug' => 'accept-invitation', 'token' => $token];
+        [$code, $body] = '' === $token ? [410, []] : $this->callPublicApi('v1/client-invitation', ['token' => $token]);
+        if ($code !== 200 || ($body['status'] ?? '') !== 'success') {
+            $data['error'] = $body['message'] ?? lang('Login.create-account.invitation-invalid');
+            return view('public_acceptInvitation', $data);
+        }
+        $invitation = (array) ($body['data'] ?? []);
+        if (! ($invitation['has_account'] ?? false)) {
+            return redirect()->to(base_url('create-account?invitation=' . rawurlencode($token)));
+        }
+        return view('public_acceptInvitation', $data + ['invitation' => $invitation]);
+    }
+
+    /**
+     * POST accept-invitation { invitation }: accept it through LINK_INTERNAL_API v1/accept-client-invitation, which
+     * links the account to the business; then the page says so, or why not
+     */
+    public function submitAcceptInvitation(): string
+    {
+        $token = trim((string) $this->request->getPost('invitation'));
+        $data  = ['locale' => $this->request->getLocale(), 'slug' => 'accept-invitation', 'token' => $token];
+        [$code, $body] = '' === $token ? [410, []] : $this->callPublicApi('v1/accept-client-invitation', ['token' => $token]);
+        if ($code === 200 && ($body['status'] ?? '') === 'success') {
+            $data['accepted'] = $body['message'] ?? lang('Login.accept-invitation.accepted', [(string) ($body['data']['business_name'] ?? '')]);
+        } elseif ($code === 409) {
+            // the address has no account after all: sign up with the same invitation
+            $data['error']  = $body['message'] ?? lang('Login.accept-invitation.no-account');
+            $data['signUp'] = true;
+        } else {
+            $data['error'] = $body['message'] ?? lang('Login.accept-invitation.failed');
+        }
+        return view('public_acceptInvitation', $data);
+    }
+
+    /**
      * POST create-account: forward the sign-up to LINK_INTERNAL_API, which creates a pending account
      * and emails the activation link. Responds with {status: 'success', message} or {status: 'error', message, errors}.
      */

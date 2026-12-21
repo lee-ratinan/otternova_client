@@ -58,16 +58,16 @@ return [
     ],
     'rehire'    => [
         'title'    => 'Rehire',
-        'subtitle' => '{0} will work at this business again, with the same role and start date.',
-        'submit'   => 'Rehire',
-        'done'     => 'Rehired.',
+        'subtitle' => 'We will email {0} an invitation to come back with the same role. They work here again once they accept it.',
+        'submit'   => 'Send Invitation',
+        'done'     => 'Invitation sent.',
         'failed'   => 'Could not rehire them. Please try again.',
     ],
     'find'        => [
         'title'    => 'Find by Email Address',
-        'subtitle' => 'Someone with an OtterNova account is added to {0} at once. Someone without one is invited to create it.',
+        'subtitle' => 'Everyone joins {0} only by accepting an emailed invitation: someone with an OtterNova account accepts it, someone without one creates their account with it.',
         'submit'   => 'Find',
-        'add'      => 'They have an OtterNova account and can be added now.',
+        'add'      => 'They have an OtterNova account. Invite them: they work here once they accept.',
         'invite'   => 'No OtterNova account has {0} yet. Invite them: once they create one with this address, they work here.',
         'active'   => '{0} already works at this business.',
         'former'   => '{0} worked at this business before: rehire them from their page.',
@@ -76,11 +76,11 @@ return [
     ],
     'add'         => [
         'title'     => 'Add Employee',
-        'subtitle'  => 'They start {0}.',
+        'subtitle'  => 'We will email them an invitation. They start on the day they accept it; until then you see nothing of their account.',
         'today'     => 'today',
-        'submit'    => 'Add Employee',
+        'submit'    => 'Send Invitation',
         'role-help' => 'Owners manage everything, employees included; managers run the business and its stores; employees work in it.',
-        'done'      => 'Employee added.',
+        'done'      => 'Invitation sent.',
         'failed'    => 'Could not add the employee. Please try again.',
     ],
     'invite'      => [
@@ -92,7 +92,7 @@ return [
     ],
     'invitations' => [
         'title'    => 'Open Invitations',
-        'subtitle' => 'Invited, but no account created yet. Inviting an address again sends a new link.',
+        'subtitle' => 'Invited, but not accepted yet. Inviting an address again sends a new link.',
         'expires'  => 'Expires',
     ],
     'public'      => [

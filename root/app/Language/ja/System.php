@@ -6,6 +6,7 @@ return [
         'coming-soon'           => '近日公開',
         'not-found'             => 'ページが見つかりません',
         'create-account'        => 'アカウントを作成',
+        'accept-invitation'     => '招待を承諾',
         'legal-accept'          => '規約の更新',
         'forgot-password'       => 'パスワードをお忘れの場合',
         'reset-password'        => 'パスワードの再設定',

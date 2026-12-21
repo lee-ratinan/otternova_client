@@ -6,6 +6,7 @@ return [
         'coming-soon'           => 'Coming Soon',
         'not-found'             => 'Page Not Found',
         'create-account'        => 'Create Account',
+        'accept-invitation'     => 'Accept Invitation',
         'legal-accept'          => 'Updated Terms',
         'forgot-password'       => 'Forgot Password',
         'reset-password'        => 'Reset Password',

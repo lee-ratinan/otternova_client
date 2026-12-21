@@ -6,6 +6,7 @@ return [
         'coming-soon'           => '即將推出',
         'not-found'             => '找不到頁面',
         'create-account'        => '建立帳號',
+        'accept-invitation'     => '接受邀請',
         'legal-accept'          => '條款更新',
         'forgot-password'       => '忘記密碼',
         'reset-password'        => '重設密碼',

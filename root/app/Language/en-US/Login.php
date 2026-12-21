@@ -95,6 +95,16 @@ return [
         'invited'                    => 'You have been invited to work at {0} as {1}. Create your account with the invited email address to join.',
         'invitation-invalid'         => 'This invitation link is invalid or has expired. Please ask the business owner to invite you again.',
     ],
+    'accept-invitation' => [
+        'title'      => 'Accept Invitation',
+        'invited'    => 'You have been invited to work at {0} as {1}, with your account {2}.',
+        'privacy'    => 'If you accept, the owners of {0} can see and manage your account details there. Until then, they see nothing of it.',
+        'submit-btn' => 'Accept Invitation',
+        'ignore'     => 'Not interested? Just close this page: nothing changes.',
+        'accepted'   => 'You now work at {0}. Please sign in to continue.',
+        'no-account' => 'This invitation is for an email address with no account yet. Please create your account instead.',
+        'failed'     => 'Unable to accept the invitation. Please try again.',
+    ],
     'activate'        => [
         'success' => 'Your account is active. You can now sign in.',
         'invalid' => 'This activation link is invalid or has expired. Please sign up again to get a new link.',

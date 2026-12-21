@@ -58,16 +58,16 @@ return [
     ],
     'rehire'    => [
         'title'    => 'Pekerjakan Kembali',
-        'subtitle' => '{0} akan bekerja lagi di bisnis ini, dengan peran dan tanggal mulai yang sama.',
-        'submit'   => 'Pekerjakan Kembali',
-        'done'     => 'Dipekerjakan kembali.',
+        'subtitle' => 'Kami akan mengirim email undangan kepada {0} untuk kembali dengan peran yang sama. Mereka bekerja di sini lagi setelah menerimanya.',
+        'submit'   => 'Kirim Undangan',
+        'done'     => 'Undangan terkirim.',
         'failed'   => 'Tidak dapat mempekerjakan kembali. Silakan coba lagi.',
     ],
     'find'        => [
         'title'    => 'Cari dengan Alamat Email',
-        'subtitle' => 'Orang yang memiliki akun OtterNova langsung ditambahkan ke {0}. Orang yang belum memilikinya akan diundang untuk membuatnya.',
+        'subtitle' => 'Setiap orang bergabung dengan {0} hanya dengan menerima undangan lewat email: yang punya akun OtterNova menerimanya, yang belum membuat akun dengannya.',
         'submit'   => 'Cari',
-        'add'      => 'Mereka memiliki akun OtterNova dan dapat ditambahkan sekarang.',
+        'add'      => 'Mereka punya akun OtterNova. Undang mereka: mereka bekerja di sini setelah menerima.',
         'invite'   => 'Belum ada akun OtterNova dengan {0}. Undang mereka: setelah mereka membuat akun dengan alamat ini, mereka akan bekerja di sini.',
         'active'   => '{0} sudah bekerja di bisnis ini.',
         'former'   => '{0} pernah bekerja di bisnis ini: pekerjakan kembali dari halaman mereka.',
@@ -76,11 +76,11 @@ return [
     ],
     'add'         => [
         'title'     => 'Tambah Karyawan',
-        'subtitle'  => 'Mereka mulai {0}.',
+        'subtitle'  => 'Kami akan mengirim undangan lewat email. Mereka mulai pada hari mereka menerimanya; sebelum itu Anda tidak melihat apa pun dari akun mereka.',
         'today'     => 'hari ini',
-        'submit'    => 'Tambah Karyawan',
+        'submit'    => 'Kirim Undangan',
         'role-help' => 'Pemilik mengelola semuanya, termasuk karyawan; manajer menjalankan bisnis dan tokonya; karyawan bekerja di dalamnya.',
-        'done'      => 'Karyawan ditambahkan.',
+        'done'      => 'Undangan terkirim.',
         'failed'    => 'Tidak dapat menambahkan karyawan. Silakan coba lagi.',
     ],
     'invite'      => [
@@ -92,7 +92,7 @@ return [
     ],
     'invitations' => [
         'title'    => 'Undangan Terbuka',
-        'subtitle' => 'Sudah diundang, tetapi belum membuat akun. Mengundang alamat yang sama lagi akan mengirim tautan baru.',
+        'subtitle' => 'Sudah diundang, tetapi belum diterima. Mengundang alamat yang sama lagi akan mengirim tautan baru.',
         'expires'  => 'Kedaluwarsa',
     ],
     'public'      => [

@@ -6,6 +6,7 @@ return [
         'coming-soon'           => 'เร็วๆ นี้',
         'not-found'             => 'ไม่พบหน้า',
         'create-account'        => 'สร้างบัญชี',
+        'accept-invitation'     => 'ตอบรับคำเชิญ',
         'legal-accept'          => 'ข้อกำหนดฉบับปรับปรุง',
         'forgot-password'       => 'ลืมรหัสผ่าน',
         'reset-password'        => 'ตั้งรหัสผ่านใหม่',

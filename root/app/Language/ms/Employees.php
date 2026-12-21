@@ -58,16 +58,16 @@ return [
     ],
     'rehire'    => [
         'title'    => 'Ambil Semula',
-        'subtitle' => '{0} akan bekerja di perniagaan ini semula, dengan peranan dan tarikh mula yang sama.',
-        'submit'   => 'Ambil Semula',
-        'done'     => 'Diambil semula.',
+        'subtitle' => 'Kami akan menghantar e-mel jemputan kepada {0} untuk kembali dengan peranan yang sama. Mereka bekerja di sini semula setelah menerimanya.',
+        'submit'   => 'Hantar Jemputan',
+        'done'     => 'Jemputan dihantar.',
         'failed'   => 'Tidak dapat mengambil mereka semula. Sila cuba lagi.',
     ],
     'find'        => [
         'title'    => 'Cari melalui Alamat E-mel',
-        'subtitle' => 'Seseorang yang mempunyai akaun OtterNova akan terus ditambah ke {0}. Seseorang yang tiada akaun akan dijemput untuk menciptanya.',
+        'subtitle' => 'Setiap orang menyertai {0} hanya dengan menerima jemputan melalui e-mel: yang mempunyai akaun OtterNova menerimanya, yang belum mencipta akaun dengannya.',
         'submit'   => 'Cari',
-        'add'      => 'Mereka mempunyai akaun OtterNova dan boleh ditambah sekarang.',
+        'add'      => 'Mereka mempunyai akaun OtterNova. Jemput mereka: mereka bekerja di sini setelah menerima.',
         'invite'   => 'Belum ada akaun OtterNova dengan {0}. Jemput mereka: sebaik sahaja mereka mencipta akaun dengan alamat ini, mereka bekerja di sini.',
         'active'   => '{0} sudah bekerja di perniagaan ini.',
         'former'   => '{0} pernah bekerja di perniagaan ini: ambil mereka semula dari halaman mereka.',
@@ -76,11 +76,11 @@ return [
     ],
     'add'         => [
         'title'     => 'Tambah Pekerja',
-        'subtitle'  => 'Mereka bermula {0}.',
+        'subtitle'  => 'Kami akan menghantar jemputan melalui e-mel. Mereka bermula pada hari mereka menerimanya; sebelum itu anda tidak melihat apa-apa daripada akaun mereka.',
         'today'     => 'hari ini',
-        'submit'    => 'Tambah Pekerja',
+        'submit'    => 'Hantar Jemputan',
         'role-help' => 'Pemilik mengurus segalanya, termasuk pekerja; pengurus menjalankan perniagaan dan kedainya; pekerja bekerja di dalamnya.',
-        'done'      => 'Pekerja ditambah.',
+        'done'      => 'Jemputan dihantar.',
         'failed'    => 'Tidak dapat menambah pekerja. Sila cuba lagi.',
     ],
     'invite'      => [
@@ -92,7 +92,7 @@ return [
     ],
     'invitations' => [
         'title'    => 'Jemputan Terbuka',
-        'subtitle' => 'Telah dijemput, tetapi belum mencipta akaun. Menjemput alamat yang sama sekali lagi akan menghantar pautan baharu.',
+        'subtitle' => 'Sudah dijemput, tetapi belum diterima. Menjemput alamat yang sama sekali lagi akan menghantar pautan baharu.',
         'expires'  => 'Tamat Tempoh',
     ],
     'public'      => [

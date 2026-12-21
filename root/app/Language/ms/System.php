@@ -6,6 +6,7 @@ return [
         'coming-soon'           => 'Akan Datang',
         'not-found'             => 'Halaman Tidak Ditemui',
         'create-account'        => 'Cipta Akaun',
+        'accept-invitation'     => 'Terima Jemputan',
         'legal-accept'          => 'Terma Dikemas Kini',
         'forgot-password'       => 'Lupa Kata Laluan',
         'reset-password'        => 'Tetapkan Semula Kata Laluan',

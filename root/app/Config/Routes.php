@@ -12,6 +12,9 @@ $routes->group('', ['filter' => 'live'], static function ($routes) {
     $routes->get('/create-account', 'Home::createAccount');
     $routes->post('/create-account', 'Home::submitCreateAccount');
     $routes->get('/activate-account', 'Home::activateAccount');
+    // a business owner's invitation to someone who has an account: they join only by accepting it here
+    $routes->get('/accept-invitation', 'Home::acceptInvitation');
+    $routes->post('/accept-invitation', 'Home::submitAcceptInvitation');
     $routes->get('/forgot-password', 'Home::forgotPassword');
     $routes->post('/forgot-password', 'Home::submitForgotPassword');
     $routes->get('/reset-password', 'Home::resetPassword');

@@ -33,6 +33,8 @@ class Employees extends BaseController
     private const LINK_SECTION     = ['client_role', 'client_status', 'start_date', 'termination_date'];
     private const IDENTITY_SECTION = ['legal_first_name', 'legal_middle_name', 'legal_last_name', 'display_name', 'national_id_type', 'national_id_number'];
     private const NOTES_SECTION    = ['owner_notes'];
+    /** What shows of the account of someone whose employment ended: the API sends nothing more */
+    private const FORMER_ACCOUNT_SECTION = ['email_address', 'full_name'];
 
     /** What the form sends to v1/client/employee/edit; every other field is shown disabled and never forwarded */
     private const ACCOUNT_EDITABLE = ['full_name', 'account_status'];
@@ -199,8 +201,9 @@ class Employees extends BaseController
     }
 
     /**
-     * Add the person with a client account to the session business through LINK_INTERNAL_API v1/client/employee/add
-     * { business_slug, email_address, client_role, owner_notes }, starting today; then their page opens
+     * Invite the person with a client account to the session business through LINK_INTERNAL_API v1/client/employee/add
+     * { business_slug, email_address, client_role, owner_notes }: the API emails them a link, and they join only once
+     * they accept it; until then they are listed among the open invitations
      */
     public function add(): ResponseInterface
     {
@@ -211,7 +214,7 @@ class Employees extends BaseController
         return $this->response->setJSON([
             'success'   => true,
             'message'   => $body['message'] ?? lang('Employees.add.done'),
-            'redirect'  => base_url('admin/employees/edit/' . rawurlencode((string) ($body['data']['uid'] ?? ''))),
+            'redirect'  => base_url('admin/employees/create'), // listed there among the open invitations
             'csrf_hash' => csrf_hash(),
         ]);
     }
@@ -303,6 +306,7 @@ class Employees extends BaseController
     {
         $post    = (array) $this->request->getPost();
         $uid     = trim((string) ($post['uid'] ?? ''));
+        // the form of someone gone has only owner_notes to send; the API ignores account and profile for them anyway
         $account = array_intersect_key($post, array_flip(self::ACCOUNT_EDITABLE));
         $profile = array_intersect_key($post, array_flip(self::PROFILE_EDITABLE));
         $link    = array_intersect_key($post, array_flip(self::LINK_EDITABLE));
@@ -383,8 +387,8 @@ class Employees extends BaseController
     }
 
     /**
-     * Take a person whose employment ended back through LINK_INTERNAL_API v1/client/employee/rehire
-     * { business_slug, uid }: their link is active again, with no termination date
+     * Ask a person whose employment ended to come back through LINK_INTERNAL_API v1/client/employee/rehire
+     * { business_slug, uid }: the API emails them an invitation, and their link is active again only once they accept
      */
     public function rehire(): ResponseInterface
     {
@@ -574,9 +578,12 @@ class Employees extends BaseController
         $avatarRow = '<div class="row mb-3"><div class="col-sm-4 text-sm-end">' . esc(lang('AuthMaster.fields.avatar_path')) . '</div>'
             . '<div class="col-sm-8"><img src="' . esc(avatarUrl($avatar), 'attr') . '" alt="" class="rounded-circle" width="64" height="64"></div></div>';
 
+        // someone gone: who they were and the business's own notes; their account and identity are theirs again
+        $sections = $isActive
+            ? ['account' => self::ACCOUNT_SECTION, 'employment' => self::LINK_SECTION, 'identity' => self::IDENTITY_SECTION, 'notes' => self::NOTES_SECTION]
+            : ['account' => self::FORMER_ACCOUNT_SECTION, 'employment' => self::LINK_SECTION, 'notes' => self::NOTES_SECTION];
         $fields = [];
-        foreach (['account' => self::ACCOUNT_SECTION, 'employment' => self::LINK_SECTION, 'identity' => self::IDENTITY_SECTION,
-                  'notes' => self::NOTES_SECTION] as $heading => $names) {
+        foreach ($sections as $heading => $names) {
             $fields[] = ['type' => 'heading', 'label' => lang('Employees.heading.' . $heading)];
             if ('account' === $heading) {
                 $fields[] = ['type' => 'html', 'html' => $avatarRow];
@@ -584,7 +591,8 @@ class Employees extends BaseController
             foreach ($names as $name) {
                 $field = $config[$name];
                 // a status with nowhere to go is shown, not picked; so is a role that is not the owner's to change
-                $locked = ! in_array($name, $editable, true) || ('account_status' === $name && count($statuses) < 2)
+                $locked = ! in_array($name, $editable, true) || ! ($isActive || 'owner_notes' === $name)
+                    || ('account_status' === $name && count($statuses) < 2)
                     || ('client_role' === $name && ($isSelf || ! $isActive));
                 if ($locked) {
                     $field['disabled_in'] = ['create', 'edit'];

@@ -6,6 +6,7 @@ return [
         'coming-soon'           => '곧 공개됩니다',
         'not-found'             => '페이지를 찾을 수 없음',
         'create-account'        => '계정 만들기',
+        'accept-invitation'     => '초대 수락',
         'legal-accept'          => '약관 업데이트',
         'forgot-password'       => '비밀번호 찾기',
         'reset-password'        => '비밀번호 재설정',

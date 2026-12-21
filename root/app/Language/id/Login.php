@@ -95,6 +95,16 @@ return [
         'invited'                    => 'Anda diundang untuk bekerja di {0} sebagai {1}. Buat akun Anda dengan alamat email yang diundang untuk bergabung.',
         'invitation-invalid'         => 'Tautan undangan ini tidak valid atau sudah kedaluwarsa. Silakan minta pemilik bisnis untuk mengundang Anda lagi.',
     ],
+    'accept-invitation' => [
+        'title'      => 'Terima Undangan',
+        'invited'    => 'Anda diundang untuk bekerja di {0} sebagai {1}, dengan akun {2}.',
+        'privacy'    => 'Jika Anda menerima, pemilik {0} dapat melihat dan mengelola detail akun Anda di sana. Sebelum itu, mereka tidak melihat apa pun.',
+        'submit-btn' => 'Terima Undangan',
+        'ignore'     => 'Tidak tertarik? Tutup saja halaman ini: tidak ada yang berubah.',
+        'accepted'   => 'Anda kini bekerja di {0}. Silakan masuk untuk melanjutkan.',
+        'no-account' => 'Undangan ini untuk alamat email yang belum memiliki akun. Silakan buat akun Anda.',
+        'failed'     => 'Tidak dapat menerima undangan. Silakan coba lagi.',
+    ],
     'activate'        => [
         'success' => 'Akun Anda sudah aktif. Sekarang Anda dapat masuk.',
         'invalid' => 'Tautan aktivasi ini tidak valid atau sudah kedaluwarsa. Silakan daftar kembali untuk mendapatkan tautan baru.',

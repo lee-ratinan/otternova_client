@@ -95,6 +95,16 @@ return [
         'invited'                    => 'Anda telah dijemput untuk bekerja di {0} sebagai {1}. Cipta akaun anda dengan alamat e-mel yang dijemput untuk menyertai.',
         'invitation-invalid'         => 'Pautan jemputan ini tidak sah atau telah tamat tempoh. Sila minta pemilik perniagaan menjemput anda semula.',
     ],
+    'accept-invitation' => [
+        'title'      => 'Terima Jemputan',
+        'invited'    => 'Anda dijemput untuk bekerja di {0} sebagai {1}, dengan akaun {2}.',
+        'privacy'    => 'Jika anda menerima, pemilik {0} boleh melihat dan mengurus butiran akaun anda di sana. Sebelum itu, mereka tidak melihat apa-apa.',
+        'submit-btn' => 'Terima Jemputan',
+        'ignore'     => 'Tidak berminat? Tutup sahaja halaman ini: tiada apa yang berubah.',
+        'accepted'   => 'Anda kini bekerja di {0}. Sila log masuk untuk meneruskan.',
+        'no-account' => 'Jemputan ini untuk alamat e-mel yang belum mempunyai akaun. Sila cipta akaun anda.',
+        'failed'     => 'Jemputan tidak dapat diterima. Sila cuba lagi.',
+    ],
     'activate'        => [
         'success' => 'Akaun anda kini aktif. Anda boleh log masuk sekarang.',
         'invalid' => 'Pautan pengaktifan ini tidak sah atau telah tamat tempoh. Sila daftar semula untuk mendapatkan pautan baharu.',

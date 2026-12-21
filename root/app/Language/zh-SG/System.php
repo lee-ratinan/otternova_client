@@ -6,6 +6,7 @@ return [
         'coming-soon'           => '即将推出',
         'not-found'             => '找不到页面',
         'create-account'        => '创建账户',
+        'accept-invitation'     => '接受邀请',
         'legal-accept'          => '条款更新',
         'forgot-password'       => '忘记密码',
         'reset-password'        => '重设密码',
