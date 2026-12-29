@@ -255,7 +255,8 @@ abstract class BaseController extends Controller
 
     /**
      * A signed-in client sees the UI in client_master.preferred_language (kept in the session user from sign-in,
-     * and updated when the profile is saved) instead of the browser's language, when the UI has that language
+     * and updated when the profile is saved) instead of the browser's language, when the UI has that language.
+     * Before sign-in, the language picked in the dropdown of _layout_public (the client_language cookie) comes first.
      */
     private function applyPreferredLanguage(): void
     {
@@ -263,6 +264,10 @@ abstract class BaseController extends Controller
             return;
         }
         $language = (string) (session('user')['preferred_language'] ?? '');
+        $picked   = $this->request->getCookie('client_language');
+        if (is_string($picked) && '' !== $picked && ('' === $language || ! hasActiveSession())) {
+            $language = $picked;
+        }
         if (! isset(listSupportedLanguages()[$language]) || ! in_array($language, config('App')->supportedLocales, true)) {
             return;
         }

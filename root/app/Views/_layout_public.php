@@ -1,3 +1,8 @@
+<?php
+// the language dropdown: only on the pages before sign-in, and not on the answer to a form post, which cannot be reloaded
+$showLanguages = in_array($slug, ['login', 'create-account', 'accept-invitation', 'forgot-password', 'reset-password'], true)
+    && service('request')->is('get') && ! hasActiveSession();
+?>
 <!DOCTYPE html>
 <html lang="<?= $locale ?>">
 <head>
@@ -66,6 +71,18 @@
     </aside>
     <!-- Content Side -->
     <div class="auth-content">
+        <?php if ($showLanguages): ?>
+            <div class="d-flex align-items-center gap-2 align-self-end">
+                <i class="bi bi-translate" aria-hidden="true"></i>
+                <?php // autocomplete off: a reload must show the page's language, not the browser's memory of the field ?>
+                <select class="form-select form-select-sm w-auto" id="public-language" autocomplete="off"
+                        aria-label="<?= esc(lang('ClientMaster.fields.preferred_language'), 'attr') ?>">
+                    <?php foreach (listSupportedLanguages() as $code => $name): ?>
+                        <option value="<?= esc($code, 'attr') ?>" lang="<?= esc($code, 'attr') ?>"<?= $code === $locale ? ' selected' : '' ?>><?= esc($name) ?></option>
+                    <?php endforeach; ?>
+                </select>
+            </div>
+        <?php endif; ?>
         <a href="<?= base_url() ?>" class="auth-logo">
             <span class="auth-logo-mark">
                 <img src="<?= assets_url('img/logo') ?>" alt="<?= lang('System.site-title') ?>">
@@ -100,6 +117,16 @@
 <script src="<?= assets_url('vendor/bootstrap5.3.8/js/bootstrap.bundle.min.js') ?>"></script>
 <script src="<?= assets_url('themes/client/js/main.js') ?>"></script>
 <script src="<?= assets_url('themes/client/js/local-time.js') ?>"></script>
+<?php if ($showLanguages): ?>
+<script>
+// kept for a year in the cookie read by BaseController::applyPreferredLanguage(); the reload keeps the link's token
+document.getElementById('public-language').addEventListener('change', function () {
+  document.cookie = 'client_language=' + encodeURIComponent(this.value) + '; path=/; max-age=31536000; samesite=lax'
+    + (window.location.protocol === 'https:' ? '; secure' : '');
+  window.location.reload();
+});
+</script>
+<?php endif; ?>
 <?= $this->renderSection('script') ?>
 </body>
 </html>
