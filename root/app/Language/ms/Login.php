@@ -115,6 +115,7 @@ return [
         'paragraph' => 'Memerang kami sedang menyiapkan sentuhan akhir portal perniagaan baharu anda. Log masuk dan pendaftaran akan dibuka di sini sebaik sahaja ia siap.',
         'thank-you' => 'Terima kasih atas kesabaran anda. Kami tidak sabar untuk mengalu-alukan anda!',
         'website'   => 'Lawati laman web kami',
+        'notify-me' => 'Maklumkan saya',
         'image-alt' => 'Seekor memerang angkasawan bekerja dengan komputer riba di stesen angkasa',
         'not-open'  => 'Kami belum dibuka. Sila kembali lagi nanti.',
     ],

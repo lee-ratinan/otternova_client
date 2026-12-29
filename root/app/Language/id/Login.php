@@ -115,6 +115,7 @@ return [
         'paragraph' => 'Para otter kami sedang menyelesaikan sentuhan akhir portal bisnis baru Anda. Halaman masuk dan pendaftaran akan dibuka di sini segera setelah siap.',
         'thank-you' => 'Terima kasih atas kesabaran Anda. Kami tidak sabar untuk menyambut Anda!',
         'website'   => 'Kunjungi situs web kami',
+        'notify-me' => 'Beri tahu saya',
         'image-alt' => 'Seekor otter astronaut bekerja dengan laptop di stasiun luar angkasa',
         'not-open'  => 'Kami belum dibuka. Silakan kembali lagi nanti.',
     ],

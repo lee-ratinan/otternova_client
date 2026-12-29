@@ -8,6 +8,7 @@
             <p><?= lang('Login.coming-soon.paragraph') ?></p>
             <p class="mb-4"><?= lang('Login.coming-soon.thank-you') ?></p>
             <a href="<?= esc(getenv('LINK_WWW'), 'attr') ?>" class="auth-submit text-decoration-none"><?= lang('Login.coming-soon.website') ?> <i class="bi bi-arrow-right"></i></a>
+            <a href="<?= esc(rtrim((string) getenv('LINK_WWW'), '/') . '/notify-me', 'attr') ?>" class="auth-submit text-decoration-none mt-3"><?= lang('Login.coming-soon.notify-me') ?> <i class="bi bi-bell"></i></a>
         </div>
     </div>
 <?php $this->endSection() ?>

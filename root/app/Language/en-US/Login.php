@@ -115,6 +115,7 @@ return [
         'paragraph' => 'Our otters are busy putting the finishing touches on your new business portal. Sign-in and sign-up will open here as soon as it is ready.',
         'thank-you' => 'Thank you for your patience. We can’t wait to welcome you aboard!',
         'website'   => 'Visit our website',
+        'notify-me' => 'Notify me',
         'image-alt' => 'An otter astronaut working on a laptop aboard a space station',
         'not-open'  => 'We are not open yet. Please come back soon.',
     ],
