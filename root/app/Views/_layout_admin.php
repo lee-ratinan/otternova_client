@@ -9,8 +9,8 @@
     <meta property="og:title" content="<?= lang('System.site-title') ?>">
     <meta property="og:description" content="<?= lang('System.header.meta-description') ?>">
     <!-- Favicons -->
-    <link href="<?= assets_url('img/logo.webp') ?>" rel="icon">
-    <link href="<?= assets_url('img/logo.webp') ?>" rel="apple-touch-icon">
+    <link href="<?= assets_url('img/logo/logo.webp') ?>" rel="icon">
+    <link href="<?= assets_url('img/logo/logo.webp') ?>" rel="apple-touch-icon">
     <!-- Google Fonts - Plus Jakarta Sans (body) + Outfit (headings) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -57,7 +57,7 @@
             </button>
             <a href="<?= base_url('admin/dashboard') ?>" class="header-logo">
                 <?php if (!currentBusinessName()) : ?>
-                    <span class="header-logo-mark"><img src="<?= assets_url('img/logo') ?>" alt="<?= lang('System.site-title') ?>" /></span>
+                    <span class="header-logo-mark"><img src="<?= assets_url('img/logo/?locale=' . rawurlencode($locale)) ?>" alt="<?= lang('System.site-title') ?>" /></span>
                 <?php endif; ?>
                 <span class="header-logo-text">
                     <?php if (currentBusinessName()) : ?>
@@ -232,7 +232,7 @@
     <div class="sidebar-header">
         <a href="<?= base_url('admin/dashboard') ?>" class="sidebar-logo">
             <?php if (!currentBusinessName()) : ?>
-                <span class="sidebar-logo-mark"><img src="<?= assets_url('img/logo') ?>" alt="<?= lang('System.site-title') ?>" /></span>
+                <span class="sidebar-logo-mark"><img src="<?= assets_url('img/logo/?locale=' . rawurlencode($locale)) ?>" alt="<?= lang('System.site-title') ?>" /></span>
             <?php endif; ?>
             <span class="sidebar-logo-text">
                 <?= $businessNameForTruncate ?? '<span><img class="header-text-logo" src="' . assets_url('img/otternova-text-logo-white.webp') . '" alt="' . lang('System.site-title') . '"></span>' ?>

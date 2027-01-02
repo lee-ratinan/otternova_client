@@ -14,8 +14,8 @@ $showLanguages = in_array($slug, ['login', 'create-account', 'accept-invitation'
     <meta property="og:title" content="<?= lang('System.site-title') ?>">
     <meta property="og:description" content="<?= lang('System.header.meta-description') ?>">
     <!-- Favicons -->
-    <link href="<?= assets_url('img/logo.webp') ?>" rel="icon">
-    <link href="<?= assets_url('img/logo.webp') ?>" rel="apple-touch-icon">
+    <link href="<?= assets_url('img/logo/logo.webp') ?>" rel="icon">
+    <link href="<?= assets_url('img/logo/logo.webp') ?>" rel="apple-touch-icon">
     <!-- Google Fonts - Plus Jakarta Sans (body) + Outfit (headings) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -54,7 +54,7 @@ $showLanguages = in_array($slug, ['login', 'create-account', 'accept-invitation'
     <aside class="auth-panel">
         <span class="auth-panel-logo">
             <span class="auth-logo-mark">
-                <img src="<?= assets_url('img/logo') ?>" alt="<?= lang('System.site-title') ?>">
+                <img src="<?= assets_url('img/logo/?locale=' . rawurlencode($locale)) ?>" alt="<?= lang('System.site-title') ?>">
             </span>
             <span><img class="text-logo" src="<?= assets_url('img/otternova-text-logo-white.webp') ?>" alt="<?= lang('System.site-title') ?>"></span>
         </span>
@@ -85,7 +85,7 @@ $showLanguages = in_array($slug, ['login', 'create-account', 'accept-invitation'
         <?php endif; ?>
         <a href="<?= base_url() ?>" class="auth-logo">
             <span class="auth-logo-mark">
-                <img src="<?= assets_url('img/logo') ?>" alt="<?= lang('System.site-title') ?>">
+                <img src="<?= assets_url('img/logo/?locale=' . rawurlencode($locale)) ?>" alt="<?= lang('System.site-title') ?>">
             </span>
             <span><img class="text-logo" src="<?= assets_url('img/otternova-text-logo-black.webp') ?>" alt="<?= lang('System.site-title') ?>"></span>
         </a>
